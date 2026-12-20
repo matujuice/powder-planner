@@ -16,10 +16,13 @@ const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('reso
 const now='2026-12-20T18:00:00Z';
 (async()=>{
   let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4+15+7.5=71
-  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
+  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,2);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
-  const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;assert.deepEqual(r.X.split(h),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
+  const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;const rs={top:2000,base:1000,elev:1500};assert.deepEqual(r.X.split({snowfall:h},rs),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
+  const rn=Array(48).fill(0);rn[12]=10;rn[30]=10;const fl=Array(48).fill(1000);fl[30]=2000;const g=Array(48).fill(10);g[3]=90;g[12]=40;
+  assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),rain:rn,freezing_level_height:fl,wind_gusts_10m:g},rs),{am:[0,9.1],lift:[7,0],rain:[0,10],gust:[40,10]}); // snow line 700: rain is snow; 1700: rain at mid, 30% of it snow on top; night gust ignored
   const m=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(m.weather.limone,{am:[0,0,0,30,0,0,0,0,0,0],lift:[0,0,0,0,0,0,0,0,0,0]});r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,78); // 30cm overnight = full snow points: 55+15+7.5
+  m.weather.limone.em=[0,0,0,1,0,0,0,0,0,0];m.weather.limone.es=[0,0,0,30,0,0,0,0,0,0];r=await run({cache:m,now});assert.ok(r.X.score(r.X.R[0],2).v<r.X.score(r.X.R[0],3).v);assert.equal(r.X.score(r.X.R[0],3).unsure,true); // big spread -> unsure
   const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<71); // rain yesterday: wet snow, older snow crusted
   r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,1);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);

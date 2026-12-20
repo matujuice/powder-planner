@@ -149,19 +149,21 @@ function score(r,k){
   const w=W(r.id);if(w?.snow?.[k]==null||w.sun[k]==null||w.gust[k]==null)return null;
   // untracked powder: snow of the 3 days before fades by the days after it fell, plus half of the ski day's own snow
   const at=(a,d)=>w[a]?.[d]??0,busy=d=>{const t=D.days[d]||'',wd=new Date(t+'T12:00').getDay();return wd==0||wd==6||t.slice(5)>='12-24'||t.slice(5)<='01-06'};
+  // forecast snow above the ensemble median is scaled down to it (at most to 30%)
+  const damp=d=>w.em&&sn(w,d)>1?Math.min(1,Math.max(0.3,w.em[d]/sn(w,d))):1;
   const wet=d=>at('tmax',d)>1||at('rain',d)>=2; // warm or mixed: heavy snow, counts 60%
   // x = snow in the 24h to 9am of the day after d
   let powder=0,keep=1,storm=0,sd=0,run=true;
-  for(let d=k-1;d>=k-3;d--){const x=w.am?.[d+1]??sn(w,d);powder+=keep*x*(wet(d)?0.6:1);
+  for(let d=k-1;d>=k-3;d--){const x=(w.am?.[d+1]??sn(w,d))*damp(d);powder+=keep*x*(wet(d)?0.6:1);
     // next day back: storm day keeps 80% (tracks fill in), dry day 55% (40% weekend/holidays: crowds); warm, rain and wind eat more
     keep*=(x>=5?0.8:busy(d)?0.4:0.55)*(at('tmax',d)>2?0.6:1)*(at('rain',d)>=1?0.3:1)*(at('gust',d)>60?0.75:1);
     if(run&&x>=1){storm+=x;sd++}else run=false}
   // snow during lift hours 9-17 counts half
-  const rain=at('rain',k)>=1,lift=w.lift?.[k]??sn(w,k);powder=powder*(at('tmax',k)>3?0.6:1)*(rain?0.4:1)+0.5*lift*(wet(k)?0.6:1);
+  const rain=at('rain',k)>=1,lift=(w.lift?.[k]??sn(w,k))*damp(k);powder=powder*(at('tmax',k)>3?0.6:1)*(rain?0.4:1)+0.5*lift*(wet(k)?0.6:1);
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
   const wind=g<=30?1:Math.max(0,1-(g-30)/40),lo=lifts(r.id,k);
   const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1);
-  return{v:Math.round(Math.min(v,100)),powder,storm,sd,sun:w.sun[k],g,snowDay:lift,lo,lt:L.r?.[r.id]?.[1]};
+  return{v:Math.round(Math.min(v,100)),powder,storm,sd,sun:w.sun[k],g,snowDay:lift,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1]};
 }
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
@@ -180,7 +182,7 @@ function render(){
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])} <span class="lo">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
       <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span>
-      <span class="lab small"><b>${l}</b>${o>2?' · low conf.':''}</span>
+      <span class="lab small"><b>${l}</b>${best?.s.unsure??o>2?' · unsure':''}</span>
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></button>`}).join('');
   renderDetail(T+sel);renderTable(T);
 }
@@ -227,15 +229,28 @@ async function j(u,ms=20000){
   const a=new AbortController(),t=setTimeout(()=>a.abort(),ms);
   try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw new Error(r.status+' '+u);return await r.json()}finally{clearTimeout(t)}
 }
-// hourly snow (value at hh:00 = the hour before) -> am[d]: 24h to 09:00 of day d, lift[d]: 09:00-17:00 of day d
-function split(h){const n=h.length/24|0,sum=(a,b)=>{let t=0;for(let i=Math.max(a,0);i<=b;i++)t+=h[i]||0;return Math.round(t*10)/10};
-  return{am:Array.from({length:n},(_,d)=>sum(d*24-14,d*24+9)),lift:Array.from({length:n},(_,d)=>sum(d*24+10,d*24+17))}}
+// hourly data (value at hh:00 = the hour before) -> am[d]: snow in the 24h to 09:00 of day d, lift[d]: snow 09-17,
+// gust[d]: max gust 09-17, rain[d]: rain at mid-mountain. Snow line = freezing level - 300 m: rain above it is snow (0.7 cm/mm).
+function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_height?.[i]??9e3)-300;
+  const snow=h.snowfall.map((x,i)=>(x||0)+(h.rain?.[i]||0)*0.7*Math.min(Math.max((r.top-sl(i))/(r.top-r.base),0),1));
+  const f=(a,b,o=snow,m)=>{let t=0;for(let i=Math.max(a,0);i<=b;i++)t=m?Math.max(t,o[i]??0):t+(o[i]||0);return Math.round(t*10)/10};
+  const by=g=>Array.from({length:n},(_,d)=>g(d)),o={am:by(d=>f(d*24-14,d*24+9)),lift:by(d=>f(d*24+10,d*24+17))};
+  if(h.rain){const rn=h.rain.map((x,i)=>sl(i)>r.elev?x:0);o.rain=by(d=>f(d*24,d*24+23,rn))}
+  if(h.wind_gusts_10m)o.gust=by(d=>f(d*24+10,d*24+17,h.wind_gusts_10m,1));
+  return o}
+// ensemble (51 forecasts): median and 10-90% spread of each day's snow, so a single wet run can't put a resort on top
+async function ensemble(days){
+  const l=k=>R.map(r=>r[k]).join(','),a=await j(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&daily=snowfall_sum&models=ecmwf_ifs025&past_days=3&forecast_days=7&timezone=Europe/Rome`,25000);
+  const q=(v,p)=>v[Math.min(v.length-1,Math.floor(p*v.length))];
+  return R.map((r,i)=>{const d=a[i].daily;if(d.time.join()!==days.join())return null;const ks=Object.keys(d).filter(k=>k.startsWith('snowfall_sum'));
+    const m=d.time.map((_,t)=>ks.map(k=>d[k][t]??0).sort((x,y)=>x-y));return{em:m.map(v=>q(v,0.5)),es:m.map(v=>Math.round(q(v,0.9)-q(v,0.1)))}})}
 async function weather(){
   const l=k=>R.map(r=>r[k]).join(',');
-  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
+  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
   const w={};
-  R.forEach((r,i)=>{w[r.id]={};for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly.snowfall))});
-  return{at:Date.now(),days:a[0].daily.time,weather:w};
+  R.forEach((r,i)=>{w[r.id]={};for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly,r))});
+  const days=a[0].daily.time;try{(await ensemble(days)).forEach((e,i)=>e&&Object.assign(w[R[i].id],e))}catch(e){} // optional
+  return{at:Date.now(),days,weather:w};
 }
 function status(msg){
   const ok=today()>=0,at=D&&new Date(D.at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
