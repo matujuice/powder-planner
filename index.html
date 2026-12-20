@@ -67,9 +67,9 @@ header p{margin:6px 0 16px;opacity:.85}
 <style>
 #detail{margin-top:18px}
 .top{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
-.top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
-.top .nm{font-weight:800}.top .why{font-size:14px;color:var(--mute)}
+.top .nm{font-weight:800}.top .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{font-style:normal;margin-right:3px}.st b,.lg b{color:var(--acc)}.lg{font-size:12px;color:var(--mute)}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
@@ -110,7 +110,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
   <footer class="small mute">
     <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). This is weather-model data, not resort-reported snow. Lift counts are today's resort report and are used for every day (shut = closed today; weekend-only resorts count on Sat/Sun). Check the resort before you leave.</p>
     <p>Drive times avoid passes that normally close in winter but ignore traffic and snow on the road (≈ = straight-line estimate).</p>
-    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Drive times: from Monza read off Google Maps (Dec 2026); other cities <a href="https://project-osrm.org/">OSRM</a> x0.92 (about 7 min off on average), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
+    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Drive times: from Monza and Torino read off Google Maps (Dec 2026); other cities <a href="https://project-osrm.org/">OSRM</a> x0.92 (about 7 min off on average), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
   </footer>
 </main>
 
@@ -178,9 +178,10 @@ function renderDetail(k){
   const dt=new Date(D.days[k]+'T12:00'),rs=reach().map(x=>({...x,s:score(x.r,k)})).filter(x=>x.s).sort((a,b)=>b.s.v-a.s.v).slice(0,5);
   const title=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(dt);
   $('detail').innerHTML=`<h2>Best for ${esc(title)}</h2>`+(rs.length?`<ol class="top">${rs.map((x,n)=>{
-    const s=x.s,why=[s.powder>=1?`${Math.round(s.powder)} cm fresh`:'no fresh snow',s.snowDay>=3?`snowing (${Math.round(s.snowDay)} cm)`:null,`${s.sun.toFixed(1)}h sun`,s.lo==null?null:s.lo?`${s.lo}/${s.lt} lifts`:'lifts shut',`gusts ${Math.round(s.g)} km/h`,(x.d.est?'≈':'')+fmtH(x.d.h)+' drive'].filter(Boolean).join(' · ');
-    return `<li><span class="rk">${n+1}</span><span><span class="nm">${esc(x.r.name)}</span><br><span class="why">${esc(why)}</span></span>
-    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span></li>`}).join('')}</ol>`
+    const s=x.s,c=(i,v)=>`<span><i>${i}</i>${v}</span>`;
+    return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
+    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
+    <span class="st">${c('❄️',Math.round(s.powder)+(s.snowDay>=3?`<b>+${Math.round(s.snowDay)}</b>`:''))}${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':s.lo?`${s.lo}/${s.lt}`:'shut')}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ fresh cm (<b>+falling</b> today) · ☀️ sun · 🚡 open lifts · 💨 gusts km/h · 🚗 drive</p>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
