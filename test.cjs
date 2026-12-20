@@ -15,16 +15,16 @@ const net=(d)=>({daily:{time:d,snowfall_sum:[10,10,10,4,0,0,0,0,0,0],sunshine_du
 const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('resorts.json').map(r=>[r.id,{snow:[10,10,10,4,0,0,0,0,0,0],sun:Array(10).fill(3.5),gust:Array(10).fill(50)}]))});
 const now='2026-12-20T18:00:00Z';
 (async()=>{
-  let r=await run({net:net(days(17)),now}); // powder 10+6+3+2=21 -> 38.5+15+7.5=61
-  assert.equal(r.X.score(r.X.R[0],3).v,61);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
+  let r=await run({net:net(days(17)),now}); // powder 10+0.5*4=12 -> 22+15+7.5=45
+  assert.equal(r.X.score(r.X.R[0],3).v,45);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
   r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,1);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
   r=await run({now});assert.match(r.els.status.textContent,/Could not load/);
   r=await run({net:net(days(18)),now:'2026-12-20T23:30:00Z'});assert.equal(r.X.today(),3);
   const b=wx(days(17),'2026-12-20T17:30:00Z');b.weather.limone.gust[3]=null;r=await run({cache:b,now});assert.equal(r.X.score(r.X.R[0],3),null);
-  const L=(l,at='2026-12-20T08:00:00Z')=>({at,r:{limone:l}});  // lifts are info only: score stays 61; day 3 = Sun, day 4 = Mon
-  r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,61);assert.equal(r.X.score(r.X.R[0],3).lo,0);
+  const L=(l,at='2026-12-20T08:00:00Z')=>({at,r:{limone:l}});  // lifts are info only: score stays 45; day 3 = Sun, day 4 = Mon
+  r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,45);assert.equal(r.X.score(r.X.R[0],3).lo,0);
   r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-22'])});assert.equal(r.X.score(r.X.R[0],5).lo,null);
   r=await run({net:net(days(17)),now,lifts:L([15,20,4,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).lo,15);assert.equal(r.X.score(r.X.R[0],4).lo,0);
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.X.score(r.X.R[0],3).lo,null);
