@@ -37,7 +37,7 @@ header p{margin:6px 0 16px;opacity:.85}
 </style>
 <header><div class="wrap">
   <h1>Where's the powder?</h1>
-  <p>Best ski days and resorts within your drive, ranked by fresh snow, then sun, then wind.</p>
+  <p>Best ski days and resorts within your drive, ranked by fresh snow, then sun, then open lifts, then wind.</p>
   <div class="ctl">
     <label>Starting from<select id="city"></select></label>
     <label>Max drive <b id="maxv">3h</b><input id="max" type="range" min="1" max="5" step="0.5" value="3"></label>
@@ -108,9 +108,9 @@ footer{margin-top:20px}footer a{color:var(--acc)}
     </div>
   </section>
   <footer class="small mute">
-    <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). This is weather-model data, not resort-reported snow, and there is no lift or piste status: check the resort before you leave.</p>
+    <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). This is weather-model data, not resort-reported snow. Lift counts are today's resort report and are used for every day (shut = closed today; weekend-only resorts count on Sat/Sun). Check the resort before you leave.</p>
     <p>Drive times avoid passes that normally close in winter but ignore traffic and snow on the road (≈ = straight-line estimate).</p>
-    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Drive times: <a href="https://project-osrm.org/">OSRM</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
+    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Drive times: <a href="https://project-osrm.org/">OSRM</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
   </footer>
 </main>
 
@@ -118,7 +118,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let R=[],C=[],DR={},D=null,sel=0,sortK='p24',sortDir=-1;
+let R=[],C=[],DR={},L={},D=null,sel=0,sortK='p24',sortDir=-1;
 const st={favs:[],city:'Monza',max:3};
 try{Object.assign(st,JSON.parse(localStorage.getItem('pp')||'{}'))}catch(e){}
 
@@ -134,16 +134,24 @@ function drive(i){
 }
 const fmtH=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
 
-/* ---------- scoring: powder > sun > wind ---------- */
+/* ---------- scoring: powder > sun > lifts > wind ---------- */
 const W=id=>D?.weather?.[id];
 const sn=(w,k)=>w?.snow?.[k]??0;
+// lifts open on day k from today's report (lifts.json): null = unknown, 0 = closed. Older than 2 days is ignored.
+function lifts(id,k){
+  const l=L.r?.[id];if(!l||Date.now()-new Date(L.at)>2*864e5)return null;
+  const[o,t,f,opens]=l,day=D.days[k];
+  if(f===4)return[0,6].includes(new Date(day+'T12:00').getDay())?o:0;
+  if(f===2)return opens>D.days[today()]&&day>=opens?null:0;
+  return o;
+}
 function score(r,k){
   const w=W(r.id);if(w?.snow?.[k]==null||w.sun[k]==null||w.gust[k]==null)return null;
   const powder=sn(w,k-1)+0.6*sn(w,k-2)+0.3*sn(w,k-3)+0.5*sn(w,k);
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
-  const wind=g<=30?1:Math.max(0,1-(g-30)/40);
-  const v=100*(0.55*p+0.3*s+0.15*wind);
-  return{v:Math.round(Math.min(v,100)),powder,sun:w.sun[k],g,snowDay:sn(w,k)};
+  const wind=g<=30?1:Math.max(0,1-(g-30)/40),lo=lifts(r.id,k);if(lo===0)return null;
+  const v=100*(0.45*p+0.25*s+0.2*(lo==null?0.5:Math.min(lo/20,1))+0.1*wind);
+  return{v:Math.round(Math.min(v,100)),powder,sun:w.sun[k],g,snowDay:sn(w,k),lo,lt:L.r?.[r.id]?.[1]};
 }
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
@@ -165,27 +173,27 @@ function render(){
   renderDetail(T+sel);renderTable(T);
 }
 function renderDetail(k){
-  const dt=new Date(D.days[k]+'T12:00'),rs=reach().map(x=>({...x,s:score(x.r,k)})).filter(x=>x.s).sort((a,b)=>b.s.v-a.s.v).slice(0,5);
+  const dt=new Date(D.days[k]+'T12:00'),all=reach(),rs=all.map(x=>({...x,s:score(x.r,k)})).filter(x=>x.s).sort((a,b)=>b.s.v-a.s.v).slice(0,5);
   const title=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(dt);
   $('detail').innerHTML=`<h2>Best for ${esc(title)}</h2>`+(rs.length?`<ol class="top">${rs.map((x,n)=>{
-    const s=x.s,why=[s.powder>=1?`${Math.round(s.powder)} cm fresh`:'no fresh snow',s.snowDay>=3?`snowing (${Math.round(s.snowDay)} cm)`:null,`${s.sun.toFixed(1)}h sun`,`gusts ${Math.round(s.g)} km/h`,(x.d.est?'≈':'')+fmtH(x.d.h)+' drive'].filter(Boolean).join(' · ');
+    const s=x.s,why=[s.powder>=1?`${Math.round(s.powder)} cm fresh`:'no fresh snow',s.snowDay>=3?`snowing (${Math.round(s.snowDay)} cm)`:null,`${s.sun.toFixed(1)}h sun`,s.lo==null?'lifts ?':`${s.lo}/${s.lt} lifts`,`gusts ${Math.round(s.g)} km/h`,(x.d.est?'≈':'')+fmtH(x.d.h)+' drive'].filter(Boolean).join(' · ');
     return `<li><span class="rk">${n+1}</span><span><span class="nm">${esc(x.r.name)}</span><br><span class="why">${esc(why)}</span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span></li>`}).join('')}</ol>`
-    :`<p class="empty">${st.onlyFav?`No favourite within ${st.max}h of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${st.max}h of ${esc(st.city)}. Raise the max drive.`}</p>`);
+    :`<p class="empty">${all.length?'Every resort in range is closed on this day (or has no forecast).':st.onlyFav?`No favourite within ${st.max}h of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${st.max}h of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
-const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['dr','Drive']];
+const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
 function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,ir=$('inrange').checked;
   let rows=R.map((r,i)=>{const w=W(r.id),d=drive(i),s=(a,b)=>{let t=0;for(let k=a;k<=b;k++){if(w?.snow?.[k]==null)return null;t+=w.snow[k]}return t};
-    return{r,i,d,fav:st.favs.includes(r.id),name:r.name,p24:s(T-1,T-1),p48:s(T-2,T-1),p72:s(T-3,T-1),n24:s(T,T),n48:s(T,T+1),n72:s(T,T+2),dr:d.h}})
+    return{r,i,d,fav:st.favs.includes(r.id),name:r.name,p24:s(T-1,T-1),p48:s(T-2,T-1),p72:s(T-3,T-1),n24:s(T,T),n48:s(T,T+1),n72:s(T,T+2),lo:lifts(r.id,T)??-1,lt:L.r?.[r.id]?.[1],dr:d.h}})
     .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&(!ir||x.d.h<=st.max));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l],j)=>`<th${j===5?' class="grp"':''}>${l?`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`:''}</th>`).join('');
   const c=(v,x='')=>`<td class="n${x}${v>=10?' hi':''}">${v==null?'?':Math.round(v)||'·'}</td>`;
   $('tb').innerHTML=rows.map(x=>`<tr><td><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">★</button></td>
     <td>${esc(x.r.name)}<span class="rg">${esc(x.r.region)} · ${x.r.base}–${x.r.top} m</span></td>
-    ${c(x.p24)}${c(x.p48)}${c(x.p72)}${c(x.n24,' grp')}${c(x.n48)}${c(x.n72)}
-    <td class="n">${x.d.est?'≈':''}${fmtH(x.d.h)}</td></tr>`).join('')||`<tr><td colspan="9" style="text-align:left">No resorts match.</td></tr>`;
+    ${c(x.p24)}${c(x.p48)}${c(x.p72)}${c(x.n24,' grp')}${c(x.n48)}${c(x.n72)}<td class="n">${x.lo<0?'?':x.lo?x.lo+'/'+x.lt:'shut'}</td>
+    <td class="n">${x.d.est?'≈':''}${fmtH(x.d.h)}</td></tr>`).join('')||`<tr><td colspan="10" style="text-align:left">No resorts match.</td></tr>`;
 }
 
 /* ---------- controls ---------- */
@@ -216,6 +224,7 @@ async function weather(){
 function status(msg){
   const ok=today()>=0,at=D&&new Date(D.at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
   $('status').textContent=ok?`${R.length} resorts · updated ${at}${msg?' · '+msg:''}`:msg;
+  $('lupd').textContent=L.at?'('+new Date(L.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')':'';
   $('upd').textContent=ok?`Last refresh: ${at}.`:'';
 }
 let busy=false;
@@ -230,7 +239,7 @@ async function refresh(){
   busy=false;render();
 }
 (async()=>{
-  try{[R,C,DR]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
+  try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
   $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
   $('reg').innerHTML+=[...new Set(R.map(r=>r.region))].map(g=>`<option>${esc(g)}</option>`).join('');
