@@ -24,9 +24,9 @@ CLOSED = {  # normally shut from late autumn to spring
     "Spluga": (46.5053, 9.3303), "Finestre": (45.0717, 7.0533), "San Carlo": (45.7475, 6.9914),
     "Piccolo San Bernardo": (45.6803, 6.8836), "Moncenisio": (45.2603, 6.9008),
 }
-# OSRM's demo car profile is slow on Italian roads: Monza -> Chiesa in Valmalenco is 2h13 there,
-# 1h41 in Google Maps on the same 133 km route. Scale to match Google's free-flow times.
-SCALE = 0.76
+# OSRM's demo car profile is a bit slow: on 21 routes checked against Google Maps (Dec 2026)
+# x0.92 fits best, mean error about 7 min. google.json (minutes read off Google Maps by hand) wins where present.
+SCALE = 0.92
 
 
 def table(src, dst):
@@ -69,6 +69,9 @@ def main():
             if s - t[c, r] > 300:
                 print(f"{c} -> {r}: {t[c, r] / 3600:.2f}h in summer, {s / 3600:.2f}h in winter")
             out[c][r] = round(s * SCALE)
+    for c, m in load("google.json").items():
+        for r, v in m.items():
+            out[c][r] = v * 60
     json.dump(out, open(os.path.join(HERE, "drive.json"), "w"), separators=(",", ":"))
 
 
