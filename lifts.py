@@ -31,7 +31,8 @@ def parse(html):
         if v.startswith('{"id"') and '"lo"' in v:
             t = json.loads(v)
             slug = json.loads(rows[t['path'][1:]])['slug']
-            out[slug] = [t['lo'] or 0, t['lt'] or 0, t['flag'], t['opens']]  # flag 1 open, 2 closed, 4 weekends only
+            out[slug] = [t['lo'] or 0, t['lt'] or 0, t['flag'], t['opens'], t['base'], t['summit'], t['d24'], t['d48'], t['d72'], t['ro'], t['rt'], t['upd']]
+            # flag 1 open, 2 closed, 4 weekends only; base/summit depth and d24/48/72 new snow in cm; ro/rt runs open/total; upd report time
     return out
 
 if __name__ == '__main__':

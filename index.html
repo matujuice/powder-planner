@@ -37,7 +37,7 @@ header p{margin:6px 0 16px;opacity:.85}
 </style>
 <header><div class="wrap">
   <h1>Where's the powder?</h1>
-  <p>Best ski days and resorts within your drive, ranked by untracked powder (snow, storm days, warmth, rain, weekend crowds), then sun, then wind. Open lifts are shown for info.</p>
+  <p>Best ski days and resorts within your drive, ranked by untracked powder (snow, storm days, warmth, rain, weekend crowds), then sun, then wind, lowered on a thin snow base. Closed resorts are left out.</p>
   <div class="ctl">
     <label>Starting from<select id="city"></select></label>
     <label>Max drive <b id="maxv">3h00 +15m</b><input id="max" type="range" min="1" max="5" step="0.25" value="3"></label>
@@ -145,8 +145,17 @@ function lifts(id,k){
   if(f===2)return opens>D.days[today()]&&day>=opens?null:0;
   return o;
 }
+// resort report (lifts.json): measured snow in the 24h to 9am of day d (d24/d48/d72 counted back from the report's day), depth cm
+const rpt=id=>{const l=L.r?.[id];return l&&l[11]&&Date.now()-new Date(L.at)<=2*864e5?l:null};
+function measured(id,d){
+  const l=rpt(id),t=l&&D.days.indexOf(new Date(l[11]).toLocaleDateString('sv-SE',{timeZone:'Europe/Rome'})),i=t-d,v=l&&[l[6],l[7],l[8]];
+  return !l||t<0||i<0||i>2||v.some(x=>x==null)?null:Math.max(0,v[i]-(v[i-1]??0));
+}
+function depth(id){const l=rpt(id),a=l?.[4]||null,b=l?.[5]||null;return a==null?b??null:b==null?a:(a+b)/2}
 function score(r,k){
   const w=W(r.id);if(w?.snow?.[k]==null||w.sun[k]==null||w.gust[k]==null)return null;
+  // closed that day: left out
+  const lo=lifts(r.id,k);if(lo===0)return null;
   // untracked powder: snow of the 3 days before fades by the days after it fell, plus half of the ski day's own snow
   const at=(a,d)=>w[a]?.[d]??0,busy=d=>{const t=D.days[d]||'',wd=new Date(t+'T12:00').getDay();return wd==0||wd==6||t.slice(5)>='12-24'||t.slice(5)<='01-06'};
   // forecast snow above the ensemble median is scaled down to it (at most to 30%)
@@ -154,16 +163,17 @@ function score(r,k){
   const wet=d=>at('tmax',d)>1||at('rain',d)>=2; // warm or mixed: heavy snow, counts 60%
   // x = snow in the 24h to 9am of the day after d
   let powder=0,keep=1,storm=0,sd=0,run=true;
-  for(let d=k-1;d>=k-3;d--){const x=(w.am?.[d+1]??sn(w,d))*damp(d);powder+=keep*x*(wet(d)?0.6:1);
+  for(let d=k-1;d>=k-3;d--){const x=measured(r.id,d+1)??(w.am?.[d+1]??sn(w,d))*damp(d);powder+=keep*x*(wet(d)?0.6:1);
     // next day back: storm day keeps 80% (tracks fill in), dry day 55% (40% weekend/holidays: crowds); warm, rain and wind eat more
     keep*=(x>=5?0.8:busy(d)?0.4:0.55)*(at('tmax',d)>2?0.6:1)*(at('rain',d)>=1?0.3:1)*(at('gust',d)>60?0.75:1);
     if(run&&x>=1){storm+=x;sd++}else run=false}
   // snow during lift hours 9-17 counts half
   const rain=at('rain',k)>=1,lift=(w.lift?.[k]??sn(w,k))*damp(k);powder=powder*(at('tmax',k)>3?0.6:1)*(rain?0.4:1)+0.5*lift*(wet(k)?0.6:1);
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
-  const wind=g<=30?1:Math.max(0,1-(g-30)/40),lo=lifts(r.id,k);
-  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1);
-  return{v:Math.round(Math.min(v,100)),powder,storm,sd,sun:w.sun[k],g,snowDay:lift,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1]};
+  const wind=g<=30?1:Math.max(0,1-(g-30)/40),dp=depth(r.id);
+  // thin base: 20 cm or less scores 60%, full from 80 cm
+  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1));
+  return{v:Math.round(Math.min(v,100)),powder,storm,sd,sun:w.sun[k],g,snowDay:lift,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp};
 }
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
@@ -193,7 +203,7 @@ function renderDetail(k){
     const s=x.s,c=(i,v)=>`<span><i>${i}</i>${v}</span>`;
     return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
-    <span class="st">${c('❄️',Math.round(s.storm)+(s.sd>1?`<small>/${s.sd}d</small>`:''))}${c('🌨️',s.snowDay>=1?`<b>${Math.round(s.snowDay)}</b>`:'0')}${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':s.lo?`${s.lo}/${s.lt}`:'shut')}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ cm by 9am since the last dry day (/3d = over 3 days) · 🌨️ cm falling 9–17 · ☀️ hours of sun · 🚡 lifts open · 💨 gusts km/h · 🚗 drive</p>`
+    <span class="st">${c('❄️',Math.round(s.storm)+(s.sd>1?`<small>/${s.sd}d</small>`:''))}${c('🌨️',s.snowDay>=1?`<b>${Math.round(s.snowDay)}</b>`:'0')}${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`)}${c('📏',s.dp==null?'–':Math.round(s.dp))}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ cm by 9am since the last dry day (/3d = over 3 days; resort-measured when reported) · 🌨️ cm falling 9–17 · ☀️ hours of sun 9–17 · 🚡 lifts open · 📏 cm snow base · 💨 gusts km/h · 🚗 drive</p>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
@@ -230,12 +240,13 @@ async function j(u,ms=20000){
   try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw new Error(r.status+' '+u);return await r.json()}finally{clearTimeout(t)}
 }
 // hourly data (value at hh:00 = the hour before) -> am[d]: snow in the 24h to 09:00 of day d, lift[d]: snow 09-17,
-// gust[d]: max gust 09-17, rain[d]: rain at mid-mountain. Snow line = freezing level - 300 m: rain above it is snow (0.7 cm/mm).
+// gust[d]: max gust 09-17, sun[d]: sun hours 09-17, rain[d]: rain at mid-mountain. Snow line = freezing level - 300 m: rain above it is snow (0.7 cm/mm).
 function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_height?.[i]??9e3)-300;
   const snow=h.snowfall.map((x,i)=>(x||0)+(h.rain?.[i]||0)*0.7*Math.min(Math.max((r.top-sl(i))/(r.top-r.base),0),1));
   const f=(a,b,o=snow,m)=>{let t=0;for(let i=Math.max(a,0);i<=b;i++)t=m?Math.max(t,o[i]??0):t+(o[i]||0);return Math.round(t*10)/10};
   const by=g=>Array.from({length:n},(_,d)=>g(d)),o={am:by(d=>f(d*24-14,d*24+9)),lift:by(d=>f(d*24+10,d*24+17))};
   if(h.rain){const rn=h.rain.map((x,i)=>sl(i)>r.elev?x:0);o.rain=by(d=>f(d*24,d*24+23,rn))}
+  if(h.sunshine_duration)o.sun=by(d=>Math.round(f(d*24+10,d*24+17,h.sunshine_duration)/360)/10);
   if(h.wind_gusts_10m)o.gust=by(d=>f(d*24+10,d*24+17,h.wind_gusts_10m,1));
   return o}
 // ensemble (51 forecasts): median and 10-90% spread of each day's snow, so a single wet run can't put a resort on top
@@ -247,7 +258,7 @@ async function ensemble(days){
     const m=days.map(t=>{const x=d.time.indexOf(t);return x<0?null:ks.map(k=>d[k][x]??0).sort((x,y)=>x-y)});return{em:m.map(v=>v&&q(v,0.5)),es:m.map(v=>v&&Math.round(q(v,0.9)-q(v,0.1)))}})}
 async function weather(){
   const l=k=>R.map(r=>r[k]).join(',');
-  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
+  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m,sunshine_duration&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
   const w={};
   R.forEach((r,i)=>{w[r.id]={};for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly,r))});
   const days=a[0].daily.time;try{(await ensemble(days)).forEach((e,i)=>e&&Object.assign(w[R[i].id],e))}catch(e){} // optional

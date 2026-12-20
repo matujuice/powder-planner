@@ -30,11 +30,17 @@ const now='2026-12-20T18:00:00Z';
   r=await run({now});assert.match(r.els.status.textContent,/Could not load/);
   r=await run({net:net(days(18)),now:'2026-12-20T23:30:00Z'});assert.equal(r.X.today(),3);
   const b=wx(days(17),'2026-12-20T17:30:00Z');b.weather.limone.gust[3]=null;r=await run({cache:b,now});assert.equal(r.X.score(r.X.R[0],3),null);
-  const L=(l,at='2026-12-20T08:00:00Z')=>({at,r:{limone:l}});  // lifts are info only: score stays 71; day 3 = Sun, day 4 = Mon
-  r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.X.score(r.X.R[0],3).lo,0);
+  const L=(l,at='2026-12-20T08:00:00Z')=>({at,r:{limone:l}});  // day 3 = Sun; day 3 = Sun, day 4 = Mon
+  r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3),null); // closed: left out
   r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-22'])});assert.equal(r.X.score(r.X.R[0],5).lo,null);
-  r=await run({net:net(days(17)),now,lifts:L([15,20,4,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).lo,15);assert.equal(r.X.score(r.X.R[0],4).lo,0);
+  r=await run({net:net(days(17)),now,lifts:L([15,20,4,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).lo,15);assert.equal(r.X.score(r.X.R[0],4),null);
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.X.score(r.X.R[0],3).lo,null);
   assert.match((await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])})).els.tb.innerHTML,/15\/20/);
+  // open lifts don't change the score; report snow replaces the model's, a thin base lowers it
+  r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);
+  const rp=(b,d24)=>L([15,20,1,'2026-12-01',b,b,d24,d24,d24,1,1,'2026-12-20T08:00:00Z']);
+  r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,30); // measured 30 overnight, 0 before
+  r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
+  assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});
