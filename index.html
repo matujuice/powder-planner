@@ -40,7 +40,7 @@ header p{margin:6px 0 16px;opacity:.85}
   <p>Best ski days and resorts within your drive, ranked by fresh snow, then sun, then wind. Open lifts are shown for info.</p>
   <div class="ctl">
     <label>Starting from<select id="city"></select></label>
-    <label>Max drive <b id="maxv">3h</b><input id="max" type="range" min="1" max="5" step="0.5" value="3"></label>
+    <label>Max drive <b id="maxv">3h00 +15m</b><input id="max" type="range" min="1" max="5" step="0.25" value="3"></label>
     <label class="chk"><input id="onlyfav" type="checkbox"> ★ Favourites only</label>
   </div>
 </div></header>
@@ -156,7 +156,9 @@ function score(r,k){
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
 /* ---------- render ---------- */
-function reach(){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>x.d.h<=st.max&&(!st.onlyFav||st.favs.includes(x.r.id)))}
+// resorts up to 15 min past the max drive are kept: a few minutes over should not hide a good day
+const near=h=>h<=st.max+0.25;
+function reach(){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>near(x.d.h)&&(!st.onlyFav||st.favs.includes(x.r.id)))}
 function render(){
   const T=today();if(T<0)return;
   const days=D.days,rs=reach();if(T+sel>=days.length)sel=0;
@@ -179,14 +181,14 @@ function renderDetail(k){
     const s=x.s,why=[s.powder>=1?`${Math.round(s.powder)} cm fresh`:'no fresh snow',s.snowDay>=3?`snowing (${Math.round(s.snowDay)} cm)`:null,`${s.sun.toFixed(1)}h sun`,s.lo==null?null:s.lo?`${s.lo}/${s.lt} lifts`:'lifts shut',`gusts ${Math.round(s.g)} km/h`,(x.d.est?'≈':'')+fmtH(x.d.h)+' drive'].filter(Boolean).join(' · ');
     return `<li><span class="rk">${n+1}</span><span><span class="nm">${esc(x.r.name)}</span><br><span class="why">${esc(why)}</span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span></li>`}).join('')}</ol>`
-    :`<p class="empty">${st.onlyFav?`No favourite within ${st.max}h of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${st.max}h of ${esc(st.city)}. Raise the max drive.`}</p>`);
+    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
 function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,ir=$('inrange').checked;
   let rows=R.map((r,i)=>{const w=W(r.id),d=drive(i),s=(a,b)=>{let t=0;for(let k=a;k<=b;k++){if(w?.snow?.[k]==null)return null;t+=w.snow[k]}return t};
     return{r,i,d,fav:st.favs.includes(r.id),name:r.name,p24:s(T-1,T-1),p48:s(T-2,T-1),p72:s(T-3,T-1),n24:s(T,T),n48:s(T,T+1),n72:s(T,T+2),lo:lifts(r.id,T)??-1,lt:L.r?.[r.id]?.[1],dr:d.h}})
-    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&(!ir||x.d.h<=st.max));
+    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&(!ir||near(x.d.h)));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l],j)=>`<th${j===5?' class="grp"':''}>${l?`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`:''}</th>`).join('');
   const c=(v,x='')=>`<td class="n${x}${v>=10?' hi':''}">${v==null?'?':Math.round(v)||'·'}</td>`;
@@ -197,9 +199,9 @@ function renderTable(T){
 }
 
 /* ---------- controls ---------- */
-function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=st.max+'h'}
+function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max)+' +15m'}
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
-$('max').addEventListener('input',e=>{st.max=+e.target.value;$('maxv').textContent=st.max+'h';save();render()});
+$('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'?1:-1);sortK=k;render()}});

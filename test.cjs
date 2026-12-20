@@ -1,6 +1,6 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,today,fmtH,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,today,fmtH,near,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={}}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
@@ -16,7 +16,7 @@ const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('reso
 const now='2026-12-20T18:00:00Z';
 (async()=>{
   let r=await run({net:net(days(17)),now}); // powder 10+6+3+2=21 -> 38.5+15+7.5=61
-  assert.equal(r.X.score(r.X.R[0],3).v,61);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');
+  assert.equal(r.X.score(r.X.R[0],3).v,61);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
   r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,1);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
