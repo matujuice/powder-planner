@@ -18,6 +18,7 @@ const now='2026-12-20T18:00:00Z';
   let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4+15+7.5=71
   assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,1);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
+  const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<71); // rain yesterday: wet snow, older snow crusted
   r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,1);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
   r=await run({now});assert.match(r.els.status.textContent,/Could not load/);
