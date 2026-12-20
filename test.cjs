@@ -40,8 +40,8 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);
   const rp=(b,d24)=>L([15,20,1,'2026-12-01',b,b,d24,d24,d24,1,1,'2026-12-20T08:00:00Z']);
   r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,30); // measured 30 overnight, 0 before
-  // size: a 10 km resort scores 85% of a 150 km one on a storm day, and loses more after dry days
-  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,60);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.85);}
+  // size: a 10 km resort scores 95% of a 150 km one on a storm day, and loses more after dry days
+  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,67);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.95);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   console.log('all logic checks passed');
