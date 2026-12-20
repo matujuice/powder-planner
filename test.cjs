@@ -2,12 +2,12 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
 const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
-async function run({cache,net,now,lifts={}}){
+async function run({cache,net,now,lifts={},km=150}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},addEventListener(){},document:{getElementById:el,addEventListener(){}},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
-   fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:file(u)};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
+   fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
 }
 const days=n=>Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,n+i)).toISOString().slice(0,10));
@@ -40,6 +40,8 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);
   const rp=(b,d24)=>L([15,20,1,'2026-12-01',b,b,d24,d24,d24,1,1,'2026-12-20T08:00:00Z']);
   r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,30); // measured 30 overnight, 0 before
+  // size: a 10 km resort scores 85% of a 150 km one on a storm day, and loses more after dry days
+  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,60);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.85);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   console.log('all logic checks passed');
