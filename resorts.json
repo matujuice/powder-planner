@@ -1,0 +1,812 @@
+[
+{
+"id": "limone",
+"name": "Limone Piemonte",
+"region": "Piemonte",
+"lat": 44.2,
+"lon": 7.57,
+"base": 1000,
+"top": 2050,
+"elev": 1682
+},
+{
+"id": "prato-nevoso",
+"name": "Prato Nevoso",
+"region": "Piemonte",
+"lat": 44.25,
+"lon": 7.78,
+"base": 1500,
+"top": 1950,
+"elev": 1792
+},
+{
+"id": "artesina",
+"name": "Artesina",
+"region": "Piemonte",
+"lat": 44.248,
+"lon": 7.756,
+"base": 1300,
+"top": 2100,
+"elev": 1820
+},
+{
+"id": "frabosa",
+"name": "Frabosa Soprana",
+"region": "Piemonte",
+"lat": 44.29,
+"lon": 7.81,
+"base": 900,
+"top": 1750,
+"elev": 1452
+},
+{
+"id": "garessio",
+"name": "Garessio 2000",
+"region": "Piemonte",
+"lat": 44.217,
+"lon": 7.945,
+"base": 1385,
+"top": 1800,
+"elev": 1655
+},
+{
+"id": "prali",
+"name": "Prali",
+"region": "Piemonte",
+"lat": 44.89,
+"lon": 7.05,
+"base": 1450,
+"top": 2500,
+"elev": 2132
+},
+{
+"id": "sestriere",
+"name": "Sestriere (Vialattea)",
+"region": "Piemonte",
+"lat": 44.96,
+"lon": 6.88,
+"base": 2035,
+"top": 2800,
+"elev": 2532
+},
+{
+"id": "sauze",
+"name": "Sauze d'Oulx (Vialattea)",
+"region": "Piemonte",
+"lat": 45.03,
+"lon": 6.86,
+"base": 1510,
+"top": 2500,
+"elev": 2154
+},
+{
+"id": "sansicario",
+"name": "Sansicario-Cesana (Vialattea)",
+"region": "Piemonte",
+"lat": 44.95,
+"lon": 6.8,
+"base": 1350,
+"top": 2700,
+"elev": 2228
+},
+{
+"id": "claviere",
+"name": "Claviere (Vialattea)",
+"region": "Piemonte",
+"lat": 44.94,
+"lon": 6.75,
+"base": 1760,
+"top": 2600,
+"elev": 2306
+},
+{
+"id": "pragelato",
+"name": "Pragelato (Vialattea)",
+"region": "Piemonte",
+"lat": 45.01,
+"lon": 6.94,
+"base": 1500,
+"top": 2500,
+"elev": 2150
+},
+{
+"id": "bardonecchia",
+"name": "Bardonecchia",
+"region": "Piemonte",
+"lat": 45.07,
+"lon": 6.7,
+"base": 1312,
+"top": 2750,
+"elev": 2247
+},
+{
+"id": "bielmonte",
+"name": "Bielmonte",
+"region": "Piemonte",
+"lat": 45.663,
+"lon": 8.087,
+"base": 1200,
+"top": 1600,
+"elev": 1460
+},
+{
+"id": "alagna",
+"name": "Alagna (Monterosa)",
+"region": "Piemonte",
+"lat": 45.85,
+"lon": 7.94,
+"base": 1200,
+"top": 3275,
+"elev": 2549
+},
+{
+"id": "macugnaga",
+"name": "Macugnaga",
+"region": "Piemonte",
+"lat": 45.97,
+"lon": 7.97,
+"base": 1327,
+"top": 2970,
+"elev": 2395
+},
+{
+"id": "sandomenico",
+"name": "San Domenico (Varzo)",
+"region": "Piemonte",
+"lat": 46.25,
+"lon": 8.193,
+"base": 1410,
+"top": 2500,
+"elev": 2118
+},
+{
+"id": "domobianca",
+"name": "Domobianca",
+"region": "Piemonte",
+"lat": 46.104,
+"lon": 8.256,
+"base": 1150,
+"top": 2000,
+"elev": 1702
+},
+{
+"id": "cervinia",
+"name": "Breuil-Cervinia",
+"region": "Valle d'Aosta",
+"lat": 45.93,
+"lon": 7.63,
+"base": 2050,
+"top": 3480,
+"elev": 2980
+},
+{
+"id": "valtournenche",
+"name": "Valtournenche",
+"region": "Valle d'Aosta",
+"lat": 45.88,
+"lon": 7.62,
+"base": 1524,
+"top": 3100,
+"elev": 2548
+},
+{
+"id": "torgnon",
+"name": "Torgnon",
+"region": "Valle d'Aosta",
+"lat": 45.8,
+"lon": 7.57,
+"base": 1500,
+"top": 2400,
+"elev": 2085
+},
+{
+"id": "chamois",
+"name": "Chamois",
+"region": "Valle d'Aosta",
+"lat": 45.835,
+"lon": 7.61,
+"base": 1800,
+"top": 2300,
+"elev": 2125
+},
+{
+"id": "champoluc",
+"name": "Champoluc (Monterosa)",
+"region": "Valle d'Aosta",
+"lat": 45.83,
+"lon": 7.73,
+"base": 1568,
+"top": 2700,
+"elev": 2304
+},
+{
+"id": "gressoney",
+"name": "Gressoney-La-Trinité (Monterosa)",
+"region": "Valle d'Aosta",
+"lat": 45.83,
+"lon": 7.82,
+"base": 1637,
+"top": 2971,
+"elev": 2504
+},
+{
+"id": "gressoney-sj",
+"name": "Gressoney-Saint-Jean",
+"region": "Valle d'Aosta",
+"lat": 45.78,
+"lon": 7.83,
+"base": 1385,
+"top": 2020,
+"elev": 1798
+},
+{
+"id": "antagnod",
+"name": "Antagnod",
+"region": "Valle d'Aosta",
+"lat": 45.82,
+"lon": 7.7,
+"base": 1700,
+"top": 2300,
+"elev": 2090
+},
+{
+"id": "estoul",
+"name": "Brusson-Estoul",
+"region": "Valle d'Aosta",
+"lat": 45.8,
+"lon": 7.7,
+"base": 1800,
+"top": 2300,
+"elev": 2125
+},
+{
+"id": "champorcher",
+"name": "Champorcher",
+"region": "Valle d'Aosta",
+"lat": 45.62,
+"lon": 7.62,
+"base": 1427,
+"top": 2500,
+"elev": 2124
+},
+{
+"id": "pila",
+"name": "Pila",
+"region": "Valle d'Aosta",
+"lat": 45.687,
+"lon": 7.311,
+"base": 1800,
+"top": 2750,
+"elev": 2418
+},
+{
+"id": "cogne",
+"name": "Cogne",
+"region": "Valle d'Aosta",
+"lat": 45.61,
+"lon": 7.36,
+"base": 1530,
+"top": 2250,
+"elev": 1998
+},
+{
+"id": "lathuile",
+"name": "La Thuile",
+"region": "Valle d'Aosta",
+"lat": 45.71,
+"lon": 6.95,
+"base": 1441,
+"top": 2641,
+"elev": 2221
+},
+{
+"id": "courmayeur",
+"name": "Courmayeur",
+"region": "Valle d'Aosta",
+"lat": 45.8,
+"lon": 6.96,
+"base": 1224,
+"top": 2755,
+"elev": 2219
+},
+{
+"id": "crevacol",
+"name": "Crévacol",
+"region": "Valle d'Aosta",
+"lat": 45.83,
+"lon": 7.16,
+"base": 1600,
+"top": 2300,
+"elev": 2055
+},
+{
+"id": "livigno",
+"name": "Livigno",
+"region": "Lombardia",
+"lat": 46.54,
+"lon": 10.13,
+"base": 1816,
+"top": 2798,
+"elev": 2454
+},
+{
+"id": "bormio",
+"name": "Bormio",
+"region": "Lombardia",
+"lat": 46.47,
+"lon": 10.37,
+"base": 1225,
+"top": 3012,
+"elev": 2387
+},
+{
+"id": "santacaterina",
+"name": "Santa Caterina Valfurva",
+"region": "Lombardia",
+"lat": 46.41,
+"lon": 10.49,
+"base": 1738,
+"top": 2725,
+"elev": 2380
+},
+{
+"id": "aprica",
+"name": "Aprica",
+"region": "Lombardia",
+"lat": 46.15,
+"lon": 10.15,
+"base": 1181,
+"top": 2300,
+"elev": 1908
+},
+{
+"id": "madesimo",
+"name": "Madesimo",
+"region": "Lombardia",
+"lat": 46.43,
+"lon": 9.36,
+"base": 1550,
+"top": 2948,
+"elev": 2459
+},
+{
+"id": "valmalenco",
+"name": "Valmalenco (Alpe Palù)",
+"region": "Lombardia",
+"lat": 46.27,
+"lon": 9.85,
+"base": 1050,
+"top": 2336,
+"elev": 1886
+},
+{
+"id": "tonale",
+"name": "Passo Tonale-Ponte di Legno",
+"region": "Lombardia",
+"lat": 46.26,
+"lon": 10.58,
+"base": 1883,
+"top": 3016,
+"elev": 2619
+},
+{
+"id": "foppolo",
+"name": "Foppolo",
+"region": "Lombardia",
+"lat": 46.04,
+"lon": 9.75,
+"base": 1508,
+"top": 2160,
+"elev": 1932
+},
+{
+"id": "colere",
+"name": "Colere",
+"region": "Lombardia",
+"lat": 45.97,
+"lon": 10.08,
+"base": 1050,
+"top": 2200,
+"elev": 1798
+},
+{
+"id": "montepora",
+"name": "Monte Pora",
+"region": "Lombardia",
+"lat": 45.891,
+"lon": 10.103,
+"base": 1350,
+"top": 1880,
+"elev": 1694
+},
+{
+"id": "spiazzi",
+"name": "Spiazzi di Gromo",
+"region": "Lombardia",
+"lat": 45.97,
+"lon": 9.953,
+"base": 1200,
+"top": 2000,
+"elev": 1720
+},
+{
+"id": "bobbio",
+"name": "Piani di Bobbio",
+"region": "Lombardia",
+"lat": 45.948,
+"lon": 9.475,
+"base": 1600,
+"top": 1900,
+"elev": 1795
+},
+{
+"id": "montecampione",
+"name": "Montecampione",
+"region": "Lombardia",
+"lat": 45.828,
+"lon": 10.186,
+"base": 1200,
+"top": 2000,
+"elev": 1720
+},
+{
+"id": "campiglio",
+"name": "Madonna di Campiglio",
+"region": "Trentino",
+"lat": 46.23,
+"lon": 10.83,
+"base": 1550,
+"top": 2500,
+"elev": 2168
+},
+{
+"id": "pinzolo",
+"name": "Pinzolo",
+"region": "Trentino",
+"lat": 46.16,
+"lon": 10.77,
+"base": 800,
+"top": 2100,
+"elev": 1645
+},
+{
+"id": "folgarida",
+"name": "Folgarida-Marilleva",
+"region": "Trentino",
+"lat": 46.3,
+"lon": 10.87,
+"base": 900,
+"top": 2180,
+"elev": 1732
+},
+{
+"id": "peio",
+"name": "Peio",
+"region": "Trentino",
+"lat": 46.36,
+"lon": 10.67,
+"base": 1400,
+"top": 3000,
+"elev": 2440
+},
+{
+"id": "paganella",
+"name": "Paganella (Andalo)",
+"region": "Trentino",
+"lat": 46.17,
+"lon": 11.0,
+"base": 1040,
+"top": 2125,
+"elev": 1745
+},
+{
+"id": "folgaria",
+"name": "Folgaria",
+"region": "Trentino",
+"lat": 45.92,
+"lon": 11.17,
+"base": 1170,
+"top": 2000,
+"elev": 1710
+},
+{
+"id": "bondone",
+"name": "Monte Bondone",
+"region": "Trentino",
+"lat": 46.02,
+"lon": 11.04,
+"base": 1300,
+"top": 2090,
+"elev": 1814
+},
+{
+"id": "sanmartino",
+"name": "San Martino di Castrozza",
+"region": "Trentino",
+"lat": 46.26,
+"lon": 11.8,
+"base": 1404,
+"top": 2357,
+"elev": 2023
+},
+{
+"id": "cermis",
+"name": "Alpe Cermis (Cavalese)",
+"region": "Trentino",
+"lat": 46.27,
+"lon": 11.46,
+"base": 1000,
+"top": 2229,
+"elev": 1799
+},
+{
+"id": "pampeago",
+"name": "Pampeago-Latemar",
+"region": "Trentino",
+"lat": 46.34,
+"lon": 11.53,
+"base": 1750,
+"top": 2415,
+"elev": 2182
+},
+{
+"id": "canazei",
+"name": "Canazei-Belvedere",
+"region": "Trentino",
+"lat": 46.48,
+"lon": 11.77,
+"base": 1460,
+"top": 2400,
+"elev": 2071
+},
+{
+"id": "campitello",
+"name": "Campitello-Col Rodella",
+"region": "Trentino",
+"lat": 46.48,
+"lon": 11.74,
+"base": 1450,
+"top": 2450,
+"elev": 2100
+},
+{
+"id": "ciampac",
+"name": "Alba-Ciampac",
+"region": "Trentino",
+"lat": 46.47,
+"lon": 11.79,
+"base": 1500,
+"top": 2500,
+"elev": 2150
+},
+{
+"id": "sanpellegrino",
+"name": "Passo San Pellegrino-Falcade",
+"region": "Trentino",
+"lat": 46.38,
+"lon": 11.79,
+"base": 1900,
+"top": 2500,
+"elev": 2290
+},
+{
+"id": "lusia",
+"name": "Alpe Lusia (Moena)",
+"region": "Trentino",
+"lat": 46.368,
+"lon": 11.688,
+"base": 1200,
+"top": 2500,
+"elev": 2045
+},
+{
+"id": "obereggen",
+"name": "Obereggen",
+"region": "Alto Adige",
+"lat": 46.38,
+"lon": 11.53,
+"base": 1550,
+"top": 2500,
+"elev": 2168
+},
+{
+"id": "carezza",
+"name": "Carezza",
+"region": "Alto Adige",
+"lat": 46.41,
+"lon": 11.58,
+"base": 1600,
+"top": 2330,
+"elev": 2074
+},
+{
+"id": "gardena",
+"name": "Val Gardena",
+"region": "Alto Adige",
+"lat": 46.56,
+"lon": 11.76,
+"base": 1236,
+"top": 2518,
+"elev": 2069
+},
+{
+"id": "siusi",
+"name": "Alpe di Siusi",
+"region": "Alto Adige",
+"lat": 46.54,
+"lon": 11.62,
+"base": 1800,
+"top": 2300,
+"elev": 2125
+},
+{
+"id": "altabadia",
+"name": "Alta Badia",
+"region": "Alto Adige",
+"lat": 46.55,
+"lon": 11.87,
+"base": 1324,
+"top": 2778,
+"elev": 2269
+},
+{
+"id": "kronplatz",
+"name": "Plan de Corones",
+"region": "Alto Adige",
+"lat": 46.777,
+"lon": 11.95,
+"base": 935,
+"top": 2275,
+"elev": 1806
+},
+{
+"id": "trezinne",
+"name": "3 Zinnen Dolomites (Sesto)",
+"region": "Alto Adige",
+"lat": 46.7,
+"lon": 12.35,
+"base": 1131,
+"top": 2200,
+"elev": 1826
+},
+{
+"id": "plose",
+"name": "Plose (Bressanone)",
+"region": "Alto Adige",
+"lat": 46.698,
+"lon": 11.676,
+"base": 1067,
+"top": 2500,
+"elev": 1998
+},
+{
+"id": "gitschberg",
+"name": "Gitschberg-Jochtal",
+"region": "Alto Adige",
+"lat": 46.82,
+"lon": 11.67,
+"base": 1350,
+"top": 2500,
+"elev": 2098
+},
+{
+"id": "klausberg",
+"name": "Klausberg (Valle Aurina)",
+"region": "Alto Adige",
+"lat": 46.996,
+"lon": 11.981,
+"base": 1100,
+"top": 2510,
+"elev": 2016
+},
+{
+"id": "speikboden",
+"name": "Speikboden",
+"region": "Alto Adige",
+"lat": 46.932,
+"lon": 11.937,
+"base": 950,
+"top": 2400,
+"elev": 1892
+},
+{
+"id": "racines",
+"name": "Racines-Giovo",
+"region": "Alto Adige",
+"lat": 46.865,
+"lon": 11.311,
+"base": 1300,
+"top": 2150,
+"elev": 1852
+},
+{
+"id": "merano2000",
+"name": "Merano 2000",
+"region": "Alto Adige",
+"lat": 46.68,
+"lon": 11.25,
+"base": 1600,
+"top": 2300,
+"elev": 2055
+},
+{
+"id": "senales",
+"name": "Val Senales (ghiacciaio)",
+"region": "Alto Adige",
+"lat": 46.757,
+"lon": 10.783,
+"base": 2011,
+"top": 3212,
+"elev": 2792
+},
+{
+"id": "solda",
+"name": "Solda",
+"region": "Alto Adige",
+"lat": 46.52,
+"lon": 10.58,
+"base": 1906,
+"top": 3250,
+"elev": 2780
+},
+{
+"id": "watles",
+"name": "Watles",
+"region": "Alto Adige",
+"lat": 46.704,
+"lon": 10.509,
+"base": 1750,
+"top": 2550,
+"elev": 2270
+},
+{
+"id": "schoeneben",
+"name": "Schöneben-Haideralm (Resia)",
+"region": "Alto Adige",
+"lat": 46.82,
+"lon": 10.5,
+"base": 1460,
+"top": 2390,
+"elev": 2064
+},
+{
+"id": "cortina",
+"name": "Cortina d'Ampezzo",
+"region": "Veneto",
+"lat": 46.54,
+"lon": 12.13,
+"base": 1224,
+"top": 2500,
+"elev": 2053
+},
+{
+"id": "arabba",
+"name": "Arabba",
+"region": "Veneto",
+"lat": 46.5,
+"lon": 11.87,
+"base": 1602,
+"top": 2950,
+"elev": 2478
+},
+{
+"id": "civetta",
+"name": "Civetta (Alleghe)",
+"region": "Veneto",
+"lat": 46.41,
+"lon": 12.02,
+"base": 1000,
+"top": 2100,
+"elev": 1715
+},
+{
+"id": "marmolada",
+"name": "Marmolada (Malga Ciapela)",
+"region": "Veneto",
+"lat": 46.43,
+"lon": 11.91,
+"base": 1450,
+"top": 3265,
+"elev": 2630
+}
+]

@@ -1,0 +1,14 @@
+// Opens without signal: serve the saved copy at once, refresh it in the background.
+const CACHE = 'powder-planner-1';
+self.addEventListener('install', e => e.waitUntil(
+  caches.open(CACHE).then(c => c.addAll(['./', 'resorts.json', 'cities.json', 'drive.json']))));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  e.respondWith((async () => {
+    const c = await caches.open(CACHE), hit = await c.match(e.request);
+    const net = fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; });
+    if (!hit) return net;
+    e.waitUntil(net.catch(() => {}));
+    return hit;
+  })());
+});
