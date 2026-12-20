@@ -60,7 +60,7 @@ header p{margin:6px 0 16px;opacity:.85}
   <p id="status" class="small mute">Loading…</p>
   <section aria-labelledby="ch">
     <h2 id="ch">Next 7 days</h2>
-    <p class="small mute">Score 0–100 for the best resort you can reach that day. Days 4–7 are low confidence.</p>
+    <p class="small mute">Score 0–100 for the best resort you can reach that day. “unsure” = the forecasts disagree a lot on snow.</p>
     <div class="scroll"><div class="cal" id="cal"></div></div>
   </section>
 
@@ -150,7 +150,7 @@ function score(r,k){
   // untracked powder: snow of the 3 days before fades by the days after it fell, plus half of the ski day's own snow
   const at=(a,d)=>w[a]?.[d]??0,busy=d=>{const t=D.days[d]||'',wd=new Date(t+'T12:00').getDay();return wd==0||wd==6||t.slice(5)>='12-24'||t.slice(5)<='01-06'};
   // forecast snow above the ensemble median is scaled down to it (at most to 30%)
-  const damp=d=>w.em&&sn(w,d)>1?Math.min(1,Math.max(0.3,w.em[d]/sn(w,d))):1;
+  const damp=d=>w.em?.[d]!=null&&sn(w,d)>1?Math.min(1,Math.max(0.3,w.em[d]/sn(w,d))):1;
   const wet=d=>at('tmax',d)>1||at('rain',d)>=2; // warm or mixed: heavy snow, counts 60%
   // x = snow in the 24h to 9am of the day after d
   let powder=0,keep=1,storm=0,sd=0,run=true;
@@ -242,8 +242,9 @@ function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_heigh
 async function ensemble(days){
   const l=k=>R.map(r=>r[k]).join(','),a=await j(`https://ensemble-api.open-meteo.com/v1/ensemble?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&daily=snowfall_sum&models=ecmwf_ifs025&past_days=3&forecast_days=7&timezone=Europe/Rome`,25000);
   const q=(v,p)=>v[Math.min(v.length-1,Math.floor(p*v.length))];
-  return R.map((r,i)=>{const d=a[i].daily;if(d.time.join()!==days.join())return null;const ks=Object.keys(d).filter(k=>k.startsWith('snowfall_sum'));
-    const m=d.time.map((_,t)=>ks.map(k=>d[k][t]??0).sort((x,y)=>x-y));return{em:m.map(v=>q(v,0.5)),es:m.map(v=>Math.round(q(v,0.9)-q(v,0.1)))}})}
+  // days matched by date; null = no ensemble data for that day, so it never damps
+  return R.map((r,i)=>{const d=a[i].daily,ks=Object.keys(d).filter(k=>k.startsWith('snowfall_sum'));
+    const m=days.map(t=>{const x=d.time.indexOf(t);return x<0?null:ks.map(k=>d[k][x]??0).sort((x,y)=>x-y)});return{em:m.map(v=>v&&q(v,0.5)),es:m.map(v=>v&&Math.round(q(v,0.9)-q(v,0.1)))}})}
 async function weather(){
   const l=k=>R.map(r=>r[k]).join(',');
   const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
