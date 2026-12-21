@@ -51,7 +51,7 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 </div></header>
 
 <style>
-main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:14px;font-weight:600}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}
 .cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:0 calc(-1*var(--g) - var(--bw,1px));background:var(--bg);box-shadow:0 calc(-1*var(--g)) 0 var(--bg),4px 0 var(--bg),-4px 0 var(--bg);}.cap::before{content:'';position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
@@ -72,16 +72,16 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 <style>
 #detail{margin-top:0;padding-top:var(--g)!important}#topr{margin-top:0}#detail>.map:first-child{margin-top:0}
 .top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
-.top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
+.top li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
 .top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
-.empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
+.empty{padding:16px;border:1px dashed var(--line);border-radius:14px}
 .map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 @media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:calc(var(--cb,195px) + var(--sh) + var(--g));margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
-.top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
@@ -104,7 +104,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th:first-child,td:first-child{padding-right:0}td.sc{font-weight:800;color:var(--c,var(--mute));text-align:left}
 #rlist th,#rlist td{text-align:left;width:auto;padding-right:12px}#rlist td:nth-child(2){width:100%;white-space:normal}#rlist td.n{text-align:right}th{font-size:13px;color:var(--mute);font-weight:600}
@@ -112,7 +112,7 @@ th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600
 th button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}th button em{display:block;font-style:normal;font-size:10px;font-weight:400}th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 #tb .rg{font-weight:400;display:block;font-size:12px;color:var(--mute)}
-.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
+.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
@@ -299,7 +299,7 @@ ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)
 function renderRates(){
   const r=(st.rates||[]).slice().reverse(),fc=['','😞','😐','🙂','😃','🤩'];
   $('rbox').hidden=!r.length;$('rn').textContent=r.length;
-  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
+  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
 const COLS=[['sc','Score'],['sn','❄️ Snow'],['dp','📏 Base'],['sun','☀️ Sun'],['g','💨 Gusts'],['lo','🚡 Lifts'],['dr','🚗 Drive']]; // same order as the card stats
