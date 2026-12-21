@@ -67,7 +67,8 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .day .sc,.day .lab{color:var(--c)}.day .bar i{background:var(--c)}
 </style>
 <main class="wrap">
-  <div class="pnl" style="border-top:0"><div class="cap"></div>
+  <section id="topr" class="fold" aria-labelledby="trh">
+    <details open><summary><h2 id="trh">🏆 Top resorts</h2></summary>
 
 <style>
 #detail{margin-top:0}
@@ -80,8 +81,8 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
 .map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:calc(var(--cb,195px) + var(--g) + 1px);margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
-.top li{scroll-margin:calc(var(--cb,195px) + var(--g) + 8px) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:calc(var(--cb,195px) + var(--sh) + var(--g));margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
+.top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
@@ -93,11 +94,12 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(45deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
 .fold>details[open]>summary{position:sticky;top:var(--cb,0px);z-index:3;margin:calc(-1*var(--bw,1px)) calc(-1*var(--bw,1px)) 0;padding:calc(var(--g) + 1px);background:var(--bg);box-shadow:0 calc(-1*var(--g)) 0 var(--bg),4px 0 var(--bg),-4px 0 var(--bg);}.fold>details[open]>summary::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* open panel's title row pins under the header with its rounded top, like the top 10 */
-.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold>details>:not(summary)+:not(summary):not(#rbox){padding-top:0;margin-top:0}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
+.fold summary h2{margin:0;font-size:inherit}.fold>details>summary,.fold summary h2{line-height:24px}:root{--sh:calc(2*var(--g) + 27px)}#list #th{position:sticky;top:calc(var(--cb,0px) + var(--sh) - 1px);z-index:2;background:var(--card);padding-top:var(--g)!important;margin-top:calc(-1*var(--g))!important}#tb li{scroll-margin-top:calc(var(--cb,195px) + var(--sh) + 3*var(--g) + 48px)}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold>details>:not(summary)+:not(summary):not(#rbox){padding-top:0;margin-top:0}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
   <p id="stl" class="small mute"><button id="upb">↻ Update</button> <span id="status">Loading…</span></p>
-  </div>
+    </details>
+  </section>
 
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
@@ -115,17 +117,6 @@ td.n{font-variant-numeric:tabular-nums}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
-  <section id="rate" class="fold" aria-labelledby="rh">
-    <details><summary><h2 id="rh">⭐ Rate the day</h2></summary>
-    <div class="bar2">
-      <select id="rday" aria-label="Day"></select>
-      <select id="rres" aria-label="Resort"></select>
-      <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
-    </div>
-    <details id="rbox" hidden><summary><span>Your ratings (<span id="rn"></span>)</span></summary><div id="rlist"></div></details>
-    </details>
-  </section>
-
   <section id="list" class="fold" aria-labelledby="lh">
     <details><summary><h2 id="lh">🏔️ All resorts</h2></summary>
     <div class="bar2">
@@ -134,6 +125,17 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
     </div>
     <div id="th" class="sorts"></div>
     <ol class="top" id="tb"></ol>
+    </details>
+  </section>
+
+  <section id="rate" class="fold" aria-labelledby="rh">
+    <details><summary><h2 id="rh">⭐ Rate the day</h2></summary>
+    <div class="bar2">
+      <select id="rday" aria-label="Day"></select>
+      <select id="rres" aria-label="Resort"></select>
+      <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
+    </div>
+    <details id="rbox" hidden><summary><span>Your ratings (<span id="rn"></span>)</span></summary><div id="rlist"></div></details>
     </details>
   </section>
   <footer class="small mute">
