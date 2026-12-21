@@ -78,7 +78,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
 .map{display:block;width:100%;max-width:640px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>h2,#detail>.empty{grid-column:1/-1}#detail .map{top:214px;max-width:none;grid-column:2;grid-row:2}#detail .top{grid-column:1;grid-row:2}} /* computer: map right of the top 10, */
+@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>h2,#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:195px;max-width:none;grid-column:2;grid-row:2}#detail .top{grid-column:1;grid-row:2}} /* computer: map right of the top 10, */
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 #rate{margin-top:28px}.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
