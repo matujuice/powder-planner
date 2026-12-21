@@ -141,6 +141,10 @@ const st={favs:[],city:'Monza',max:3};
 try{Object.assign(st,JSON.parse(localStorage.getItem('pp')||'{}'))}catch(e){}
 
 function save(){try{localStorage.setItem('pp',JSON.stringify(st))}catch(e){}}
+// ratings also go to a hidden Google Form whose answers land in the 'Powder ratings' Sheet; unsent ones wait in st.out until online
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZUjaA2lucqS_-WvYIRLI1X-EBoBdPxw8RtRkKqTUIafpkdg/formResponse',FE='entry.872536103';
+function sync(){for(const x of (st.out||[]).slice())fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify(x)})}).then(()=>{st.out=st.out.filter(y=>y!==x);save()},()=>{})}
+addEventListener('online',sync);
 function toggleFav(id){const i=st.favs.indexOf(id);i<0?st.favs.push(id):st.favs.splice(i,1);save();render()}
 
 /* ---------- drive ---------- */
@@ -287,8 +291,8 @@ $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();sav
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const k=T+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=score(r,k);
-    st.rates=(st.rates||[]).filter(x=>!(x.d===D.days[k]&&x.id===r.id));st.rates.push({d:D.days[k],id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});save();render()}
-  const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);save();render()}
+    st.rates=(st.rates||[]).filter(x=>!(x.d===D.days[k]&&x.id===r.id));st.rates.push({d:D.days[k],id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});(st.out=st.out||[]).push(st.rates.at(-1));save();sync();render()}
+  const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
 ['reg','inrange'].forEach(i=>$(i).addEventListener('change',render));
@@ -343,6 +347,7 @@ async function refresh(){
   }catch(e){status(today()>=0?'could not refresh, showing saved data':'Could not load the forecast. Check your connection and reopen the page.')}
   busy=false;render();
 }
+st.out??=(st.rates||[]).slice();sync(); // first run also sends ratings made before syncing existed
 (async()=>{
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
