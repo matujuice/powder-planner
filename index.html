@@ -16,7 +16,8 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none} /* bars drew over card edges; swipe still works */
-#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:calc(var(--g) - 2px) 0;margin:0 -2px} /* calendar stays on top while scrolling */
+header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calendar stay on top while scrolling */
+#calbar{margin-top:8px;padding:calc(var(--g) - 2px)}
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,8 +25,8 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset
 <body>
 
 <style>
-header .wrap{padding-bottom:0}
-header h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}header h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
+header .wrap{padding-top:8px;padding-bottom:8px}main section{scroll-margin-top:var(--cb,300px)}.hd{padding-bottom:0}
+.hd h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:15px}
 .ctl .drv{grid-column:1/-1;display:block;order:1}.drv b{margin-left:6px}
@@ -38,13 +39,16 @@ header h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;m
 .ctl .chk{display:flex;grid-auto-flow:column;align-items:center;gap:8px;min-height:44px;font-size:16px;opacity:1}
 .chk input{width:22px;height:22px;accent-color:var(--acc);margin:0}
 </style>
+<div class="wrap hd"><h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1550d6"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M16 16V1A15 15 0 0 1 29 8.5Z" fill="#fff" fill-opacity=".3"/><path d="M16 16L29 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="2.2" fill="#fff"/></svg>Pow <span>Radar</span></h1></div>
 <header><div class="wrap">
-  <h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1550d6"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M16 16V1A15 15 0 0 1 29 8.5Z" fill="#fff" fill-opacity=".3"/><path d="M16 16L29 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="2.2" fill="#fff"/></svg>Pow <span>Radar</span></h1>
   <div class="ctl">
     <label>From<select id="city"></select></label>
     <label class="drv">Max drive <b id="maxv">3h00</b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3"><span id="marks"></span></span></label>
     <label class="chk"><input id="onlyfav" type="checkbox"> ★ Favourites only</label>
   </div>
+  <section id="calbar" class="pnl" aria-label="Next 7 days">
+    <div class="scroll"><div class="cal" id="cal"></div></div>
+  </section>
 </div></header>
 
 <style>
@@ -62,9 +66,6 @@ main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g
 <main class="wrap">
   <p id="stl" class="small mute"><span id="status">Loading…</span> <button id="upb">↻ Update</button></p>
   <div class="pnl">
-  <section id="calbar" aria-label="Next 7 days">
-    <div class="scroll"><div class="cal" id="cal"></div></div>
-  </section>
 
 <style>
 #detail{margin-top:0}
@@ -254,7 +255,7 @@ function render(){
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></button>`}).join('');
   const rv=$('rday').value||'0',ago=n=>{const x=new Date(days[T]+'T12:00');x.setDate(x.getDate()-n);return x};
   $('rday').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${-n}">${n===0?'Today':n===1?'Yesterday':esc(fmt.format(ago(n)))}</option>`).join('');$('rday').value=rv;
-  renderDetail(T+sel);renderTable(T);renderRates();
+  renderDetail(T+sel);renderTable(T+sel);renderRates();
 }
 function renderDetail(k){
   const all=scored(k,st.max+1),rs=all.filter(x=>near(x.d.h)).slice(0,10),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
@@ -314,7 +315,7 @@ function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.ci
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
-if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>document.documentElement.style.setProperty('--cb',e.target.offsetHeight+'px')).observe($('calbar')); // map sticks right where the calendar cuts the list
+if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>document.documentElement.style.setProperty('--cb',e.target.offsetHeight+'px')).observe(document.querySelector('header')); // map sticks right where the calendar cuts the list
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);li.classList.add('hl');g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
