@@ -82,7 +82,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .top li{scroll-margin:calc(var(--cb,195px) + var(--g) + 8px) 0 16px;transition:box-shadow .15s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
-.lk{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:13px;font-weight:400}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
+.lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 16px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
 .rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 #rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:var(--g)}
 .fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--g);font-weight:700}
@@ -270,9 +270,9 @@ function renderDetail(k){
   $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${bh[si].s.v}</i>`:'';
   $('detail').innerHTML=map(rs,far)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s;
-    return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}${links(x.r)}</span>
+    return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
-    ${info(x,s)}</li>`}).join('')}</ol>`
+    ${info(x,s)}${links(x.r)}</li>`}).join('')}</ol>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 // map: shaded relief (alps.jpg, AWS Terrain Tiles), snow drawn on high ground (snow.jpg mask) where resorts score well
@@ -307,9 +307,9 @@ function renderTable(T){
     .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&nf(x.name).includes(q));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l])=>`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`).join('');
-  $('tb').innerHTML=rows.map((x,n)=>`<li class="${x.so?grade(x.sc)[0]:''}${opn===x.r.id?' hl':''}" data-id="${esc(x.r.id)}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span>${links(x.r)}</span>
+  $('tb').innerHTML=rows.map((x,n)=>`<li class="${x.so?grade(x.sc)[0]:''}${opn===x.r.id?' hl':''}" data-id="${esc(x.r.id)}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${x.so?x.sc:'–'}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
-    ${x.so?info(x,x.so):'<p class="why">No forecast for this day.</p>'}</li>`).join('')||'<li>No resorts match.</li>';
+    ${x.so?info(x,x.so):'<p class="why">No forecast for this day.</p>'}${links(x.r)}</li>`).join('')||'<li>No resorts match.</li>';
 }
 
 /* ---------- controls ---------- */
