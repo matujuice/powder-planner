@@ -50,7 +50,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 
 <style>
 #stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
-#detail,#rate{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:4px 14px 14px}#detail .top li{background:var(--bg)} /* sections as panels */
+#detail,#rate{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:2px 8px 10px}@media (min-width:600px){#detail,#rate{padding:4px 14px 14px}}#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;padding:2px 2px 8px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -134,7 +134,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
     </details>
   </section>
   <footer class="small mute">
-    <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). Past snow and base depth come from the resort's report when it has one (“reported”), otherwise from weather models; coming days are always forecast. Lift counts are today's resort report and are used for every day (shut = closed today; weekend-only resorts count on Sat/Sun). Check the resort before you leave.</p>
+    <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). Past snow and base depth come from the resort's report when it has one (“reported”, else “forecast”), otherwise from weather models; coming days are always forecast. Lift counts are today's resort report and are used for every day (shut = closed today; weekend-only resorts count on Sat/Sun). Check the resort before you leave.</p>
     <p>Drive times avoid passes that normally close in winter but ignore traffic and snow on the road (≈ = straight-line estimate).</p>
     <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Drive times: from Monza and Torino read off Google Maps (Dec 2026); other cities <a href="https://project-osrm.org/">OSRM</a> x0.92 (about 7 min off on average), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
   </footer>
@@ -259,7 +259,7 @@ function renderDetail(k){
     const s=x.s,c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;
     return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a></span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
-    <span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}<em>new snow cm${s.rep?' · reported':''}</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span></li>`}).join('')}</ol>`
+    <span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}<em>${s.rep?'reported':'forecast'} cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span></li>`}).join('')}</ol>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 // map: shaded relief (alps.jpg, AWS Terrain Tiles), snow drawn on high ground (snow.jpg mask) where resorts score well
