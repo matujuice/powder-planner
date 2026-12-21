@@ -15,7 +15,7 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.scroll{overflow-x:auto}
+.scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none} /* bars drew over card edges; swipe still works */
 #calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:calc(var(--g) - 2px) 0;margin:0 -2px} /* calendar stays on top while scrolling */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -71,7 +71,7 @@ main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g
 .top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
-.top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.st .sn{grid-column:span 2}.lg{font-size:12px;color:var(--mute);line-height:1.6}
+.top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.st .sn{grid-column:span 2}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
@@ -79,15 +79,15 @@ main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g
 .map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 @media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:var(--cb,195px);margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
 .top li{scroll-margin:calc(var(--cb,195px) + 8px) 0 16px;transition:box-shadow .15s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
-.top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}#tb tr[data-id]{cursor:pointer}#tb tr.on,#tb tr.ex{background:color-mix(in srgb,var(--acc) 8%,var(--card))}#tb tr.on td{border-bottom:0}#tb tr.ex td{text-align:left;white-space:normal;padding:0 8px 12px}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
+.top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}#tb tr[data-id]{cursor:pointer}#tb tr.on,#tb tr.ex{background:color-mix(in srgb,var(--acc) 8%,var(--card))}#tb tr.on td{border-bottom:0}#list .scroll{container-type:inline-size}#tb tr.ex td>div{width:calc(100cqw - 16px);max-width:520px} /* details fit the visible width, not the wide table */#tb tr.ex td{text-align:left;white-space:normal;padding:0 8px 12px}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
-.lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
+.lk{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:4px;font-size:13px;font-weight:400}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
 .rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 #rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:var(--g)}
 .fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--g);font-weight:700}
 .fold>details>summary::-webkit-details-marker,#rbox>summary::-webkit-details-marker{display:none}
-.fold>details>summary::after,#rbox>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}
-.fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(90deg)}
+.fold>details>summary::after,#rbox>summary::after{content:'';width:7px;height:7px;margin-right:4px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
+.fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(45deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
 .fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
@@ -97,11 +97,11 @@ main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
-.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
+.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th:first-child,td:first-child{padding-right:0}td.sc{font-weight:800;color:var(--c,var(--mute));text-align:left}
-th{font-size:13px;color:var(--mute);font-weight:600}
+#rlist th,#rlist td{text-align:left;width:auto;padding-right:12px}#rlist td:nth-child(2){width:100%;white-space:normal}#rlist td.n{text-align:right}th{font-size:13px;color:var(--mute);font-weight:600}
 th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600}
 th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
@@ -228,7 +228,7 @@ function why(s,w){
   const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g),b=w?sky(...w[1]):a;
   return [head,snow,(a==b?up(a)+' all day':`${up(a)} morning, ${b} afternoon`)+(s.g>60?', lifts may stop.':'.')]}
 // shared by the top 10 cards and the All resorts rows: links, stats, the day in words
-const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a> · <a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
+const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a><a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
 function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}<em>${s.rep?'reported':'forecast'} cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
@@ -312,7 +312,7 @@ function renderTable(T){
   $('tb').innerHTML=rows.map(x=>`<tr data-id="${esc(x.r.id)}"${opn===x.r.id?' class="on"':''}><td><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">★</button></td><td class="n sc ${x.sc<0?'':grade(x.sc)[0]}">${x.sc<0?'–':x.sc}</td>
     <td>${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></td>
     ${c(x.p72,' grp')}${c(x.n72)}<td class="n">${x.lo<0?'?':x.lo?x.lo+'/'+x.lt:'shut'}</td>
-    <td class="n">${x.d.est?'≈':''}${fmtH(x.d.h)}</td></tr>${opn===x.r.id?`<tr class="ex"><td colspan="7">${links(x.r)}${x.so?info(x,x.so):'<p class="why">No forecast for this day.</p>'}</td></tr>`:''}`).join('')||`<tr><td colspan="7" style="text-align:left">No resorts match.</td></tr>`;
+    <td class="n">${x.d.est?'≈':''}${fmtH(x.d.h)}</td></tr>${opn===x.r.id?`<tr class="ex"><td colspan="7"><div>${links(x.r)}${x.so?info(x,x.so):'<p class="why">No forecast for this day.</p>'}</div></td></tr>`:''}`).join('')||`<tr><td colspan="7" style="text-align:left">No resorts match.</td></tr>`;
 }
 
 /* ---------- controls ---------- */
