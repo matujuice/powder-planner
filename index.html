@@ -226,7 +226,7 @@ function why(s,w){
   const head=s.rain?'Wet day':p>=20||n>=15?'Powder day':n>=5?'Snowy day':p>=8?'Fresh snow':s.storm>=5?'Tracked snow':'Groomers';
   const snow=(n>=5?`+${n} cm falling while you ski`:p>=8?`~${p} cm of fresh snow`:s.storm>=5?'recent snow, mostly tracked':'no new snow')+(s.dp==null?'':s.dp>=80?' on a solid base':s.dp<40?' on a thin base':' on a fair base');
   // morning 9-13 / afternoon 13-17: snowing, sunny, partly sunny or cloudy, plus wind
-  const sky=(sun,h,sn,g)=>[sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':sun>=h*.25?'partly sunny':'cloudy',g>60?'stormy':g>40?'windy':''].filter(Boolean).join(' and ');
+  const sky=(sun,h,sn,g)=>[sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':sun>=h*.25?'partly sunny':'cloudy',g>60?'very windy':g>40?'windy':''].filter(Boolean).join(' and ');
   const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g),b=w?sky(...w[1]):a;
   return [head,snow,(a==b?up(a)+' all day':`${up(a)} morning, ${b} afternoon`)+(s.g>60?', lifts may stop.':'.')]}
 // shared by the top 10 cards and the All resorts rows: links, stats, the day in words
