@@ -16,7 +16,7 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
-#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:10px 0 2px} /* calendar stays on top while scrolling */
+#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:calc(var(--g) - 2px) 0;margin:0 -2px} /* calendar stays on top while scrolling */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -48,9 +48,9 @@ header h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;m
 </div></header>
 
 <style>
-main.wrap{padding-top:12px}#stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
-.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 10px 10px}@media (min-width:600px){.pnl{padding:0 16px 16px}}#detail .top li{background:var(--bg)} /* sections as panels */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px 2px 8px}
+main.wrap{padding-top:12px}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}#detail .top li{background:var(--bg)} /* sections as panels */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .day .dn{font-weight:800;white-space:nowrap}.day .sc{font-size:28px;font-weight:800;line-height:1}
@@ -67,8 +67,8 @@ main.wrap{padding-top:12px}#stl{margin:0 0 12px;display:flex;align-items:center;
   </section>
 
 <style>
-#detail{margin-top:4px}
-.top{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+#detail{margin-top:0}
+.top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
 .top .nm{font-weight:800}.top .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.st .sn{grid-column:span 2}.lg{font-size:12px;color:var(--mute);line-height:1.6}
@@ -76,9 +76,9 @@ main.wrap{padding-top:12px}#stl{margin:0 0 12px;display:flex;align-items:center;
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
-.map{display:block;width:100%;max-width:640px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:195px;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
-.top li{scroll-margin:200px 0 16px;transition:box-shadow .15s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:var(--cb,195px);margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
+.top li{scroll-margin:calc(var(--cb,195px) + 8px) 0 16px;transition:box-shadow .15s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
@@ -111,9 +111,9 @@ footer{margin-top:16px}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
   <section id="rate" class="fold" aria-labelledby="rh">
-    <details><summary><h2 id="rh">How was it?</h2></summary>
+    <details><summary><h2 id="rh">⭐ Rate the day</h2></summary>
     <div class="bar2">
-      <select id="rday" aria-label="Day"><option value="0">Today</option><option value="-1">Yesterday</option></select>
+      <select id="rday" aria-label="Day"></select>
       <select id="rres" aria-label="Resort"></select>
       <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
     </div>
@@ -122,7 +122,7 @@ footer{margin-top:16px}footer a{color:var(--acc)}
   </section>
 
   <section id="list" class="fold" aria-labelledby="lh">
-    <details><summary><h2 id="lh">All resorts</h2></summary>
+    <details><summary><h2 id="lh">🏔️ All resorts</h2></summary>
     <div class="bar2">
       <select id="reg" aria-label="Region"><option value="">All regions</option></select>
       <input id="q" type="search" placeholder="Search resorts" aria-label="Search resorts by name" style="flex:1 1 160px">
@@ -235,15 +235,17 @@ function further(all){
 function render(){
   const T=today();if(T<0)return;
   const days=D.days;if(T+sel>=days.length)sel=0;
-  const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'short'});
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
     const v=best?best.s.v:0,[g,l]=grade(v);
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}">
-      <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])} <span class="lo">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
+      <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])}<span class="lo" style="display:block;font-weight:400">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
       <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span>
       <span class="lab small"><b>${l}</b>${best?.s.unsure??o>2?' · unsure':''}</span>
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></button>`}).join('');
+  const rv=$('rday').value||'0',ago=n=>{const x=new Date(days[T]+'T12:00');x.setDate(x.getDate()-n);return x};
+  $('rday').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${-n}">${n===0?'Today':n===1?'Yesterday':esc(fmt.format(ago(n)))}</option>`).join('');$('rday').value=rv;
   renderDetail(T+sel);renderTable(T);renderRates();
 }
 function renderDetail(k){
@@ -306,12 +308,13 @@ function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.ci
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
+if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>document.documentElement.style.setProperty('--cb',e.target.offsetHeight+'px')).observe($('calbar')); // map sticks right where the calendar cuts the list
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);li.classList.add('hl');g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
-  const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const k=T+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=score(r,k);
-    st.rates=(st.rates||[]).filter(x=>x.d!==D.days[k]); // one rating per day: a new one replaces that day's old one
-    st.rates.push({d:D.days[k],id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});(st.out=st.out||[]).push(st.rates.at(-1));save();sync();render()}
+  const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const n=+$('rday').value,k=T+n,x=new Date(D.days[T]+'T12:00');x.setDate(x.getDate()+n);const ds=x.toLocaleDateString('sv-SE'),r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
+    st.rates=(st.rates||[]).filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
+    st.rates.push({d:ds,id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});(st.out=st.out||[]).push(st.rates.at(-1));save();sync();render()}
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
