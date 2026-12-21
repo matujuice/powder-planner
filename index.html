@@ -54,7 +54,7 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 <style>
 main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}
-.cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:-1px calc(-1*var(--g) - 1px) 0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
+.cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:-1px calc(-1*var(--g) - 1px) 0;background:var(--bg)}.cap::before{content:'';position:absolute;inset:0 0 -1px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -93,7 +93,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
-  <p id="stl" class="small mute"><span id="status">Loading…</span> <button id="upb">↻ Update</button></p>
+  <p id="stl" class="small mute"><button id="upb">↻ Update</button> <span id="status">Loading…</span></p>
   </div>
 
 <style>
@@ -327,7 +327,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
   const tr=!e.target.closest('a,button')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;render()}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='dr'||k==='g'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
-$('reg').addEventListener('change',render);document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.parentNode.classList.contains('fold'))d.scrollIntoView({behavior:'smooth',block:'nearest'})},true); // opened panel slides into view below
+$('reg').addEventListener('change',render);
 $('q').addEventListener('input',render);
 
 /* ---------- load ---------- */
