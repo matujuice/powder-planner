@@ -26,23 +26,25 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calen
 
 <style>
 header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-top:var(--cb,300px)}.hd{padding-bottom:0}
-.hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.city{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0 12px}.city select{min-height:40px;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:0 10px;background:var(--card)}
+.city{display:flex;align-items:center;gap:8px;font-size:15px;min-height:0;overflow:hidden}.city select{min-height:40px;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:0 10px;background:var(--card)}
 .hd h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
-.ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
-.ctl label{display:flex;align-items:flex-start;gap:12px;font-size:15px}.drv b{line-height:40px;white-space:nowrap;font-variant-numeric:tabular-nums}.drv .sl{flex:1}
+.ctl{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
+.ctl label{font-size:15px}.drv{display:block}.dl{display:block;line-height:40px}.drv b{margin-left:6px;font-variant-numeric:tabular-nums}
+.cty{display:grid;grid-template-rows:1fr;margin-bottom:4px;transition:grid-template-rows .3s,opacity .3s,margin .3s}.mini .cty{grid-template-rows:0fr;opacity:0;margin-bottom:0} /* scrolled: city folds away, Max drive moves up beside Favourites */
 .ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:1px solid var(--line);background:var(--line)}
 .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
-.sl{position:relative;display:block;height:56px}.sl input{margin:14px 0 0!important}#marks i{position:absolute;top:38px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.sl{position:relative;display:block;height:52px}.sl input{margin:8px 0 0!important}#marks i{position:absolute;top:32px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
 .ctl b{font-size:18px}
-.ctl{align-items:start}.ctl .chk{align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(input:checked){color:var(--acc);border-color:var(--acc)}.chk:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}@media (max-width:599px){.fl{display:none}}
+.ctl .chk{position:absolute;top:var(--g);right:var(--g);display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(input:checked){color:var(--acc);border-color:var(--acc)}.chk:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 .chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 </style>
-<div class="wrap hd"><h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1550d6"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M16 16V1A15 15 0 0 1 29 8.5Z" fill="#fff" fill-opacity=".3"/><path d="M16 16L29 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="2.2" fill="#fff"/></svg>Pow <span>Radar</span></h1><label class="city">From<select id="city"></select></label></div>
+<div class="wrap hd"><h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1550d6"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M16 16V1A15 15 0 0 1 29 8.5Z" fill="#fff" fill-opacity=".3"/><path d="M16 16L29 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="2.2" fill="#fff"/></svg>Pow <span>Radar</span></h1></div>
 <header><div class="wrap">
   <div class="ctl">
-    <label class="drv"><b><span aria-hidden="true">🚗 </span><span id="maxv">3h00</span></b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3" aria-label="Max drive"><span id="marks"></span></span></label>
-    <label class="chk"><input id="onlyfav" type="checkbox"> ★<span class="fl"> Favourites</span></label>
+    <div class="cty"><label class="city">From<select id="city"></select></label></div>
+    <label class="drv"><span class="dl">Max drive <b id="maxv">3h00</b></span><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3"><span id="marks"></span></span></label>
+    <label class="chk"><input id="onlyfav" type="checkbox"> ★ Favourites</label>
   </div>
   <section id="calbar" class="pnl" aria-label="Next 7 days">
     <div class="scroll"><div class="cal" id="cal"></div></div>
@@ -273,7 +275,7 @@ function renderDetail(k){
     return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
     ${info(x,s)}${links(x.r)}</li>`}).join('')}</ol>`
-    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
+    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or turn off ★ Favourites.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 // map: shaded relief (alps.jpg, AWS Terrain Tiles), snow drawn on high ground (snow.jpg mask) where resorts score well
 function map(rs,all=rs){
