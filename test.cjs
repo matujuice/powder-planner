@@ -40,8 +40,8 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);
   const rp=(b,d24)=>L([15,20,1,'2026-12-01',b,b,d24,d24,d24,1,1,'2026-12-20T08:00:00Z']);
   r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,30); // measured 30 overnight, 0 before
-  // size: a 10 km resort scores 95% of a 150 km one on a storm day, and loses more after dry days
-  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,67);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.95);}
+  // size: a 10 km resort (~2 lifts) scores 60% of a 150 km one on a storm day, and loses more after dry days
+  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,43);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.6);}
   // drive further: only one resort just past the 3h range got snow -> hint names it; map drawn, at most 10 ranked
   {const f=wx(days(17),'2026-12-20T17:30:00Z');for(const id in f.weather)f.weather[id].snow=Array(10).fill(0);
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
