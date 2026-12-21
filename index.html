@@ -302,7 +302,7 @@ const SC=[['rate','Overall',[['😞','Bad'],['😐','Meh'],['🙂','OK'],['😃'
 const rds=()=>{const x=new Date(D.days[today()]+'T12:00');x.setDate(x.getDate()+ +$('rday').value);return x.toLocaleDateString('sv-SE')};
 function renderRates(){
   const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),fc=['','😞','😐','🙂','😃','🤩'];
-  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',(dr[b.dataset.k]??cur?.[b.dataset.k])==b.dataset.v));const n=Object.keys(dr).length;$('rsend').disabled=!n;$('rsend').textContent=n?'Send rating':cur?'Sent ✓':'Pick, then send';$('rn').textContent=r.length;
+  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',(dr[b.dataset.k]??cur?.[b.dataset.k])==b.dataset.v));const n=Object.keys(dr).length;$('rsend').disabled=!n;$('rsend').textContent=!n&&cur?'Saved ✓':'Save';$('rn').textContent=r.length;
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]||'–'}${SC.slice(1).map(([k,,o])=>x[k]?o[x[k]-1][0]:'').join('')}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
@@ -413,7 +413,7 @@ if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
   $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
-  $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" disabled>Pick, then send</button>';
+  $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" disabled>Save</button>';
   $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c)$('rres').value=c.id;dr={};renderRates()});$('rres').addEventListener('change',()=>{dr={};renderRates()});
   $('rres').innerHTML=[...R].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
   $('reg').innerHTML+=[...new Set(R.map(r=>r.region))].map(g=>`<option>${esc(g)}</option>`).join('');
