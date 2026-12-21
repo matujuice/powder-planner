@@ -81,7 +81,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 #rate{margin-top:28px}.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-#rlist table{margin-top:8px}#rlist textarea{width:100%;height:80px;font:12px monospace}
+#rlist table{margin-top:8px}#list summary{cursor:pointer}#list summary h2{display:inline}#rbox summary{cursor:pointer;margin-top:10px;font-weight:600}
 </style>
   <section id="detail" aria-live="polite"></section>
 
@@ -104,17 +104,17 @@ footer{margin-top:20px}footer a{color:var(--acc)}
 </style>
   <section id="rate" aria-labelledby="rh">
     <h2 id="rh">How was it?</h2>
-    <p class="small mute">Rate a day you skied. Ratings stay on this phone; send them to Claude to tune the scores.</p>
+    <p class="small mute">Rate a day you skied. Ratings and ★ save automatically and show on all your devices.</p>
     <div class="bar2">
       <select id="rday" aria-label="Day"><option value="0">Today</option><option value="-1">Yesterday</option></select>
       <select id="rres" aria-label="Resort"></select>
       <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
     </div>
-    <div id="rlist"></div>
+    <details id="rbox" hidden><summary>Your ratings (<span id="rn"></span>)</summary><div id="rlist"></div></details>
   </section>
 
   <section id="list" aria-labelledby="lh">
-    <h2 id="lh">All resorts</h2>
+    <details><summary><h2 id="lh">All resorts</h2></summary>
     <div class="bar2">
       <select id="reg" aria-label="Region"><option value="">All regions</option></select>
       <label><input id="inrange" type="checkbox" checked> Within my drive</label>
@@ -125,6 +125,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
         <tbody id="tb"></tbody>
       </table>
     </div>
+    </details>
   </section>
   <footer class="small mute">
     <p>Snow in cm at each resort's mid-upper slopes, by calendar day (last 24h = yesterday, next 24h = today). This is weather-model data, not resort-reported snow. Lift counts are today's resort report and are used for every day (shut = closed today; weekend-only resorts count on Sat/Sun). Check the resort before you leave.</p>
@@ -144,9 +145,17 @@ try{Object.assign(st,JSON.parse(localStorage.getItem('pp')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('pp',JSON.stringify(st))}catch(e){}}
 // ratings also go to a hidden Google Form whose answers land in the 'Powder ratings' Sheet; unsent ones wait in st.out until online
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZUjaA2lucqS_-WvYIRLI1X-EBoBdPxw8RtRkKqTUIafpkdg/formResponse',FE='entry.872536103';
-function sync(){for(const x of (st.out||[]).slice())fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify({...x,u:st.uid})})}).then(()=>{st.out=st.out.filter(y=>y!==x);save()},()=>{})}
+// sent rows stay in st.out for 15 min (x.t), because the published CSV lags a few minutes behind the Sheet
+const fly=new Set();
+function sync(){st.out=(st.out||[]).filter(x=>!x.t||Date.now()-x.t<9e5);save();for(const x of st.out)if(!x.t&&!fly.has(x)){fly.add(x);const{t,...y}=x;fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify({...y,u:st.uid})})}).then(()=>{x.t=Date.now();save()},()=>{}).finally(()=>fly.delete(x))}}
 addEventListener('online',sync);
-function toggleFav(id){const i=st.favs.indexOf(id);i<0?st.favs.push(id):st.favs.splice(i,1);save();render()}
+// the Sheet is also published read-only as CSV; all rows (the app has one user) rebuild ratings and favourites, newest row wins
+const CSV='CSV_URL';
+function merge(rows){let rates=[],favs=[];for(const x of rows){if(x.fav){favs=favs.filter(f=>f!==x.fav);if(x.on)favs.push(x.fav)}else if(x.deleted)rates=rates.filter(y=>y.d!==x.d||y.id!==x.id);else if(x.d){rates=rates.filter(y=>y.d!==x.d);rates.push(x)}}return{rates,favs}}
+async function pull(){try{const rows=[],res=await fetch(CSV);if(!res.ok||!CSV.startsWith('http'))return; // never wipe local data on a failed read
+  for(const l of (await res.text()).split('\n')){const m=l.match(/,"(\{.*\})"\r?$/);if(m)try{const x=JSON.parse(m[1].replace(/""/g,'"'));rows.push(x)}catch(e){}}
+  ({rates:st.rates,favs:st.favs}=merge([...rows,...st.out]));save();if(R.length)render()}catch(e){}}
+function toggleFav(id){const i=st.favs.indexOf(id);i<0?st.favs.push(id):st.favs.splice(i,1);st.out.push({fav:id,on:i<0?1:0});save();sync();render()}
 
 /* ---------- drive ---------- */
 function hav(a,b,c,d){const r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 12742*Math.asin(Math.sqrt(x))}
@@ -267,8 +276,9 @@ ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)
 }
 function renderRates(){
   const r=(st.rates||[]).slice().reverse(),fc=['','😞','😐','🙂','😃','🤩'];
+  $('rbox').hidden=!r.length;$('rn').textContent=r.length;
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
-    <details><summary class="small">Data to send</summary><textarea readonly>${esc(JSON.stringify(st.rates))}</textarea></details>`:'';
+`:'';
 }
 const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
 function renderTable(T){
@@ -350,7 +360,8 @@ async function refresh(){
   busy=false;render();
 }
 st.uid??=Date.now().toString(36)+Math.random().toString(36).slice(2,8);save(); // anonymous id per phone, so the Sheet can tell users apart
-st.out??=(st.rates||[]).slice();sync(); // first run also sends ratings made before syncing existed
+st.out??=(st.rates||[]).slice(); // first run also sends ratings made before syncing existed
+if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and favourites made before they synced
 (async()=>{
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
@@ -360,9 +371,9 @@ st.out??=(st.rates||[]).slice();sync(); // first run also sends ratings made bef
   applySettings();
   try{D=JSON.parse(localStorage.getItem('pp-wx'))}catch(e){}
   if(D)status('');
-  refresh();
+  refresh();pull();
 })();
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();pull()}});
 addEventListener('online',refresh);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
