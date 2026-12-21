@@ -16,7 +16,7 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
-#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:6px 0} /* calendar stays on top while scrolling */
+#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:10px 0 2px} /* calendar stays on top while scrolling */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,20 +24,19 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset
 <body>
 
 <style>
-header{background:linear-gradient(160deg,#0c2a52,#1550d6);color:#fff}
-header .wrap{padding-top:16px;padding-bottom:6px}
-header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
-.ctl{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center}
+header .wrap{padding-bottom:0}
+header h1{font-size:clamp(26px,5vw,34px);font-weight:800;margin:4px 0 12px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:12px 16px 4px}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:15px}
 .ctl .drv{grid-column:1/-1;display:block;order:1}.drv b{margin-left:6px}
-.ctl select{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#0c1b2a}
-.ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:2px solid #fff;background:#fff6}
-.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
-.sl{position:relative;display:block;height:52px}.sl input{margin:8px 0 0!important}#marks i{position:absolute;top:36px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 5px;border-radius:8px;background:#fff;color:#0c1b2a}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:#fff}
-.ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.ctl select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--card)}
+.ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:1px solid var(--line);background:var(--line)}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
+.sl{position:relative;display:block;height:52px}.sl input{margin:8px 0 0!important}#marks i{position:absolute;top:36px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
 .ctl b{font-size:18px}
 .ctl .chk{display:flex;grid-auto-flow:column;align-items:center;gap:8px;min-height:44px;font-size:16px;opacity:1}
-.chk input{width:22px;height:22px;accent-color:#fff;margin:0}
+.chk input{width:22px;height:22px;accent-color:var(--acc);margin:0}
 </style>
 <header><div class="wrap">
   <h1>Where's the powder?</h1>
@@ -49,12 +48,12 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 </div></header>
 
 <style>
-#stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
-.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:2px 8px 10px}@media (min-width:600px){.pnl{padding:6px 14px 14px}}#detail .top li{background:var(--bg)} /* sections as panels */
-.cal{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;padding:2px 2px 8px}
+main.wrap{padding-top:12px}#stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 10px 10px}@media (min-width:600px){.pnl{padding:0 16px 16px}}#detail .top li{background:var(--bg)} /* sections as panels */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px 2px 8px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.day .dn{font-weight:800}.day .sc{font-size:28px;font-weight:800;line-height:1}
+.day .dn{font-weight:800;white-space:nowrap}.day .sc{font-size:28px;font-weight:800;line-height:1}
 .day .bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}.day .bar i{display:block;height:100%}
 .day .lo{font-size:12px;color:var(--mute)}
 .g4{--c:var(--g4)}.g3{--c:var(--g3)}.g2{--c:var(--g2)}.g1{--c:var(--g1)}
@@ -68,7 +67,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
   </section>
 
 <style>
-#detail{margin-top:6px}
+#detail{margin-top:4px}
 .top{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
@@ -77,8 +76,10 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
-.map{display:block;width:100%;max-width:640px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:195px;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1}} /* computer: map right of the top 10, */
+.map{display:block;width:100%;max-width:640px;margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:195px;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
+.top li{scroll-margin:200px 0 16px;transition:box-shadow .15s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 .rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -88,14 +89,14 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .fold>details>summary::after,#rbox>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}
 .fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(90deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
-.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:10px 12px}.fold{margin-top:12px}.fold>details{margin:0}#rbox{margin:0 12px 12px}
+.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:12px 16px}.fold{margin-top:12px}.fold>details{margin:0}#rbox{margin:0 16px 16px}#rbox>summary{font-weight:400;padding:12px 16px}
 </style>
   <section id="detail" aria-live="polite"></section>
   </div>
 
 <style>
-.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
-.bar2 select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.bar2 select,.bar2 input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
 th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -106,7 +107,7 @@ th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 td .rg{display:block;font-size:12px;color:var(--mute)}
 .hi{color:var(--snow);font-weight:800}
-footer{margin-top:20px}footer a{color:var(--acc)}
+footer{margin-top:16px}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
   <section id="rate" class="fold" aria-labelledby="rh">
@@ -124,7 +125,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
     <details><summary><h2 id="lh">All resorts</h2></summary>
     <div class="bar2">
       <select id="reg" aria-label="Region"><option value="">All regions</option></select>
-      <label><input id="inrange" type="checkbox" checked> Within my drive</label>
+      <input id="q" type="search" placeholder="Search resorts" aria-label="Search resorts by name" style="flex:1 1 160px">
     </div>
     <div class="scroll">
       <table>
@@ -247,17 +248,17 @@ function render(){
   renderDetail(T+sel);renderTable(T);renderRates();
 }
 function renderDetail(k){
-  const all=scored(k,st.max+1),rs=all.filter(x=>near(x.d.h)).slice(0,10),f=further(all),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
+  const all=scored(k,st.max+1),rs=all.filter(x=>near(x.d.h)).slice(0,10),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
   // slider track: each drive step coloured by the best score reachable within it that day
   const far=scored(k,5),hs=[];for(let h=1;h<=5;h+=0.25)hs.push(h);
   const bh=hs.map(h=>far.find(x=>rnd(x.d.h)<=h)),top=bh.at(-1)?.s.v??0;
   $('max').style.background=`linear-gradient(to right,${bh.map((b,i)=>`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`).join()})`;
-  // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h; ➕ = drive further pays off (see further)
-  const si=bh.findIndex(b=>b&&b.s.v>=top-5),ui=f.up&&hs.findIndex(h=>rnd(f.up.d.h)<=h),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
-  $('marks').innerHTML=(si>=0&&top?`<i style="${at(si)}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${si===ui?'➕':''}${bh[si].s.v}</i>`:'')+(f.up&&ui!==si?`<i style="${at(ui)}" title="${f.up.s.v} at ${nm(f.up)} in ${fmtH(f.up.d.h)}">➕${f.up.s.v}</i>`:'');
+  // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h
+  const si=bh.findIndex(b=>b&&b.s.v>=top-5),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
+  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${bh[si].s.v}</i>`:'';
   $('detail').innerHTML=map(rs,far)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s,c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;
-    return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a></span></span>
+    return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a></span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
     <span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}<em>${s.rep?'reported':'forecast'} cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span></li>`}).join('')}</ol>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
@@ -272,7 +273,7 @@ function map(rs,all=rs){
   const cl=(v,m)=>Math.max(0,Math.min(m,v)),vx=cl((Math.max(...xs)+Math.min(...xs)-w)/2,600-w),vy=cl((Math.max(...ys)+Math.min(...ys)-h)/2,H-h),f=v=>(v*z).toFixed(1);
   // worst first so the best are drawn on top
   const dot=(x,n)=>{const cx=X(x.r.lon).toFixed(1),cy=Y(x.r.lat).toFixed(1);
-    return`<g><title>${esc(x.r.name)} · ${x.s.v}</title><circle cx="${cx}" cy="${cy}" r="${f(11)}" style="fill:var(--${grade(x.s.v)[0]});stroke:#fff;stroke-width:${f(1.5)}"/><text x="${cx}" y="${cy}" dy="${f(4.5)}" text-anchor="middle" fill="#fff" style="font-size:${f(13)}px;font-weight:700;stroke:#0009;stroke-width:${f(2.5)}px;paint-order:stroke">${n+1}</text></g>`};
+    return`<g class="dot" data-n="${n}"><title>${esc(x.r.name)} · ${x.s.v}</title><circle cx="${cx}" cy="${cy}" r="${f(11)}" style="fill:var(--${grade(x.s.v)[0]});stroke:#fff;stroke-width:${f(1.5)}"/><text x="${cx}" y="${cy}" dy="${f(4.5)}" text-anchor="middle" fill="#fff" style="font-size:${f(13)}px;font-weight:700;stroke:#0009;stroke-width:${f(2.5)}px;paint-order:stroke">${n+1}</text></g>`};
   return `<svg class="map" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of the top 10 resorts from ${esc(st.city)}">
 <defs><radialGradient id="sn"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="${H}"><image href="snow.jpg?v=3" width="600" height="${H}" preserveAspectRatio="none"/></mask></defs>
@@ -288,10 +289,10 @@ function renderRates(){
 }
 const COLS=[['fav',''],['name','Resort'],['p24','Last 24h'],['p48','48h'],['p72','72h'],['n24','Next 24h'],['n48','48h'],['n72','72h'],['lo','Lifts'],['dr','Drive']];
 function renderTable(T){
-  const reg=$('reg').value,of=st.onlyFav,ir=$('inrange').checked;
+  const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const w=W(r.id),d=drive(i),s=(a,b)=>{let t=0;for(let k=a;k<=b;k++){if(w?.snow?.[k]==null)return null;t+=w.snow[k]}return t};
     return{r,i,d,fav:st.favs.includes(r.id),name:r.name,p24:s(T-1,T-1),p48:s(T-2,T-1),p72:s(T-3,T-1),n24:s(T,T),n48:s(T,T+1),n72:s(T,T+2),lo:lifts(r.id,T)??-1,lt:L.r?.[r.id]?.[1],dr:d.h}})
-    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&(!ir||near(x.d.h)));
+    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&nf(x.name).includes(q));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l],j)=>`<th${j===5?' class="grp"':''}>${l?`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`:''}</th>`).join('');
   const c=(v,x='')=>`<td class="n${x}${v>=10?' hi':''}">${v==null?'?':Math.round(v)||'·'}</td>`;
@@ -305,6 +306,8 @@ function renderTable(T){
 function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max)}
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
+// tap a map number or a list entry: both light up; from the map, scroll to the entry
+$('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);li.classList.add('hl');g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const k=T+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=score(r,k);
@@ -313,7 +316,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
-['reg','inrange'].forEach(i=>$(i).addEventListener('change',render));
+$('reg').addEventListener('change',render);$('q').addEventListener('input',render);
 
 /* ---------- load ---------- */
 const HOUR=36e5,DAILY={snow:['snowfall_sum',1],sun:['sunshine_duration',1/3600],gust:['wind_gusts_10m_max',1],tmax:['temperature_2m_max',1],rain:['rain_sum',1]};
