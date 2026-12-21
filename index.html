@@ -16,7 +16,7 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
-#calbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0} /* calendar stays on top while scrolling */
+#calbar{position:sticky;top:0;z-index:5;background:var(--card);padding:6px 0} /* calendar stays on top while scrolling */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -50,7 +50,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 
 <style>
 #stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
-#detail,#rate{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:2px 8px 10px}@media (min-width:600px){#detail,#rate{padding:4px 14px 14px}}#detail .top li{background:var(--bg)} /* sections as panels */
+.pnl,#rate{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:2px 8px 10px}@media (min-width:600px){.pnl,#rate{padding:4px 14px 14px}}#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(118px,1fr));gap:8px;padding:2px 2px 8px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -62,6 +62,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 </style>
 <main class="wrap">
   <p id="stl" class="small mute"><span id="status">Loading…</span> <button id="upb">↻ Update</button></p>
+  <div class="pnl">
   <h2 id="ch">Next 7 days</h2>
   <section id="calbar" aria-labelledby="ch">
     <div class="scroll"><div class="cal" id="cal"></div></div>
@@ -91,6 +92,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 #list summary h2{margin:0;font-size:inherit}#list>details>:not(summary),#rlist{padding:10px 12px}
 </style>
   <section id="detail" aria-live="polite"></section>
+  </div>
 
 <style>
 #list{margin-top:4px}
