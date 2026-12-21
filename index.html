@@ -29,14 +29,14 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 .hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.city{display:flex;align-items:center;gap:8px;font-size:15px;margin:4px 0 12px}.city select{min-height:40px;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:0 10px;background:var(--card)}
 .hd h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
-.ctl label{display:flex;align-items:flex-start;gap:12px;font-size:15px}.drv b{line-height:24px;white-space:nowrap;font-variant-numeric:tabular-nums}.drv .sl{flex:1}
+.ctl label{display:flex;align-items:flex-start;gap:12px;font-size:15px}.drv b{line-height:40px;white-space:nowrap;font-variant-numeric:tabular-nums}.drv .sl{flex:1}
 .ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:1px solid var(--line);background:var(--line)}
 .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
-.sl{position:relative;display:block;height:48px}.sl input{margin:6px 0 0!important}#marks i{position:absolute;top:30px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.sl{position:relative;display:block;height:56px}.sl input{margin:14px 0 0!important}#marks i{position:absolute;top:38px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
 .ctl b{font-size:18px}
-.ctl .chk{align-items:center;gap:6px;line-height:24px;font-size:16px;white-space:nowrap;padding:10px 0;margin:-10px 0}@media (max-width:599px){.fl{display:none}}
-.chk input{width:22px;height:22px;accent-color:var(--acc);margin:0}
+.ctl{align-items:start}.ctl .chk{align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(input:checked){color:var(--acc);border-color:var(--acc)}.chk:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}@media (max-width:599px){.fl{display:none}}
+.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 </style>
 <div class="wrap hd"><h1><svg class="logo" aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#1550d6"/><circle cx="16" cy="16" r="10" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><circle cx="16" cy="16" r="5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="M16 16V1A15 15 0 0 1 29 8.5Z" fill="#fff" fill-opacity=".3"/><path d="M16 16L29 8.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="10" r="2.2" fill="#fff"/></svg>Pow <span>Radar</span></h1><label class="city">From<select id="city"></select></label></div>
 <header><div class="wrap">
@@ -50,7 +50,7 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 </div></header>
 
 <style>
-main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}
 .cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:0 calc(-1*var(--g) - var(--bw,1px));background:var(--bg);box-shadow:0 calc(-1*var(--g)) 0 var(--bg),4px 0 var(--bg),-4px 0 var(--bg);}.cap::before{content:'';position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
@@ -83,7 +83,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
-.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.rb{min-width:40px;min-height:40px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 #rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:var(--g)}
 .fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--g);font-weight:700}
 .fold>details>summary::-webkit-details-marker,#rbox>summary::-webkit-details-marker{display:none}
@@ -99,7 +99,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
-.bar2 select,.bar2 input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.bar2 select,.bar2 input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
@@ -109,7 +109,7 @@ th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600
 th button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}th button em{display:block;font-style:normal;font-size:10px;font-weight:400}th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 #tb .rg{font-weight:400;display:block;font-size:12px;color:var(--mute)}
-.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
+.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
@@ -252,7 +252,7 @@ function render(){
     const v=best?best.s.v:0,[g,l]=grade(v);
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])}<span class="lo" style="display:block;font-weight:400">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
-      <span class="sc">${best?v:'–'}</span><span class="more"><span class="bar"><i style="width:${v}%"></i></span>
+      <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span><span class="more">
       <span class="lab small"><b>${l}</b>${best?.s.unsure??o>2?' · unsure':''}</span>
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></span></button>`}).join('');
   const rv=$('rday').value||'0',ago=n=>{const x=new Date(days[T]+'T12:00');x.setDate(x.getDate()-n);return x};
