@@ -17,7 +17,7 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none} /* bars drew over card edges; swipe still works */
 header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calendar stay on top while scrolling */
-#calbar{margin-top:8px;padding:calc(var(--g) - 2px)}
+#calbar{margin-top:var(--g);padding:calc(var(--g) - 2px)}
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -25,7 +25,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calen
 <body>
 
 <style>
-header .wrap{padding-top:8px;padding-bottom:8px}main section{scroll-margin-top:var(--cb,300px)}.hd{padding-bottom:0}
+header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-top:var(--cb,300px)}.hd{padding-bottom:0}
 .hd h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:15px}
@@ -52,8 +52,8 @@ header .wrap{padding-top:8px;padding-bottom:8px}main section{scroll-margin-top:v
 </div></header>
 
 <style>
-main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:0 0 var(--g);display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
-.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}#detail .top li{background:var(--bg)} /* sections as panels */
+main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:0 0 var(--g);display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+.pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
