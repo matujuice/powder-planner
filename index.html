@@ -81,7 +81,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:14px}
 .map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 @media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:calc(var(--cb,195px) + var(--sh) + var(--g));margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
-.top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 3px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
@@ -249,7 +249,7 @@ function further(all){
 function render(){
   const T=today();if(T<0)return;
   const days=D.days;if(T+sel>=days.length)sel=0;
-  const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
     const v=best?best.s.v:0,[g,l]=grade(v);
@@ -299,7 +299,7 @@ ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)
 function renderRates(){
   const r=(st.rates||[]).slice().reverse(),fc=['','😞','😐','🙂','😃','🤩'];
   $('rbox').hidden=!r.length;$('rn').textContent=r.length;
-  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
+  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
 const COLS=[['sc','Score'],['sn','❄️ Snow'],['dp','📏 Base'],['sun','☀️ Sun'],['g','💨 Gusts'],['lo','🚡 Lifts'],['dr','🚗 Drive']]; // same order as the card stats
@@ -377,9 +377,9 @@ async function weather(){
   return{at:Date.now(),days,weather:w};
 }
 function status(msg){
-  const ok=today()>=0,at=D&&new Date(D.at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  const ok=today()>=0,at=D&&new Date(D.at).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   $('status').textContent=ok?`${R.length} resorts · updated ${at}${msg?' · '+msg:''}`:msg;
-  $('lupd').textContent=L.at?'('+new Date(L.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+')':'';
+  $('lupd').textContent=L.at?'('+new Date(L.at).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+')':'';
   $('upd').textContent=ok?`Last refresh: ${at}.`:'';
 }
 let busy=false;
