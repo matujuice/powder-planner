@@ -156,7 +156,7 @@ const fly=new Set();
 function sync(){st.out=(st.out||[]).filter(x=>!x.t||Date.now()-x.t<9e5);save();for(const x of st.out)if(!x.t&&!fly.has(x)){fly.add(x);const{t,...y}=x;fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify({...y,u:st.uid})})}).then(()=>{x.t=Date.now();save()},()=>{}).finally(()=>fly.delete(x))}}
 addEventListener('online',sync);
 // the Sheet is also published read-only as CSV; all rows (the app has one user) rebuild ratings and favourites, newest row wins
-const CSV='CSV_URL';
+const CSV='https://docs.google.com/spreadsheets/d/1-9gWuw6JeQMtSNwcHJxStnOjlTZLsqSgDvZAiANladM/gviz/tq?tqx=out:csv&gid=2082913256';
 function merge(rows){let rates=[],favs=[];for(const x of rows){if(x.fav){favs=favs.filter(f=>f!==x.fav);if(x.on)favs.push(x.fav)}else if(x.deleted)rates=rates.filter(y=>y.d!==x.d||y.id!==x.id);else if(x.d){rates=rates.filter(y=>y.d!==x.d);rates.push(x)}}return{rates,favs}}
 async function pull(){try{const rows=[],res=await fetch(CSV);if(!res.ok||!CSV.startsWith('http'))return; // never wipe local data on a failed read
   for(const l of (await res.text()).split('\n')){const m=l.match(/,"(\{.*\})"\r?$/);if(m)try{const x=JSON.parse(m[1].replace(/""/g,'"'));rows.push(x)}catch(e){}}
