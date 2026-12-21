@@ -298,7 +298,7 @@ function map(rs,all=rs){
 ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#111;stroke:#fff;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#111;font-size:${f(13)}px;font-weight:700;stroke:#fff;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
 function renderRates(){
-  const r=(st.rates||[]).slice().reverse(),fc=['','😞','😐','🙂','😃','🤩'];
+  const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),fc=['','😞','😐','🙂','😃','🤩'];
   $('rbox').hidden=!r.length;$('rn').textContent=r.length;
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
