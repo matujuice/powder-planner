@@ -106,7 +106,7 @@ th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600
 th button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}th button em{display:block;font-style:normal;font-size:10px;font-weight:400}th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 td .rg{display:block;font-size:12px;color:var(--mute)}
-.hi{color:var(--snow);font-weight:800}
+.hi{color:var(--snow);font-weight:800}#tb small{font-size:9px;margin-left:1px;color:var(--mute)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
@@ -301,7 +301,7 @@ function renderRates(){
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
-const COLS=[['fav',''],['sc','Score'],['name','Resort'],['sn','3d cm','❄️'],['dp','base','📏'],['sun','sun','☀️'],['g','gusts','💨'],['lo','lifts','🚡'],['dr','drive','🚗']];
+const COLS=[['fav',''],['sc','Score'],['name','Resort'],['sn','cm','❄️'],['dp','base','📏'],['sun','sun','☀️'],['g','gusts','💨'],['lo','lifts','🚡'],['dr','drive','🚗']];
 function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const d=drive(i),so=score(r,T);
@@ -312,7 +312,7 @@ function renderTable(T){
   const c=(v,f=Math.round,x='')=>`<td class="n${x}">${v<0?'–':f(v)}</td>`;
   $('tb').innerHTML=rows.map(x=>`<tr data-id="${esc(x.r.id)}"${opn===x.r.id?' class="on"':''}><td><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">★</button></td><td class="n sc ${x.sc<0?'':grade(x.sc)[0]}">${x.sc<0?'–':x.sc}</td>
     <td>${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></td>
-    ${c(x.sn,v=>`<span class="${v>=10?'hi':''}">${Math.round(v)||'·'}</span>`,' grp')}${c(x.dp)}${c(x.sun,v=>v.toFixed(1)+'h')}${c(x.g)}<td class="n">${x.lo<0?'?':x.lo?x.lo+'/'+x.lt:'shut'}</td>
+    ${c(x.sn,v=>`<span class="${v>=10?'hi':''}">${Math.round(v)}</span><small>3d</small> ${Math.round(x.so.h24??0)}<small>24h</small>`,' grp')}${c(x.dp)}${c(x.sun,v=>v.toFixed(1)+'h')}${c(x.g)}<td class="n">${x.lo<0?'?':x.lo?x.lo+'/'+x.lt:'shut'}</td>
     <td class="n">${x.d.est?'≈':''}${fmtH(x.d.h)}</td></tr>${opn===x.r.id?`<tr class="ex"><td colspan="9"><div>${links(x.r)}${x.so?say(x.so):'<p class="why">No forecast for this day.</p>'}</div></td></tr>`:''}`).join('')||`<tr><td colspan="9" style="text-align:left">No resorts match.</td></tr>`;
 }
 
