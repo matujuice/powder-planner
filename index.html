@@ -54,7 +54,7 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 <style>
 main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}
-.cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:-1px calc(-1*var(--g) - 1px) 0;background:var(--bg)}.cap::before{content:'';position:absolute;inset:0 0 -1px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
+.cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:0 calc(-1*var(--g) - 1px);background:var(--bg)}.cap::before{content:'';position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
 .day[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -65,7 +65,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .day .sc,.day .lab{color:var(--c)}.day .bar i{background:var(--c)}
 </style>
 <main class="wrap">
-  <div class="pnl"><div class="cap"></div>
+  <div class="pnl" style="border-top:0;border-radius:0 0 14px 14px"><div class="cap"></div>
 
 <style>
 #detail{margin-top:0}
@@ -90,7 +90,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fold>details>summary::after,#rbox>summary::after{content:'';width:7px;height:7px;margin-right:4px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s}
 .fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(45deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
-.fold>details[open]>summary{position:sticky;top:var(--cb,0px);z-index:3;margin:-1px -1px 0;padding:calc(var(--g) + 1px);background:var(--bg)}.fold>details[open]>summary::before{content:'';position:absolute;inset:0 0 calc(-1*var(--g) - 1px);z-index:-1;pointer-events:none;background:linear-gradient(var(--line),var(--line)) 0 calc(100% - var(--g))/100% 1px no-repeat,var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* open panel's title row pins under the header with its rounded top, like the top 10 */
+.fold>details[open]>summary{position:sticky;top:var(--cb,0px);z-index:3;margin:-1px -1px 0;padding:calc(var(--g) + 1px);background:var(--bg)}.fold>details[open]>summary::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* open panel's title row pins under the header with its rounded top, like the top 10 */
 .fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
