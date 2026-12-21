@@ -34,7 +34,7 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 .cty{grid-column:1/-1;display:grid;grid-template-rows:1fr;margin-bottom:4px;transition:grid-template-rows .3s,opacity .3s,margin .3s}.mini .cty{grid-template-rows:0fr;opacity:0;margin-bottom:0} /* scrolled: city row folds away */
 .ctl input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:1px solid var(--line);background:var(--line)}
 .ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
-.sl{position:relative;display:block;height:56px}.sl input{margin:14px 0 0!important}#marks i{position:absolute;top:38px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
+.sl{position:relative;display:block;height:56px}.sl input{margin:14px 0 0!important}#marks i{cursor:pointer;position:absolute;top:38px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:8px;background:var(--ink);color:var(--card)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--ink)}
 .ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:3px solid var(--ink)}
 .ctl b{font-size:18px}
 .ctl .chk{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(input:checked){color:var(--acc);border-color:var(--acc)}.chk:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
@@ -253,11 +253,11 @@ function render(){
   const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
-    const v=best?best.s.v:0,[g,l]=grade(v);
+    const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'];
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])}<span class="sd"> ${dt.getDate()}/${dt.getMonth()+1}</span><span class="lo" style="display:block;font-weight:400">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
       <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span><span class="more">
-      <span class="lab small"><b>${l}</b>${best?.s.unsure??o>2?' · unsure':''}</span>
+      <span class="lab small"><b>${l}</b>${best&&(best.s.unsure??o>2)?' · unsure':''}</span>
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></span></button>`}).join('');
   const rv=$('rday').value||'0',ago=n=>{const x=new Date(days[T]+'T12:00');x.setDate(x.getDate()-n);return x};
   $('rday').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${-n}">${n===0?'Today':n===1?'Yesterday':esc(fmt.format(ago(n)))}</option>`).join('');$('rday').value=rv;
@@ -271,7 +271,7 @@ function renderDetail(k){
   $('max').style.background=`linear-gradient(to right,${bh.map((b,i)=>`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`).join()})`;
   // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h
   const si=bh.findIndex(b=>b&&b.s.v>=top-5),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
-  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${bh[si].s.v}</i>`:'';
+  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" data-h="${hs[si]}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${bh[si].s.v}</i>`:'';
   $('detail').innerHTML=map(rs,far)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s;
     return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
@@ -320,6 +320,7 @@ function renderTable(T){
 function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max)}
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
+$('marks').addEventListener('click',e=>{const h=e.target.closest('[data-h]')?.dataset.h;if(h){e.preventDefault();$('max').value=h;$('max').dispatchEvent(new Event('input'))}});
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
 if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>{const d=document.documentElement.style;d.setProperty('--cb',e.target.offsetHeight+'px');d.setProperty('--bw',getComputedStyle(document.querySelector('.pnl')).borderLeftWidth)}).observe(document.querySelector('header')); // map sticks right where the calendar cuts the list
 // smooth motion: cards grow and shrink, panels slide open, calendar shrinks once scrolled past the title
@@ -329,7 +330,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('summary'),d=s?.p
   const a=d.offsetHeight,shut=d.open;d.open=!shut;const b=d.offsetHeight;if(shut)d.open=true;d.style.overflow='clip';
   d.animate({height:[a+'px',b+'px']},ease).onfinish=()=>{if(shut)d.open=false;d.style.overflow=''}});
 addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('mini',scrollY>8)/* shrink as soon as scrolling starts, grow back at the top */},{passive:true});
-$('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'start'})/* start: the card grows after the scroll is planned */});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render();$('cal').querySelector(`.day[data-o="${sel}"]`)?.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'nearest'})}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const n=+$('rday').value,k=T+n,x=new Date(D.days[T]+'T12:00');x.setDate(x.getDate()+n);const ds=x.toLocaleDateString('sv-SE'),r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
