@@ -104,7 +104,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
-.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}#card{width:100%;display:grid;gap:12px}#card p{margin:0;font-size:14px;color:var(--mute)}.rrow b{display:block;font-size:14px;margin-bottom:6px}.rrow>span{display:flex;gap:6px}.rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;line-height:1.1;color:var(--ink)}.rb small{font-size:11px;color:var(--mute)}.rb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
+.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.send{min-height:44px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600}.send:disabled{background:var(--line);color:var(--mute)}#card{width:100%;display:grid;gap:12px}#card p{margin:0;font-size:14px;color:var(--mute)}.rrow b{display:block;font-size:14px;margin-bottom:6px}.rrow>span{display:flex;gap:6px}.rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;line-height:1.1;color:var(--ink)}.rb small{font-size:11px;color:var(--mute)}.rb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th:first-child,td:first-child{padding-right:0}td.sc{font-weight:800;color:var(--c,var(--mute));text-align:left}
@@ -156,7 +156,7 @@ function save(){try{localStorage.setItem('pp',JSON.stringify(st))}catch(e){}}
 // ratings also go to a hidden Google Form whose answers land in the 'Powder ratings' Sheet; unsent ones wait in st.out until online
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZUjaA2lucqS_-WvYIRLI1X-EBoBdPxw8RtRkKqTUIafpkdg/formResponse',FE='entry.872536103';
 // sent rows stay in st.out for 15 min (x.t), because the published CSV lags a few minutes behind the Sheet
-const fly=new Set();let sT;
+const fly=new Set();let dr={}; // scorecard taps not sent yet
 function sync(){st.out=(st.out||[]).filter(x=>!x.t||Date.now()-x.t<9e5);save();for(const x of st.out)if(!x.t&&!fly.has(x)){fly.add(x);const{t,...y}=x;fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify({...y,u:st.uid})})}).then(()=>{x.t=Date.now();save()},()=>{}).finally(()=>fly.delete(x))}}
 addEventListener('online',sync);
 // the Sheet is also published read-only as CSV; all rows (the app has one user) rebuild ratings and favourites, newest row wins
@@ -302,7 +302,7 @@ const SC=[['rate','Overall',[['😞','Bad'],['😐','Meh'],['🙂','OK'],['😃'
 const rds=()=>{const x=new Date(D.days[today()]+'T12:00');x.setDate(x.getDate()+ +$('rday').value);return x.toLocaleDateString('sv-SE')};
 function renderRates(){
   const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),fc=['','😞','😐','🙂','😃','🤩'];
-  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',cur?.[b.dataset.k]==b.dataset.v));$('rn').textContent=r.length;
+  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',(dr[b.dataset.k]??cur?.[b.dataset.k])==b.dataset.v));const n=Object.keys(dr).length;$('rsend').disabled=!n;$('rsend').textContent=n?'Send rating':cur?'Sent ✓':'Pick, then send';$('rn').textContent=r.length;
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]||'–'}${SC.slice(1).map(([k,,o])=>x[k]?o[x[k]-1][0]:'').join('')}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
@@ -336,11 +336,11 @@ addEventListener('scroll',()=>{document.querySelector('header').classList.toggle
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'start'})/* start: the card grows after the scroll is planned */});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render();$('cal').querySelector(`.day[data-o="${sel}"]`)?.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'nearest'})}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
-  const rk=e.target.closest('[data-k]');if(rk&&today()>=0){const ds=rds(),k=today()+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
+  const rk=e.target.closest('[data-k]');if(rk){dr[rk.dataset.k]=+rk.dataset.v;renderRates()}
+  if(e.target.closest('#rsend')&&today()>=0){const ds=rds(),k=today()+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
     const old=st.rates.find(x=>x.d===ds&&x.id===r.id)||{};st.rates=st.rates.filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
-    st.rates.push({...old,d:ds,id:r.id,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo,fog:s.fog}),[rk.dataset.k]:+rk.dataset.v});
-    // every tap saves; taps close together go out as one form row
-    st.out=(st.out||[]).filter(o=>!(o.d===ds&&!o.deleted&&!o.t&&!fly.has(o)));st.out.push(st.rates.at(-1));save();clearTimeout(sT);sT=setTimeout(sync,1500);render()}
+    st.rates.push({...old,d:ds,id:r.id,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo,fog:s.fog}),...dr});dr={};
+    st.out=(st.out||[]).filter(o=>!(o.d===ds&&!o.deleted&&!o.t&&!fly.has(o)));st.out.push(st.rates.at(-1));save();sync();render()}
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const tr=!e.target.closest('a,button')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;smooth($('tb'),render)}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='dr'||k==='g'?1:-1);sortK=k;render()}});
@@ -413,8 +413,8 @@ if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
   $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
-  $('card').innerHTML='<p>Tap what fits, every tap saves.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('');
-  $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c)$('rres').value=c.id;renderRates()});$('rres').addEventListener('change',renderRates);
+  $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" disabled>Pick, then send</button>';
+  $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c)$('rres').value=c.id;dr={};renderRates()});$('rres').addEventListener('change',()=>{dr={};renderRates()});
   $('rres').innerHTML=[...R].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
   $('reg').innerHTML+=[...new Set(R.map(r=>r.region))].map(g=>`<option>${esc(g)}</option>`).join('');
   applySettings();
