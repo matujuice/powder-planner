@@ -26,7 +26,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset
 <style>
 header .wrap{padding-bottom:0}
 header h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;margin:4px 0 12px;display:flex;align-items:center;gap:.3em}header h1 span{color:var(--acc)}.logo{width:1.15em;height:1.15em;flex:none;margin-right:.1em}
-.ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:12px 16px 16px}
+.ctl{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:var(--g)}
 .ctl label{display:flex;align-items:center;gap:8px;font-size:15px}
 .ctl .drv{grid-column:1/-1;display:block;order:1}.drv b{margin-left:6px}
 .ctl select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--card)}
@@ -48,7 +48,7 @@ header h1{font-size:clamp(28px,5vw,36px);font-weight:900;letter-spacing:-.03em;m
 </div></header>
 
 <style>
-main.wrap{padding-top:12px}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:0 0 12px;display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
+main.wrap{padding-top:var(--g)}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:0 0 var(--g);display:flex;align-items:center;gap:10px}#upb{min-height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-weight:700}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;padding:0 var(--g) var(--g)}#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
 .day{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px;text-align:left;display:grid;gap:4px;min-height:132px}
@@ -83,19 +83,19 @@ main.wrap{padding-top:12px}:root{--g:12px}@media (min-width:600px){:root{--g:16p
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 .rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-#rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:12px}
-.fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-weight:700}
+#rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:var(--g)}
+.fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--g);font-weight:700}
 .fold>details>summary::-webkit-details-marker,#rbox>summary::-webkit-details-marker{display:none}
 .fold>details>summary::after,#rbox>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}
 .fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(90deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
-.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:12px 16px}.fold{margin-top:12px}.fold>details{margin:0}#rbox{margin:0 16px 16px}#rbox>summary{font-weight:400;padding:12px 16px}
+.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
   </div>
 
 <style>
-.bar2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
 .bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;font-size:15px}
@@ -107,7 +107,7 @@ th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 td .rg{display:block;font-size:12px;color:var(--mute)}
 .hi{color:var(--snow);font-weight:800}
-footer{margin-top:16px}footer a{color:var(--acc)}
+footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
   <section id="rate" class="fold" aria-labelledby="rh">
@@ -318,7 +318,8 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
-$('reg').addEventListener('change',render);$('q').addEventListener('input',render);
+$('reg').addEventListener('change',render);document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.parentNode.classList.contains('fold'))d.scrollIntoView({behavior:'smooth',block:'nearest'})},true); // opened panel slides into view below
+$('q').addEventListener('input',render);
 
 /* ---------- load ---------- */
 const HOUR=36e5,DAILY={snow:['snowfall_sum',1],sun:['sunshine_duration',1/3600],gust:['wind_gusts_10m_max',1],tmax:['temperature_2m_max',1],rain:['rain_sum',1]};
