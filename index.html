@@ -106,7 +106,7 @@ th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600
 th button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}th button em{display:block;font-style:normal;font-size:10px;font-weight:400}th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 #tb .rg{font-weight:400;display:block;font-size:12px;color:var(--mute)}
-.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.sorts button{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
+.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;margin:8px calc(-1*var(--g)) 0;padding:0 var(--g);overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
@@ -296,7 +296,7 @@ function renderRates(){
   $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
-const COLS=[['sc','Score'],['sn','❄️ Snow'],['dr','🚗 Drive'],['sun','☀️ Sun'],['lo','🚡 Lifts'],['name','Name']];
+const COLS=[['sc','Score'],['sn','❄️ Snow'],['dp','📏 Base'],['sun','☀️ Sun'],['g','💨 Gusts'],['lo','🚡 Lifts'],['dr','🚗 Drive']]; // same order as the card stats
 function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const d=drive(i),so=score(r,T);
@@ -323,7 +323,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
     st.rates.push({d:ds,id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});(st.out=st.out||[]).push(st.rates.at(-1));save();sync();render()}
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const tr=!e.target.closest('a,button')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;render()}
-  const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='name'||k==='dr'||k==='g'?1:-1);sortK=k;render()}});
+  const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='dr'||k==='g'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
 $('reg').addEventListener('change',render);document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.parentNode.classList.contains('fold'))d.scrollIntoView({behavior:'smooth',block:'nearest'})},true); // opened panel slides into view below
 $('q').addEventListener('input',render);
