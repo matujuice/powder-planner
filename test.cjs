@@ -1,6 +1,6 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,why,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={},km=150}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
@@ -16,7 +16,7 @@ const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('reso
 const now='2026-12-20T18:00:00Z';
 (async()=>{
   let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4+15+7.5=71
-  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,2);{const m=r.X.merge([{d:'a',id:'x',rate:3},{fav:'x',on:1},{d:'a',id:'y',rate:5},{fav:'z',on:1},{fav:'x',on:0},{d:'b',id:'y',rate:2},{d:'b',id:'y',deleted:1}]);assert.deepEqual([JSON.stringify(m.rates),m.favs.join()],['[{"d":"a","id":"y","rate":5}]','z'])}assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.12)&&!r.X.near(3.13));
+  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.X.why(r.X.score(r.X.R[0],3)),'Sunny powder day: ~26 cm of fresh snow, windy.');assert.equal(r.calls,2);{const m=r.X.merge([{d:'a',id:'x',rate:3},{fav:'x',on:1},{d:'a',id:'y',rate:5},{fav:'z',on:1},{fav:'x',on:0},{d:'b',id:'y',rate:2},{d:'b',id:'y',deleted:1}]);assert.deepEqual([JSON.stringify(m.rates),m.favs.join()],['[{"d":"a","id":"y","rate":5}]','z'])}assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.12)&&!r.X.near(3.13));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
   const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;const rs={top:2000,base:1000,elev:1500};assert.deepEqual(r.X.split({snowfall:h},rs),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
   const rn=Array(48).fill(0);rn[12]=10;rn[30]=10;const fl=Array(48).fill(1000);fl[30]=2000;const g=Array(48).fill(10);g[3]=90;g[12]=40;
