@@ -30,21 +30,20 @@ header p{margin:6px 0 16px;opacity:.85}
 .ctl{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end}
 .ctl label{display:grid;gap:4px;font-size:13px;opacity:.9}
 .ctl select{min-height:44px;font-size:16px;border-radius:10px;border:0;padding:0 12px;background:#fff;color:#0c1b2a}
-.ctl input[type=range]{width:180px;accent-color:#fff;height:44px}
+.ctl input[type=range]{width:180px;-webkit-appearance:none;appearance:none;height:12px;margin:16px 0;border-radius:6px;border:2px solid #fff;background:#fff6}
+.ctl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
+.ctl input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--ink)}
 .ctl b{font-size:18px}
 .ctl .chk{display:flex;grid-auto-flow:column;align-items:center;gap:8px;min-height:44px;font-size:16px;opacity:1}
 .chk input{width:22px;height:22px;accent-color:#fff;margin:0}
-.more{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:#ffffff26;display:inline-block}.more:empty{display:none}.more b{font-size:18px}
 </style>
 <header><div class="wrap">
   <h1>Where's the powder?</h1>
-  <p>Best ski days and resorts within your drive, ranked by untracked powder (snow, storm days, warmth, rain, weekend crowds), then sun, then wind, lowered on a thin snow base; bigger resorts stay untracked longer and score higher: a 3-lift hill keeps 60%, 10 lifts 90%, 15+ full. Closed resorts are left out.</p>
   <div class="ctl">
     <label>Starting from<select id="city"></select></label>
     <label>Max drive <b id="maxv">3h00 +15m</b><input id="max" type="range" min="1" max="5" step="0.25" value="3"></label>
     <label class="chk"><input id="onlyfav" type="checkbox"> ★ Favourites only</label>
   </div>
-  <p id="more" class="more" aria-live="polite"></p>
 </div></header>
 
 <style>
@@ -71,12 +70,12 @@ header p{margin:6px 0 16px;opacity:.85}
 .top{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
-.top .nm{font-weight:800}.top .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px}.lg{font-size:12px;color:var(--mute);line-height:1.6}
+.top .nm{font-weight:800}.top .st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px}.st .sn{grid-column:span 2}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
-.map{display:block;width:100%;max-width:640px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.map{display:block;width:100%;max-width:640px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 #rate{margin-top:28px}.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
@@ -184,18 +183,18 @@ function score(r,k){
   const damp=d=>w.em?.[d]!=null&&sn(w,d)>1?Math.min(1,Math.max(0.3,w.em[d]/sn(w,d))):1;
   const wet=d=>at('tmax',d)>1||at('rain',d)>=2; // warm or mixed: heavy snow, counts 60%
   // x = snow in the 24h to 9am of the day after d
-  let powder=0,keep=1,storm=0;
+  let powder=0,keep=1,storm=0,h24=null;
   for(let d=k-1;d>=k-3;d--){const x=measured(r.id,d+1)??(w.am?.[d+1]??sn(w,d))*damp(d);powder+=keep*x*(wet(d)?0.6:1);
     // next day back: storm day keeps 80% (tracks fill in), dry day 50-65% by size (35-50% weekend/holidays: crowds); warm, rain and wind eat more
     keep*=(x>=5?0.8:(busy(d)?0.35:0.5)+0.15*z)*(at('tmax',d)>2?0.6:1)*(at('rain',d)>=1?0.3:1)*(at('gust',d)>60?0.75:1);
-    storm+=x}
+    storm+=x;h24??=x}
   // snow during lift hours 9-17 counts half
   const rain=at('rain',k)>=1,lift=(w.lift?.[k]??sn(w,k))*damp(k);powder=powder*(at('tmax',k)>3?0.6:1)*(rain?0.4:1)+0.5*lift*(wet(k)?0.6:1);
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
   const wind=g<=30?1:Math.max(0,1-(g-30)/40),dp=depth(r.id);
   // thin base: 20 cm or less scores 60%, full from 80 cm; then resort size
   const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1))*big;
-  return{v:Math.round(Math.min(v,100)),powder,storm,sun:w.sun[k],g,snowDay:lift,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp};
+  return{v:Math.round(Math.min(v,100)),powder,storm,h24,sun:w.sun[k],g,snowDay:lift,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp};
 }
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
@@ -209,8 +208,7 @@ function scored(k,lim){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>x.d.h<=
 function further(all){
   const inr=all.filter(x=>near(x.d.h)),b=inr[0]?.s.v??0;let up=null;
   for(const x of all){const e=x.d.h-st.max-0.25;if(e>0&&x.s.v-b>=Math.max(8,16*e)&&(!up||x.s.v-16*e>up.s.v-16*up.e))up={...x,e}}
-  const sw=inr.filter(x=>x.s.v>=b-5).sort((a,c)=>a.d.h-c.d.h)[0];
-  return{up,sw:sw&&sw.d.h<=inr[0].d.h-0.5?sw:null,b};
+  return{up,b};
 }
 function render(){
   const T=today();if(T<0)return;
@@ -229,18 +227,17 @@ function render(){
 function renderDetail(k){
   const dt=new Date(D.days[k]+'T12:00'),all=scored(k,st.max+1.25),rs=all.filter(x=>near(x.d.h)).slice(0,10),f=further(all),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
   const title=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(dt);
-  $('more').innerHTML=[f.up&&`🚗 ${esc(title.split(' ')[0])}: drive ${fmtH(f.up.d.h)} (+${Math.round((f.up.d.h-st.max)*60)} min) → <b>${f.up.s.v}</b> at ${nm(f.up)}, vs ${f.b} in range`,
-    f.sw&&`💡 Sweet spot: <b>${f.sw.s.v}</b> at ${nm(f.sw)} in only ${fmtH(f.sw.d.h)}`].filter(Boolean).join('<br>');
+  // slider track: each drive step coloured by the best score reachable within it that day
+  const far=scored(k,5.25),hs=[];for(let h=1;h<=5;h+=0.25)hs.push(h);
+  $('max').style.background=`linear-gradient(to right,${hs.map((h,i)=>{const b=far.find(x=>x.d.h<=h+0.25);return`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`}).join()})`;
   $('detail').innerHTML=`<h2>Best for ${esc(title)}</h2>`+map(all,rs,f)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s,c=(i,v)=>`<span><i>${i}</i>${v}</span>`;
     return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a></span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
-    <span class="st">${c('❄️',Math.round(s.storm)+'<small>/3d</small>')}${c('🌨️',s.snowDay>=1?`<b>${Math.round(s.snowDay)}</b>`:'0')}${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`)}${c('📏',s.dp==null?'–':Math.round(s.dp))}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ cm fallen in the 3 days to 9am (resort-measured when reported) · 🌨️ cm falling 9–17 · ☀️ hours of sun 9–17 · 🚡 lifts open · 📏 cm snow base · 💨 gusts km/h · 🚗 drive</p>`
+    <span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}</span>${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`)}${c('📏',s.dp==null?'–':Math.round(s.dp))}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ cm of snow in the 3 days / 24h to 9am (resort-measured when reported), <b>+</b> cm falling 9–17 · ☀️ hours of sun 9–17 · 🚡 lifts open · 📏 cm snow base · 💨 gusts km/h · 🚗 drive</p>`
     :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
-// drawn map of the whole Alps, simplified: mountain band, sea, big lakes, borders; resorts by drive (solid = in range, ring = up to 1h further, faint = farther)
-const ALPS=[[43.75,7.3],[44.0,6.3],[44.6,5.75],[45.2,5.7],[45.9,6.0],[46.35,6.6],[46.7,7.4],[46.95,8.3],[47.2,9.3],[47.5,10.3],[47.6,11.5],[47.75,12.8],[47.85,14.0],[47.85,15.3],[47.6,16.1],[47.0,15.9],[46.6,15.2],[46.25,14.3],[46.15,13.3],[46.0,12.3],[45.8,11.3],[45.85,10.4],[45.95,9.5],[45.85,8.6],[45.55,7.75],[45.1,7.35],[44.55,7.3],[44.2,7.7],[44.0,7.9]];
-const SEA=[[43.5,5.2],[43.5,7.0],[43.75,7.45],[43.9,8.0],[44.15,8.3],[44.4,8.9],[44.3,9.4],[44.05,9.9],[43.6,10.3],[43.5,10.3]];
+// map of the whole Alps: shaded relief (alps.jpg, from AWS Terrain Tiles, same frame) plus borders; resorts by drive (solid = in range, ring = up to 1h further, faint = farther)
 const BORDERS=[
   [[43.78,7.53],[44.15,7.68],[44.42,6.9],[44.85,6.75],[45.13,7.07],[45.25,6.9],[45.68,6.88],[45.83,6.86],[45.87,7.17],[45.98,7.66],[45.93,7.87],[46.25,8.1],[46.45,8.45],[46.1,8.7],[45.83,9.0],[46.5,9.33],[46.33,9.53],[46.42,10.0],[46.23,10.1],[46.6,10.2],[46.53,10.45],[46.83,10.5],[46.77,10.9],[47.0,11.5],[47.09,12.18],[46.63,13.0],[46.52,13.7],[46.2,13.6],[45.9,13.6],[45.6,13.8]],
   [[45.92,7.04],[46.05,7.0],[46.2,6.85],[46.45,6.8],[46.15,5.97],[46.5,6.1],[47.0,6.9],[47.5,7.5],[47.6,8.6],[47.65,9.4],[47.25,9.6],[46.9,10.45],[46.83,10.5]],
@@ -251,22 +248,19 @@ function map(all,rs,f){
   const X=b=>((b-x0)*0.7*K).toFixed(1),Y=a=>((y0-a)*K).toFixed(1),pts=l=>l.map(([a,b])=>X(b)+','+Y(a)).join(' ');
   const by=new Map(all.map(x=>[x.r.id,x])),top=new Map(rs.map((x,n)=>[x.r.id,n+1])),t=x=>`<title>${esc(x.r?.name??x.name)}${x.s?' · '+x.s.v:''}</title>`;
   const dot=r=>{const x=by.get(r.id),n=top.get(r.id),cx=X(r.lon),cy=Y(r.lat);
-    if(!x)return`<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:var(--mute);opacity:.4">${t(r)}</circle>`;
+    if(!x)return`<circle cx="${cx}" cy="${cy}" r="2.5" style="fill:#4a3426;opacity:.35">${t(r)}</circle>`;
     const g=`var(--${grade(x.s.v)[0]})`;
-    if(n)return`<g>${t(x)}<circle cx="${cx}" cy="${cy}" r="11" style="fill:${g};stroke:var(--card);stroke-width:1.5"/><text x="${cx}" y="${cy}" dy="4.5" text-anchor="middle" fill="#fff" style="font-size:13px">${n}</text></g>`;
-    return near(x.d.h)?`<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:${g}">${t(x)}</circle>`:`<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:none;stroke:${g};stroke-width:1.5;opacity:.8">${t(x)}</circle>`};
-  const lake=(a,b,rx,ry)=>`<ellipse cx="${X(b)}" cy="${Y(a)}" rx="${(rx*0.7*K).toFixed(1)}" ry="${(ry*K).toFixed(1)}" style="fill:var(--snow);opacity:.35"/>`;
+    if(n)return`<g>${t(x)}<circle cx="${cx}" cy="${cy}" r="11" style="fill:${g};stroke:#fff;stroke-width:1.5"/><text x="${cx}" y="${cy}" dy="4.5" text-anchor="middle" fill="#fff" style="font-size:13px;font-weight:700;stroke:#0009;stroke-width:2.5px;paint-order:stroke">${n}</text></g>`;
+    return near(x.d.h)?`<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:${g};stroke:#fff;stroke-width:1">${t(x)}</circle>`:`<circle cx="${cx}" cy="${cy}" r="3.5" style="fill:none;stroke:${g};stroke-width:2;opacity:.9">${t(x)}</circle>`};
   const u=f.up&&`<circle cx="${X(f.up.r.lon)}" cy="${Y(f.up.r.lat)}" r="13" style="fill:none;stroke:var(--acc);stroke-width:2.5;stroke-dasharray:4 3"/><text x="${+X(f.up.r.lon)+15}" y="${+Y(f.up.r.lat)+5}" style="fill:var(--acc)">${f.up.s.v}</text>`;
-  const lab=(s,a,b)=>`<text x="${X(b)}" y="${Y(a)}" text-anchor="middle" style="fill:var(--mute);opacity:.7;font-size:12px;letter-spacing:2px">${s}</text>`;
+  const lab=(s,a,b)=>`<text x="${X(b)}" y="${Y(a)}" text-anchor="middle" style="fill:#4a3426;opacity:.75;font:italic 12px Georgia,serif;letter-spacing:2px">${s}</text>`;
   // ranked dots last so they sit on top
   const order=[...R].sort((a,b)=>(top.get(a.id)?1:0)-(top.get(b.id)?1:0));
   return `<svg class="map" viewBox="0 0 600 ${H}" role="img" aria-label="Map of the Alps with resorts by drive time from ${esc(st.city)}">
-<polygon points="${pts(SEA)}" style="fill:var(--snow);opacity:.18"/>
-<polygon points="${pts(ALPS)}" style="fill:var(--mute);opacity:.22;stroke:var(--mute);stroke-opacity:.3;stroke-width:14;stroke-linejoin:round"/>
-${BORDERS.map(l=>`<polyline points="${pts(l)}" style="fill:none;stroke:var(--mute);stroke-width:1;stroke-dasharray:4 3;opacity:.55"/>`).join('')}
-${lake(45.95,8.6,.05,.25)}${lake(46.0,9.27,.05,.2)}${lake(45.62,10.68,.08,.22)}${lake(46.43,6.55,.3,.07)}${lake(47.6,9.4,.25,.08)}
+<image href="alps.jpg" width="600" height="${H}" preserveAspectRatio="none"/>
+${BORDERS.map(l=>`<polyline points="${pts(l)}" style="fill:none;stroke:#5a3a2a;stroke-width:1.2;stroke-dasharray:5 3;opacity:.7"/>`).join('')}
 ${lab('FRANCE',45.3,5.9)}${lab('SWITZERLAND',47.35,8.0)}${lab('AUSTRIA',47.45,14.2)}${lab('GERMANY',47.95,11.0)}${lab('SLOVENIA',46.05,14.8)}${lab('ITALY',45.0,10.8)}
-${order.map(dot).join('')}${u||''}<rect x="${X(c[2])-6}" y="${Y(c[1])-6}" width="12" height="12" style="fill:var(--ink)"/><text x="${+X(c[2])+9}" y="${+Y(c[1])+5}" style="fill:var(--ink);font-size:13px">${esc(c[0])}</text></svg>
+${order.map(dot).join('')}${u||''}<rect x="${X(c[2])-6}" y="${Y(c[1])-6}" width="12" height="12" style="fill:#111;stroke:#fff;stroke-width:1.5"/><text x="${+X(c[2])+9}" y="${+Y(c[1])+5}" style="fill:#111;font-size:13px;font-weight:700;stroke:#fff;stroke-width:3px;paint-order:stroke">${esc(c[0])}</text></svg>
 <p class="lg">● number = rank, within your drive · ○ up to 1h further · dashed ring = worth the extra drive · faint = farther or closed</p>`;
 }
 function renderRates(){

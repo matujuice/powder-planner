@@ -3,7 +3,7 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
 const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={},km=150}){
-  const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
+  const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},addEventListener(){},document:{getElementById:el,addEventListener(){}},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
@@ -46,7 +46,7 @@ const now='2026-12-20T18:00:00Z';
   {const f=wx(days(17),'2026-12-20T17:30:00Z');for(const id in f.weather)f.weather[id].snow=Array(10).fill(0);
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
    f.weather[id].am=[0,0,0,30,0,0,0,0,0,0];q=await run({cache:f,now});const u=q.X.further(q.X.scored(3,4.25));
-   assert.equal(u.up.r.id,id);assert.match(q.els.more.innerHTML,/drive 3h/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.cal.innerHTML,/➕/);}
+   assert.equal(u.up.r.id,id);assert.match(q.els.max.style.background,/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.cal.innerHTML,/➕/);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   console.log('all logic checks passed');
