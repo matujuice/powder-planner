@@ -81,7 +81,13 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 #rate{margin-top:28px}.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
-#rlist table{margin-top:8px}#list summary{cursor:pointer}#list summary h2{display:inline}#rbox summary{cursor:pointer;margin-top:10px;font-weight:600}
+#rlist table{margin-top:8px}#list>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px #0001;margin-top:12px}
+#list>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;font-weight:700}
+#list>details>summary::-webkit-details-marker,#rbox>summary::-webkit-details-marker{display:none}
+#list>details>summary::after,#rbox>summary::after{content:'›';font-size:22px;color:var(--mute);transition:transform .2s}
+#list>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(90deg)}
+#list>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
+#list summary h2{margin:0;font-size:inherit}#list>details>:not(summary),#rlist{padding:10px 12px}
 </style>
   <section id="detail" aria-live="polite"></section>
 
@@ -110,7 +116,7 @@ footer{margin-top:20px}footer a{color:var(--acc)}
       <select id="rres" aria-label="Resort"></select>
       <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
     </div>
-    <details id="rbox" hidden><summary>Your ratings (<span id="rn"></span>)</summary><div id="rlist"></div></details>
+    <details id="rbox" hidden><summary><span>Your ratings (<span id="rn"></span>)</span></summary><div id="rlist"></div></details>
   </section>
 
   <section id="list" aria-labelledby="lh">
