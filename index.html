@@ -17,7 +17,7 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none} /* bars drew over card edges; swipe still works */
 header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calendar stay on top while scrolling */
-#calbar{margin-top:var(--g);padding:calc(var(--g) - 2px)}
+#calbar{margin-top:0;padding:calc(var(--g) - 2px);border-top:0;border-radius:0 0 14px 14px}.ctl{border-bottom:0!important;border-radius:14px 14px 0 0!important;box-shadow:none!important;padding-bottom:0!important} /* controls + calendar = one panel */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
