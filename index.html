@@ -16,6 +16,7 @@ h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .scroll{overflow-x:auto}
+#calbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0} /* calendar stays on top while scrolling */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -60,9 +61,9 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 </style>
 <main class="wrap">
   <p id="status" class="small mute">Loading…</p>
-  <section aria-labelledby="ch">
-    <h2 id="ch">Next 7 days</h2>
+  <h2 id="ch">Next 7 days</h2>
     <p class="small mute">Score 0–100 for the best resort you can reach that day. “unsure” = the forecasts disagree a lot on snow.</p>
+  <section id="calbar" aria-labelledby="ch">
     <div class="scroll"><div class="cal" id="cal"></div></div>
   </section>
 
@@ -76,8 +77,8 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:12px}
-.map{display:block;width:100%;max-width:640px;position:sticky;top:0;z-index:4;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>h2,#detail>.empty{grid-column:1/-1}section:has(#cal){position:sticky;top:-60px;z-index:5;background:var(--bg);padding-bottom:8px}#detail .map{top:214px;max-width:none;grid-column:2;grid-row:2}#detail .top{grid-column:1;grid-row:2}} /* computer: map right of the top 10, calendar stays on top while scrolling (-60px scrolls its title away) */
+.map{display:block;width:100%;max-width:640px;margin:12px 0 4px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;align-items:start}#detail>h2,#detail>.empty{grid-column:1/-1}#detail .map{top:214px;max-width:none;grid-column:2;grid-row:2}#detail .top{grid-column:1;grid-row:2}} /* computer: map right of the top 10, */
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{display:block;font-size:13px;font-weight:400}.lk a{color:var(--acc)}
 #rate{margin-top:28px}.rb{min-width:44px;min-height:44px;font-size:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
