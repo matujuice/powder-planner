@@ -5,7 +5,7 @@ const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
-  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},addEventListener(){},document:{getElementById:el,addEventListener(){}},
+  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},addEventListener(){},document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
@@ -49,5 +49,6 @@ const now='2026-12-20T18:00:00Z';
    assert.equal(u.up.r.id,id);assert.match(q.els.max.style.background,/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/★/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
+  {const c=Array(48).fill(0);for(let i=10;i<14;i++)c[i]=100;assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),cloud_cover_800hPa:c},{top:2200,base:1600,elev:1900}).fog,[0.5,0]);assert.equal(r.X.split({snowfall:Array(48).fill(0),cloud_cover_800hPa:c},{top:2000,base:1000,elev:1500}).fog,undefined);} // in cloud half the lift hours; 1500 m reads 850 hPa
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});

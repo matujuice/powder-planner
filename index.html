@@ -75,7 +75,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
-.top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
+.top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
@@ -104,7 +104,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
-.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
+.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}#card{width:100%;display:grid;gap:12px}#card p{margin:0;font-size:14px;color:var(--mute)}.rrow b{display:block;font-size:14px;margin-bottom:6px}.rrow>span{display:flex;gap:6px}.rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;line-height:1.1;color:var(--ink)}.rb small{font-size:11px;color:var(--mute)}.rb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th:first-child,td:first-child{padding-right:0}td.sc{font-weight:800;color:var(--c,var(--mute));text-align:left}
@@ -133,7 +133,7 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
     <div class="bar2">
       <select id="rday" aria-label="Day"></select>
       <select id="rres" aria-label="Resort"></select>
-      <span><button class="rb" data-rt="1" aria-label="Bad">😞</button> <button class="rb" data-rt="2" aria-label="Meh">😐</button> <button class="rb" data-rt="3" aria-label="OK">🙂</button> <button class="rb" data-rt="4" aria-label="Good">😃</button> <button class="rb" data-rt="5" aria-label="Epic">🤩</button></span>
+      <div id="card"></div>
     </div>
     <details id="rbox" hidden><summary><span>Your ratings (<span id="rn"></span>)</span></summary><div id="rlist"></div></details>
     </details>
@@ -156,7 +156,7 @@ function save(){try{localStorage.setItem('pp',JSON.stringify(st))}catch(e){}}
 // ratings also go to a hidden Google Form whose answers land in the 'Powder ratings' Sheet; unsent ones wait in st.out until online
 const FORM='https://docs.google.com/forms/d/e/1FAIpQLSfZUjaA2lucqS_-WvYIRLI1X-EBoBdPxw8RtRkKqTUIafpkdg/formResponse',FE='entry.872536103';
 // sent rows stay in st.out for 15 min (x.t), because the published CSV lags a few minutes behind the Sheet
-const fly=new Set();
+const fly=new Set();let sT;
 function sync(){st.out=(st.out||[]).filter(x=>!x.t||Date.now()-x.t<9e5);save();for(const x of st.out)if(!x.t&&!fly.has(x)){fly.add(x);const{t,...y}=x;fetch(FORM,{method:'POST',mode:'no-cors',body:new URLSearchParams({[FE]:JSON.stringify({...y,u:st.uid})})}).then(()=>{x.t=Date.now();save()},()=>{}).finally(()=>fly.delete(x))}}
 addEventListener('online',sync);
 // the Sheet is also published read-only as CSV; all rows (the app has one user) rebuild ratings and favourites, newest row wins
@@ -216,10 +216,10 @@ function score(r,k){
   // snow during lift hours 9-17 counts half
   const rain=at('rain',k)>=1,lift=(w.lift?.[k]??sn(w,k))*damp(k),half=w.half?.[k];powder=powder*(at('tmax',k)>3?0.6:1)*(rain?0.4:1)+0.5*lift*(wet(k)?0.6:1);
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
-  const wind=g<=30?1:Math.max(0,1-(g-30)/40),dp=depth(r.id);
+  const wind=g<=30?1:Math.max(0,1-(g-30)/40),dp=depth(r.id),fog=w.fog?.[k]??null;
   // thin base: 20 cm or less scores 60%, full from 80 cm; then resort size
-  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1))*big;
-  return{v:Math.round(Math.min(v,100)),powder,storm,h24,sun:w.sun[k],g,snowDay:lift,rep,rain,half,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp};
+  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(1-0.25*(fog??0))/* skiing inside the cloud: up to -25% */*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1))*big;
+  return{v:Math.round(Math.min(v,100)),powder,storm,h24,sun:w.sun[k],g,snowDay:lift,rep,rain,half,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp,fog};
 }
 // the day in words: [headline, snow and base, how the day goes]
 function why(s,w){
@@ -227,12 +227,12 @@ function why(s,w){
   const head=s.rain?'Wet day':p>=20||n>=15?'Powder day':n>=5?'Snowy day':p>=8?'Fresh snow':s.storm>=5?'Tracked snow':'Groomers';
   const snow=(n>=5?`+${n} cm falling while you ski`:p>=8?`~${p} cm of fresh snow`:s.storm>=5?'recent snow, mostly tracked':'no new snow')+(s.dp==null?'':s.dp>=80?' on a solid base':s.dp<40?' on a thin base':' on a fair base');
   // morning 9-13 / afternoon 13-17: snowing, sunny, partly sunny or cloudy, plus wind
-  const sky=(sun,h,sn,g)=>[sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':sun>=h*.25?'partly sunny':'cloudy',g>60?'very windy':g>40?'windy':''].filter(Boolean).join(' and ');
-  const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g),b=w?sky(...w[1]):a;
+  const sky=(sun,h,sn,g,fg)=>[sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':fg>=.5?'foggy':sun>=h*.25?'partly sunny':'cloudy',g>60?'very windy':g>40?'windy':''].filter(Boolean).join(' and ');
+  const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g,s.fog),b=w?sky(...w[1]):a;
   return [head,snow,(a==b?up(a)+' all day':`${up(a)} morning, ${b} afternoon`)+(s.g>60?', lifts may stop.':'.')]}
 // shared by the top 10 cards and the All resorts rows: links, stats, the day in words
 const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a><a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
-function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>❄️</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
+function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>❄️</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('👁️',s.fog==null?'–':s.fog<.25?'good':s.fog<.6?'poor':'fog','view')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
 /* ---------- render ---------- */
@@ -297,10 +297,13 @@ function map(rs,all=rs){
 <g mask="url(#hm)">${all.map(x=>`<circle cx="${X(x.r.lon).toFixed(1)}" cy="${Y(x.r.lat).toFixed(1)}" r="50" fill="url(#sn)" opacity="${Math.min(1,Math.max(0,(x.s.v-20)/55)).toFixed(2)}"/>`).join('')}</g>
 ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#111;stroke:#fff;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#111;font-size:${f(13)}px;font-weight:700;stroke:#fff;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
+// scorecard: 5 taps per row, left = worst
+const SC=[['rate','Overall',[['😞','Bad'],['😐','Meh'],['🙂','OK'],['😃','Good'],['🤩','Epic']]],['snow','Snow',[['🧊','Icy'],['🪨','Hard'],['💧','Slushy'],['🎿','Groomed'],['❄️','Powder']]],['vis','Visibility',[['⬜','Whiteout'],['🌫️','Fog'],['🌥️','Flat'],['⛅','Good'],['☀️','Bluebird']]],['crowd','Crowds',[['🐜','Packed'],['👥','Busy'],['🚶','Normal'],['🧘','Quiet'],['🏝️','Empty']]]];
+const rds=()=>{const x=new Date(D.days[today()]+'T12:00');x.setDate(x.getDate()+ +$('rday').value);return x.toLocaleDateString('sv-SE')};
 function renderRates(){
   const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),fc=['','😞','😐','🙂','😃','🤩'];
-  $('rbox').hidden=!r.length;$('rn').textContent=r.length;
-  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
+  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',cur?.[b.dataset.k]==b.dataset.v));$('rn').textContent=r.length;
+  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]||'–'}${SC.slice(1).map(([k,,o])=>x[k]?o[x[k]-1][0]:'').join('')}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
 const COLS=[['sc','Score'],['sn','❄️ Snow'],['dp','📏 Base'],['sun','☀️ Sun'],['g','💨 Gusts'],['lo','🚡 Lifts'],['dr','🚗 Drive']]; // same order as the card stats
@@ -333,9 +336,11 @@ addEventListener('scroll',()=>{document.querySelector('header').classList.toggle
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'start'})/* start: the card grows after the scroll is planned */});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render();$('cal').querySelector(`.day[data-o="${sel}"]`)?.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'nearest'})}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
-  const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const n=+$('rday').value,k=T+n,x=new Date(D.days[T]+'T12:00');x.setDate(x.getDate()+n);const ds=x.toLocaleDateString('sv-SE'),r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
-    st.rates=(st.rates||[]).filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
-    st.rates.push({d:ds,id:r.id,rate:+rt.dataset.rt,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo})});(st.out=st.out||[]).push(st.rates.at(-1));save();sync();render()}
+  const rk=e.target.closest('[data-k]');if(rk&&today()>=0){const ds=rds(),k=today()+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
+    const old=st.rates.find(x=>x.d===ds&&x.id===r.id)||{};st.rates=st.rates.filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
+    st.rates.push({...old,d:ds,id:r.id,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo,fog:s.fog}),[rk.dataset.k]:+rk.dataset.v});
+    // every tap saves; taps close together go out as one form row
+    st.out=(st.out||[]).filter(o=>!(o.d===ds&&!o.deleted&&!o.t&&!fly.has(o)));st.out.push(st.rates.at(-1));save();clearTimeout(sT);sT=setTimeout(sync,1500);render()}
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const tr=!e.target.closest('a,button')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;smooth($('tb'),render)}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='dr'||k==='g'?1:-1);sortK=k;render()}});
@@ -360,8 +365,12 @@ function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_heigh
   if(h.rain){const rn=h.rain.map((x,i)=>sl(i)>r.elev?x:0);o.rain=by(d=>f(d*24,d*24+23,rn))}
   if(h.sunshine_duration)o.sun=by(d=>Math.round(f(d*24+10,d*24+17,h.sunshine_duration)/360)/10);
   if(h.wind_gusts_10m)o.gust=by(d=>f(d*24+10,d*24+17,h.wind_gusts_10m,1));
-  // half[d]: [sun h, hours, snow cm, max gust] for 9-13 and 13-17
-  if(h.sunshine_duration&&h.wind_gusts_10m)o.half=by(d=>[[10,13],[14,17]].map(([x,y])=>[f(d*24+x,d*24+y,h.sunshine_duration)/3600,4,f(d*24+x,d*24+y),f(d*24+x,d*24+y,h.wind_gusts_10m,1)]));
+  // fog[d]: share of lift hours the resort sits inside cloud with no sun (a sunny hour is never fog), from cloud cover at the pressure level nearest its mid height (850 hPa ~1500 m ... 700 hPa ~3000 m)
+  const cc=h['cloud_cover_'+[[850,1500],[800,1950],[750,2450],[700,3000]].reduce((a,b)=>Math.abs(b[1]-r.elev)<Math.abs(a[1]-r.elev)?b:a)[0]+'hPa'];
+  const fg=cc&&cc.map((c,i)=>(c||0)*(1-Math.min((h.sunshine_duration?.[i]||0)/3600,1)));
+  if(fg)o.fog=by(d=>Math.round(f(d*24+10,d*24+17,fg)/8)/100);
+  // half[d]: [sun h, hours, snow cm, max gust, fog share] for 9-13 and 13-17
+  if(h.sunshine_duration&&h.wind_gusts_10m)o.half=by(d=>[[10,13],[14,17]].map(([x,y])=>[f(d*24+x,d*24+y,h.sunshine_duration)/3600,4,f(d*24+x,d*24+y),f(d*24+x,d*24+y,h.wind_gusts_10m,1),fg?f(d*24+x,d*24+y,fg)/400:0]));
   return o}
 // ensemble (51 forecasts): median and 10-90% spread of each day's snow, so a single wet run can't put a resort on top
 async function ensemble(days){
@@ -372,7 +381,7 @@ async function ensemble(days){
     const m=days.map(t=>{const x=d.time.indexOf(t);return x<0?null:ks.map(k=>d[k][x]??0).sort((x,y)=>x-y)});return{em:m.map(v=>v&&q(v,0.5)),es:m.map(v=>v&&Math.round(q(v,0.9)-q(v,0.1)))}})}
 async function weather(){
   const l=k=>R.map(r=>r[k]).join(',');
-  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m,sunshine_duration&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
+  const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=snowfall,rain,freezing_level_height,wind_gusts_10m,sunshine_duration,cloud_cover_850hPa,cloud_cover_800hPa,cloud_cover_750hPa,cloud_cover_700hPa&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=7&timezone=Europe/Rome`);
   const w={};
   R.forEach((r,i)=>{w[r.id]={};for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly,r))});
   const days=a[0].daily.time;try{(await ensemble(days)).forEach((e,i)=>e&&Object.assign(w[R[i].id],e))}catch(e){} // optional
@@ -402,6 +411,8 @@ if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
   $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
+  $('card').innerHTML='<p>Tap what fits, every tap saves.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('');
+  $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c)$('rres').value=c.id;renderRates()});$('rres').addEventListener('change',renderRates);
   $('rres').innerHTML=[...R].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
   $('reg').innerHTML+=[...new Set(R.map(r=>r.region))].map(g=>`<option>${esc(g)}</option>`).join('');
   applySettings();
