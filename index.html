@@ -9,6 +9,7 @@
 <style>
 :root{color-scheme:light dark;--bg:#f3f7fa;--card:#fff;--ink:#0c1b2a;--mute:#5b6b7a;--line:#dbe4ec;--acc:#1550d6;--snow:#0a6fc2;--star:#b87900;--g4:#1b7f4f;--g3:#a68a00;--g2:#c25e00;--g1:#c62828}
 @media (prefers-color-scheme:dark){:root{--bg:#0b1420;--card:#132133;--ink:#e8f0f7;--mute:#93a4b5;--line:#24364b;--acc:#6ea0ff;--snow:#59b6ff;--star:#f2a900;--g4:#4cc78d;--g3:#f2d024;--g2:#f08a24;--g1:#ff6b6b}}
+html{overflow-anchor:none}/* shrinking header must not pull the page back above the mini threshold */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif}
 h1,h2{line-height:1.05;margin:0}h2{font-size:22px;font-weight:800}
@@ -329,7 +330,7 @@ document.addEventListener('click',e=>{const s=e.target.closest('summary'),d=s?.p
   d.animate({height:[a+'px',b+'px']},ease).onfinish=()=>{if(shut)d.open=false;d.style.overflow=''}});
 addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('mini',scrollY>8)/* shrink as soon as scrolling starts, grow back at the top */},{passive:true});
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'nearest'})});
-$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});
+$('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render();$('cal').querySelector(`.day[data-o="${sel}"]`)?.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'nearest'})}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const rt=e.target.closest('[data-rt]'),T=today();if(rt&&T>=0){const n=+$('rday').value,k=T+n,x=new Date(D.days[T]+'T12:00');x.setDate(x.getDate()+n);const ds=x.toLocaleDateString('sv-SE'),r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
     st.rates=(st.rates||[]).filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
