@@ -304,7 +304,7 @@ function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const d=drive(i),so=score(r,T);
     return{r,i,d,fav:st.favs.includes(r.id),name:r.name,so,sc:so?.v??-1,sn:so?.storm??-1,dp:so?.dp??-1,sun:so?.sun??-1,g:so?.g??-1,lo:lifts(r.id,T)??-1,lt:L.r?.[r.id]?.[1],dr:d.h}})
-    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&nf(x.name).includes(q));
+    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&x.d.h<=st.max&&nf(x.name).includes(q));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l])=>`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`).join('');
   $('tb').innerHTML=rows.map((x,n)=>`<li class="${x.so?grade(x.sc)[0]:''}${opn===x.r.id?' hl':''}" data-id="${esc(x.r.id)}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></span>

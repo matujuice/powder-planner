@@ -2,8 +2,8 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
 const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,why,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
-async function run({cache,net,now,lifts={},km=150}){
-  const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{})};let calls=0;
+async function run({cache,net,now,lifts={},km=150,pp}){
+  const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},addEventListener(){},document:{getElementById:el,addEventListener(){}},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
@@ -35,7 +35,7 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:L([0,20,2,'2026-12-22'])});assert.equal(r.X.score(r.X.R[0],5).lo,null);
   r=await run({net:net(days(17)),now,lifts:L([15,20,4,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).lo,15);assert.equal(r.X.score(r.X.R[0],4),null);
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.X.score(r.X.R[0],3).lo,null);
-  assert.match((await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])})).els.tb.innerHTML,/15\/20/);
+  assert.match((await run({net:net(days(17)),now,pp:{max:5},lifts:L([15,20,1,'2026-12-01'])})).els.tb.innerHTML,/15\/20/);assert.doesNotMatch((await run({net:net(days(17)),now,pp:{max:1}})).els.tb.innerHTML,/data-id="limone"/); // All resorts hides resorts past max drive
   // open lifts don't change the score; report snow replaces the model's, a thin base lowers it
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3).v,71);
   const rp=(b,d24)=>L([15,20,1,'2026-12-01',b,b,d24,d24,d24,1,1,'2026-12-20T08:00:00Z']);
