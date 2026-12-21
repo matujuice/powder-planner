@@ -42,7 +42,7 @@ header h1{font-size:clamp(26px,6vw,40px);font-weight:800;margin-bottom:12px}
   <h1>Where's the powder?</h1>
   <div class="ctl">
     <label>From<select id="city"></select></label>
-    <label class="drv">Max drive <b id="maxv">3h00 +15m</b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3"><span id="marks"></span></span></label>
+    <label class="drv">Max drive <b id="maxv">3h00</b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3"><span id="marks"></span></span></label>
     <label class="chk"><input id="onlyfav" type="checkbox"> ★ Favourites only</label>
   </div>
 </div></header>
@@ -201,13 +201,13 @@ const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1',
 
 /* ---------- render ---------- */
 // resorts up to 15 min past the max drive are kept: a few minutes over should not hide a good day
-const near=h=>h<=st.max+0.25;
+const near=h=>h<=st.max;
 // scored resorts within lim hours of driving, best first
 function scored(k,lim){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>x.d.h<=lim&&(!st.onlyFav||st.favs.includes(x.r.id))).map(x=>({...x,s:score(x.r,k)})).filter(x=>x.s).sort((a,b)=>b.s.v-a.s.v)}
 // drive further? up = resort up to 1h past the range that gains 8+ points per extra half hour (best net gain);
 function further(all){
   const inr=all.filter(x=>near(x.d.h)),b=inr[0]?.s.v??0;let up=null;
-  for(const x of all){const e=x.d.h-st.max-0.25;if(e>0&&x.s.v-b>=Math.max(8,16*e)&&(!up||x.s.v-16*e>up.s.v-16*up.e))up={...x,e}}
+  for(const x of all){const e=x.d.h-st.max;if(e>0&&x.s.v-b>=Math.max(8,16*e)&&(!up||x.s.v-16*e>up.s.v-16*up.e))up={...x,e}}
   return{up,b};
 }
 function render(){
@@ -215,7 +215,7 @@ function render(){
   const days=D.days;if(T+sel>=days.length)sel=0;
   const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'});
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
-    const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max+0.25)[0];
+    const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
     const v=best?best.s.v:0,[g,l]=grade(v);
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])} <span class="lo">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
@@ -225,21 +225,21 @@ function render(){
   renderDetail(T+sel);renderTable(T);renderRates();
 }
 function renderDetail(k){
-  const dt=new Date(D.days[k]+'T12:00'),all=scored(k,st.max+1.25),rs=all.filter(x=>near(x.d.h)).slice(0,10),f=further(all),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
+  const dt=new Date(D.days[k]+'T12:00'),all=scored(k,st.max+1),rs=all.filter(x=>near(x.d.h)).slice(0,10),f=further(all),nm=x=>esc(x.r.name.replace(/ \(.*\)/,''));
   const title=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'}).format(dt);
   // slider track: each drive step coloured by the best score reachable within it that day
-  const far=scored(k,5.25),hs=[];for(let h=1;h<=5;h+=0.25)hs.push(h);
-  const bh=hs.map(h=>far.find(x=>x.d.h<=h+0.25)),top=bh.at(-1)?.s.v??0;
+  const far=scored(k,5),hs=[];for(let h=1;h<=5;h+=0.25)hs.push(h);
+  const bh=hs.map(h=>far.find(x=>x.d.h<=h)),top=bh.at(-1)?.s.v??0;
   $('max').style.background=`linear-gradient(to right,${bh.map((b,i)=>`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`).join()})`;
   // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h; ➕ = drive further pays off (see further)
-  const si=bh.findIndex(b=>b&&b.s.v>=top-5),ui=f.up&&hs.findIndex(h=>f.up.d.h<=h+0.25),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
+  const si=bh.findIndex(b=>b&&b.s.v>=top-5),ui=f.up&&hs.findIndex(h=>f.up.d.h<=h),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
   $('marks').innerHTML=(si>=0&&top?`<i style="${at(si)}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${si===ui?'➕':''}${bh[si].s.v}</i>`:'')+(f.up&&ui!==si?`<i style="${at(ui)}" title="${f.up.s.v} at ${nm(f.up)} in ${fmtH(f.up.d.h)}">➕${f.up.s.v}</i>`:'');
   $('detail').innerHTML=`<h2>Best for ${esc(title)}</h2>`+map(rs)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s,c=(i,v)=>`<span><i>${i}</i>${v}</span>`;
     return `<li><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a> · <a href="https://www.skiresort.com/en/ski-resort/${esc(x.r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a></span></span>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
     <span class="st"><span class="sn"><i>❄️</i>${Math.round(s.storm)}<small>3d</small> ${Math.round(s.h24??0)}<small>24h</small>${s.snowDay>=1?` <b>+${Math.round(s.snowDay)}</b>`:''}</span>${c('☀️',s.sun.toFixed(1)+'h')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`)}${c('📏',s.dp==null?'–':Math.round(s.dp))}${c('💨',Math.round(s.g))}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h))}</span></li>`}).join('')}</ol><p class="lg">❄️ cm of snow in the 3 days / 24h to 9am (resort-measured when reported), <b>+</b> cm falling 9–17 · ☀️ hours of sun 9–17 · 🚡 lifts open · 📏 cm snow base · 💨 gusts km/h · 🚗 drive</p>`
-    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max+0.25)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
+    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or untick Favourites only.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 // map of the whole Alps: shaded relief (alps.jpg, from AWS Terrain Tiles, same frame) plus borders; resorts by drive (solid = in range, ring = up to 1h further, faint = farther)
 function map(rs){
@@ -277,7 +277,7 @@ function renderTable(T){
 }
 
 /* ---------- controls ---------- */
-function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max)+' +15m'}
+function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max)}
 $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()});
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render()}});

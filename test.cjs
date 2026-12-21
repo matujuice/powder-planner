@@ -16,7 +16,7 @@ const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('reso
 const now='2026-12-20T18:00:00Z';
 (async()=>{
   let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4+15+7.5=71
-  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,2);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.25)&&!r.X.near(3.26));
+  assert.equal(r.X.score(r.X.R[0],3).v,71);assert.equal(r.calls,2);assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3)&&!r.X.near(3.01));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
   const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;const rs={top:2000,base:1000,elev:1500};assert.deepEqual(r.X.split({snowfall:h},rs),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
   const rn=Array(48).fill(0);rn[12]=10;rn[30]=10;const fl=Array(48).fill(1000);fl[30]=2000;const g=Array(48).fill(10);g[3]=90;g[12]=40;
