@@ -91,7 +91,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fold>details[open]>summary::after,#rbox[open]>summary::after{transform:rotate(45deg)}
 .fold>details[open]>summary,#rbox[open]>summary{border-bottom:1px solid var(--line)}
 .fold>details[open]>summary{position:sticky;top:var(--cb,0px);z-index:3;margin:calc(-1*var(--bw,1px)) calc(-1*var(--bw,1px)) 0;padding:calc(var(--g) + 1px);background:var(--bg);box-shadow:0 calc(-1*var(--g)) 0 var(--bg);}.fold>details[open]>summary::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0} /* open panel's title row pins under the header with its rounded top, like the top 10 */
-.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
+.fold summary h2{margin:0;font-size:inherit}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold>details>:not(summary)+:not(summary):not(#rbox){padding-top:0;margin-top:0}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
   <p id="stl" class="small mute"><button id="upb">↻ Update</button> <span id="status">Loading…</span></p>
@@ -109,7 +109,7 @@ th button{background:none;border:0;padding:6px 2px;color:inherit;font-weight:600
 th button i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}th button em{display:block;font-style:normal;font-size:10px;font-weight:400}th button[aria-sort]{color:var(--acc)}
 td.n{font-variant-numeric:tabular-nums}
 #tb .rg{font-weight:400;display:block;font-size:12px;color:var(--mute)}
-.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;margin-top:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
+.hi{color:var(--snow);font-weight:800}#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--mute);font-size:13px;font-weight:600}.sorts button[aria-sort]{color:var(--acc);border-color:var(--acc)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
