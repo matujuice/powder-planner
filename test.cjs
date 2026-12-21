@@ -49,6 +49,9 @@ const now='2026-12-20T18:00:00Z';
    assert.equal(u.up.r.id,id);assert.match(q.els.max.style.background,/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/★/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
-  {const c=Array(48).fill(0);for(let i=10;i<14;i++)c[i]=100;assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),cloud_cover_800hPa:c},{top:2200,base:1600,elev:1900}).fog,[0.5,0]);assert.equal(r.X.split({snowfall:Array(48).fill(0),cloud_cover_800hPa:c},{top:2000,base:1000,elev:1500}).fog,undefined);} // in cloud half the lift hours; 1500 m reads 850 hPa
+  {const z=Array(48).fill(0),c=Array(48).fill(100),sn=z.slice();for(let i=10;i<18;i++)sn[i]=2;const v=(h,e)=>r.X.split({snowfall:sn,cloud_cover_800hPa:c,...h},{top:2200,base:1600,elev:e}).fog;
+   assert.deepEqual(v({},1900),[1,0.49]); // in cloud all day: whiteout while snowing, thick fog after
+   assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[0.16,0]); // sunny: no fog, snow alone is poor
+   assert.equal(v({},1500),undefined);} // 1500 m reads 850 hPa, not sent here
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});

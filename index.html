@@ -218,7 +218,7 @@ function score(r,k){
   const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g=w.gust[k];
   const wind=g<=30?1:Math.max(0,1-(g-30)/40),dp=depth(r.id),fog=w.fog?.[k]??null;
   // thin base: 20 cm or less scores 60%, full from 80 cm; then resort size
-  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(1-0.25*(fog??0))/* skiing inside the cloud: up to -25% */*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1))*big;
+  const v=100*(0.55*p+0.3*s+0.15*wind)*(rain?0.7:1)*(1-0.85*(fog??0))/* all-day whiteout keeps 15%: you can't ski what you can't see */*(dp==null?1:0.6+0.4*Math.min(Math.max((dp-20)/60,0),1))*big;
   return{v:Math.round(Math.min(v,100)),powder,storm,h24,sun:w.sun[k],g,snowDay:lift,rep,rain,half,unsure:w.es?k>=today()&&Math.max(w.es[k-1]??0,w.es[k])>15:null,lo,lt:L.r?.[r.id]?.[1],dp,fog};
 }
 // the day in words: [headline, snow and base, how the day goes]
@@ -227,12 +227,12 @@ function why(s,w){
   const head=s.rain?'Wet day':p>=20||n>=15?'Powder day':n>=5?'Snowy day':p>=8?'Fresh snow':s.storm>=5?'Tracked snow':'Groomers';
   const snow=(n>=5?`+${n} cm falling while you ski`:p>=8?`~${p} cm of fresh snow`:s.storm>=5?'recent snow, mostly tracked':'no new snow')+(s.dp==null?'':s.dp>=80?' on a solid base':s.dp<40?' on a thin base':' on a fair base');
   // morning 9-13 / afternoon 13-17: snowing, sunny, partly sunny or cloudy, plus wind
-  const sky=(sun,h,sn,g,fg)=>[sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':fg>=.5?'foggy':sun>=h*.25?'partly sunny':'cloudy',g>60?'very windy':g>40?'windy':''].filter(Boolean).join(' and ');
+  const sky=(sun,h,sn,g,fg)=>[fg>=.85?'whiteout':fg>=.5&&!(sun>=h*.25)?(sn>=1?'snowy and foggy':'foggy'):sn>=1?'snowy':s.rain?'wet':sun>=h*.6?'sunny':fg>=.5?'foggy':sun>=h*.25?'partly sunny':'cloudy',g>60?'very windy':g>40?'windy':''].filter(Boolean).join(' and ');
   const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g,s.fog),b=w?sky(...w[1]):a;
   return [head,snow,(a==b?up(a)+' all day':`${up(a)} morning, ${b} afternoon`)+(s.g>60?', lifts may stop.':'.')]}
 // shared by the top 10 cards and the All resorts rows: links, stats, the day in words
 const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a><a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
-function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>❄️</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('👁️',s.fog==null?'–':s.fog<.25?'good':s.fog<.6?'poor':'fog','view')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
+function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>❄️</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('👁️',s.fog==null?'–':s.fog<.05?'good':s.fog<.15?'ok':s.fog<.35?'poor':s.fog<.65?'bad':'awful','view')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
 /* ---------- render ---------- */
@@ -365,12 +365,14 @@ function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_heigh
   if(h.rain){const rn=h.rain.map((x,i)=>sl(i)>r.elev?x:0);o.rain=by(d=>f(d*24,d*24+23,rn))}
   if(h.sunshine_duration)o.sun=by(d=>Math.round(f(d*24+10,d*24+17,h.sunshine_duration)/360)/10);
   if(h.wind_gusts_10m)o.gust=by(d=>f(d*24+10,d*24+17,h.wind_gusts_10m,1));
-  // fog[d]: share of lift hours the resort sits inside cloud with no sun (a sunny hour is never fog), from cloud cover at the pressure level nearest its mid height (850 hPa ~1500 m ... 700 hPa ~3000 m)
+  // visibility per hour, 0 clear ... 1 whiteout, from cloud cover at the pressure level nearest the resort's mid height (850 hPa ~1500 m ... 700 hPa ~3000 m):
+  // inside the cloud with no sun = thick fog 0.7, plus snow falling = whiteout 1, snow under a higher cloud = poor 0.4; a sunny hour is never fog
   const cc=h['cloud_cover_'+[[850,1500],[800,1950],[750,2450],[700,3000]].reduce((a,b)=>Math.abs(b[1]-r.elev)<Math.abs(a[1]-r.elev)?b:a)[0]+'hPa'];
-  const fg=cc&&cc.map((c,i)=>(c||0)*(1-Math.min((h.sunshine_duration?.[i]||0)/3600,1)));
-  if(fg)o.fog=by(d=>Math.round(f(d*24+10,d*24+17,fg)/8)/100);
-  // half[d]: [sun h, hours, snow cm, max gust, fog share] for 9-13 and 13-17
-  if(h.sunshine_duration&&h.wind_gusts_10m)o.half=by(d=>[[10,13],[14,17]].map(([x,y])=>[f(d*24+x,d*24+y,h.sunshine_duration)/3600,4,f(d*24+x,d*24+y),f(d*24+x,d*24+y,h.wind_gusts_10m,1),fg?f(d*24+x,d*24+y,fg)/400:0]));
+  const bv=cc&&cc.map((c,i)=>{const ic=Math.min(Math.max(((c||0)-50)/45,0),1)*(1-Math.min((h.sunshine_duration?.[i]||0)/3600,1)),sn=Math.min(snow[i]||0,1);return 100*Math.max(ic*(0.7+0.3*sn),0.4*sn)});
+  // fog[d]: day's visibility loss = mean of squared hourly values, so short or mild murk costs little and a long whiteout a lot
+  if(bv)o.fog=by(d=>Math.round(f(d*24+10,d*24+17,bv.map(x=>x*x/100))/8)/100);
+  // half[d]: [sun h, hours, snow cm, max gust, mean visibility 0-1] for 9-13 and 13-17
+  if(h.sunshine_duration&&h.wind_gusts_10m)o.half=by(d=>[[10,13],[14,17]].map(([x,y])=>[f(d*24+x,d*24+y,h.sunshine_duration)/3600,4,f(d*24+x,d*24+y),f(d*24+x,d*24+y,h.wind_gusts_10m,1),bv?f(d*24+x,d*24+y,bv)/400:0]));
   return o}
 // ensemble (51 forecasts): median and 10-90% spread of each day's snow, so a single wet run can't put a resort on top
 async function ensemble(days){
