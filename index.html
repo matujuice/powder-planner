@@ -256,7 +256,7 @@ function map(rs,all=rs){
   return `<svg class="map" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of the top 10 resorts from ${esc(st.city)}">
 <defs><radialGradient id="sn"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="${H}"><image href="snow.jpg?v=3" width="600" height="${H}" preserveAspectRatio="none"/></mask></defs>
-<image href="alps.jpg?v=3" width="600" height="${H}" preserveAspectRatio="none"/>
+<image href="alps.jpg?v=4" width="600" height="${H}" preserveAspectRatio="none"/>
 <g mask="url(#hm)">${all.map(x=>`<circle cx="${X(x.r.lon).toFixed(1)}" cy="${Y(x.r.lat).toFixed(1)}" r="50" fill="url(#sn)" opacity="${Math.min(1,Math.max(0,(x.s.v-20)/55)).toFixed(2)}"/>`).join('')}</g>
 ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#111;stroke:#fff;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#111;font-size:${f(13)}px;font-weight:700;stroke:#fff;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
