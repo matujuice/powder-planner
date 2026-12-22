@@ -46,7 +46,7 @@ const now='2026-12-20T18:00:00Z';
   {const f=wx(days(17),'2026-12-20T17:30:00Z');for(const id in f.weather)f.weather[id].snow=Array(10).fill(0);
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
    f.weather[id].am=[0,0,0,30,0,0,0,0,0,0];q=await run({cache:f,now});const u=q.X.further(q.X.scored(3,4.25));
-   assert.equal(u.up.r.id,id);assert.match(q.els.max.style.background,/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/★/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
+   assert.equal(u.up.r.id,id);assert.match(q.els.max.style.background,/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/class="ic"/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,47); // 10 cm base: 60%
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   {const z=Array(48).fill(0),c=Array(48).fill(100),sn=z.slice();for(let i=10;i<18;i++)sn[i]=2;const v=(h,e)=>r.X.split({snowfall:sn,cloud_cover_800hPa:c,...h},{top:2200,base:1600,elev:e}).fog;

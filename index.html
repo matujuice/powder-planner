@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pow Radar</title>
-<meta name="description" content="Best days and resorts to ski in the Italian Alps within your drive.">
+<title>Bluebird</title>
+<meta name="description" content="Bluebird: the best days and resorts to ski in the Italian Alps within your drive.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='3' fill='%23c8341f'/><circle cx='16' cy='14' r='7' fill='%23f4ecdc'/><path d='M3 29l9-10 5 5 4-4 8 9z' fill='%23f4ecdc'/></svg>">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;600;700&display=swap">
+<style>@font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}@font-face{font-family:'Inter Tight';src:url(fonts/intertight.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
 <style>
 :root{color-scheme:light dark;--bg:#f4ecdc;--card:#fffaf0;--ink:#1c1c1c;--mute:#6b6457;--line:#cfc6b4;--acc:#c8341f;--snow:#2a6fdb;--star:#b07c00;--g4:#1f4d3a;--g3:#9a6c00;--g2:#c25e00;--g1:#c8341f}
 @media (prefers-color-scheme:dark){:root{--bg:#1a1714;--card:#25201b;--ink:#f4ecdc;--mute:#a89f8e;--line:#463e33;--acc:#ff6a4d;--snow:#7fb0ff;--star:#e0a41b;--g4:#5fbf8a;--g3:#e0a41b;--g2:#f08a24;--g1:#ff6a4d}}
@@ -41,12 +40,19 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 .ctl b{font-size:18px}
 .ctl .chk{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(input:checked){color:var(--acc);border-color:var(--acc)}.chk:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
 @media (max-width:599px){.fl{display:none}}.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+
+.ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
+.ic.t{box-sizing:border-box;width:26px;height:26px;padding:4px;border-radius:2px;color:#f4ecdc;vertical-align:middle}.t-r{background:#c8341f}.t-s{background:#2a6fdb}.t-p{background:#1f4d3a}.t-m{background:#e0a41b}
+summary h2{display:flex;align-items:center;gap:10px}.fav .ic{width:24px;height:24px}.fav[aria-pressed=true] .ic{fill:currentColor}#marks i .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}
+.lv{width:30px;height:20px}.lv rect{fill:var(--line)}.lv .on{fill:currentColor}
+.poster{margin:var(--g) 0 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f4ecdc}.poster img{display:block;width:100%;height:auto}
+.poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:8px 12px 10px;color:#c8341f}.poster b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,5vw,30px);line-height:1.1;letter-spacing:.04em;text-transform:uppercase}.poster small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1c1c1c}
 </style>
-<header><div class="wrap hd"><h1><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Pow Radar, back to top">POW RADAR</a></h1><p class="tag" aria-hidden="true">Set your city and how far you want to drive, and see where it’s best to ski this week.</p><p class="intro">Wondering where to ski this week? Pow Radar checks the fresh snow, the weather and the drive from your city to every resort, then picks the best day and place for you. Choose where you’re starting from, slide to how far you want to drive, and tap a day to see the top spots.</p></div><div class="wrap">
+<header><div class="wrap hd"><h1><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Bluebird, back to top">BLUEBIRD</a></h1><p class="tag" aria-hidden="true">Chase the bluebird day. Set your city and how far you want to drive, and see where it’s best to ski this week.</p><p class="intro">Wondering where to ski this week? Bluebird checks the fresh snow, the weather and the drive from your city to every resort, then picks the best day and place for you. Choose where you’re starting from, slide to how far you want to drive, and tap a day to see the top spots.</p></div><div class="wrap">
   <div class="ctl">
     <div class="cty"><label class="city">From<select id="city"></select></label></div>
-    <label class="drv"><b><span aria-hidden="true">🚗 </span><span id="maxv">3h00</span></b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3" aria-label="Max drive"><span id="marks"></span></span></label>
-    <label class="chk"><input id="onlyfav" type="checkbox"> ★<span class="fl"> Favourites</span></label>
+    <label class="drv"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18M7 16v2.5M17 16v2.5"/></svg> <span id="maxv">3h00</span></b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3" aria-label="Max drive"><span id="marks"></span></span></label>
+    <label class="chk"><input id="onlyfav" type="checkbox"> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6L3.3 9.3l6.1-.7z"/></svg><span class="fl"> Favourites</span></label>
   </div>
   <section id="calbar" class="pnl" aria-label="Next 7 days">
     <div class="scroll"><div class="cal" id="cal"></div></div>
@@ -69,15 +75,16 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .day .sc,.day .lab{color:var(--c)}.day .bar i{background:var(--c)}
 </style>
 <main class="wrap">
+<figure class="poster"><img src="img/poster.jpg" alt="" width="880" height="340"><figcaption><b id="voice">Chase the bluebird day</b><small>Alpi italiane</small></figcaption></figure>
   <section id="topr" class="fold" aria-labelledby="trh">
-    <details open><summary><h2 id="trh">🏆 Top resorts</h2></summary>
+    <details open><summary><h2 id="trh"><svg class="ic t t-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg> Top resorts</h2></summary>
 
 <style>
 #detail{margin-top:0;padding-top:var(--g)!important}#topr{margin-top:0}#detail>.map:first-child{margin-top:0}
 .top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
 .rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
-.top .nm{font-weight:800}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:block;font-style:normal;font-size:18px;margin-bottom:2px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
+.nm{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:17px}.nm .rg{font-family:'Inter Tight',-apple-system,system-ui,sans-serif;text-transform:none;letter-spacing:0}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:flex;justify-content:center;font-style:normal;margin-bottom:4px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
@@ -88,7 +95,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
 .map text{font:700 15px -apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
-.rb{min-width:40px;min-height:40px;font-size:22px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
+.rb{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
 #rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:none;margin-top:var(--g)}
 .fold>details>summary,#rbox>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;padding:var(--g);font-weight:700}
 .fold>details>summary::-webkit-details-marker,#rbox>summary::-webkit-details-marker{display:none}
@@ -106,7 +113,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 <style>
 .bar2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0}
 .bar2 select,.bar2 input{min-height:40px;border-radius:3px;border:1px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
-.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.send{min-height:44px;border:0;border-radius:3px;background:var(--acc);color:#fff;font:inherit;font-weight:600}.send:disabled{background:var(--line);color:var(--mute)}#card{width:100%;display:grid;gap:12px}#card p{margin:0;font-size:14px;color:var(--mute)}.rrow b{display:block;font-size:14px;margin-bottom:6px}.rrow>span{display:flex;gap:6px}.rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;line-height:1.1;color:var(--ink)}.rb small{font-size:11px;color:var(--mute)}.rb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
+.fold .bar2{max-width:560px}.fold .bar2 select{flex:1 1 100%}.fold .bar2>span{display:flex;gap:8px;width:100%}.fold .rb{flex:1}.send{min-height:44px;border:0;border-radius:2px;padding:0 24px;background:#c8341f;color:#f4ecdc;font-family:Anton,Impact,sans-serif;font-size:18px;letter-spacing:.06em;text-transform:uppercase}.send:disabled{opacity:.55}.send:disabled{background:var(--line);color:var(--mute)}#card{width:100%;display:grid;gap:12px}#card p{margin:0;font-size:14px;color:var(--mute)}.rrow b{display:block;font-size:14px;margin-bottom:6px}.rrow>span{display:flex;gap:6px}.rb{min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;line-height:1.1;color:var(--ink)}.rb small{font-size:11px;color:var(--mute)}.rb[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);color:var(--acc)}.bar2 label{display:flex;gap:8px;align-items:center;min-height:44px}
 table{width:100%;border-collapse:collapse;background:var(--card);border-radius:4px;overflow:hidden;font-size:15px}
 th,td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th:first-child,td:first-child{padding-right:0}td.sc{font-weight:800;color:var(--c,var(--mute));text-align:left}
@@ -120,7 +127,7 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
 .grp{border-left:2px solid var(--line)}
 </style>
   <section id="list" class="fold" aria-labelledby="lh">
-    <details><summary><h2 id="lh">🏔️ All resorts</h2></summary>
+    <details><summary><h2 id="lh"><svg class="ic t t-p" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 7l4 6 2-3 7 10zM6.8 11 9 9.5l2.2 2"/></svg> All resorts</h2></summary>
     <div class="bar2">
       <select id="reg" aria-label="Region"><option value="">All regions</option></select>
       <input id="q" type="search" placeholder="Search resorts" aria-label="Search resorts by name">
@@ -131,7 +138,7 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
   </section>
 
   <section id="rate" class="fold" aria-labelledby="rh">
-    <details><summary><h2 id="rh">⭐ Rate the day</h2></summary>
+    <details><summary><h2 id="rh"><svg class="ic t t-m" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6L3.3 9.3l6.1-.7z"/></svg> Rate the day</h2></summary>
     <div class="bar2">
       <select id="rday" aria-label="Day"></select>
       <select id="rres" aria-label="Resort"></select>
@@ -148,6 +155,8 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
 
 <script>
 {
+const IP={"snow":"M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5","sun":"M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4","wind":"M3 9h11a3 3 0 1 0-3-3M3 15h15a3 3 0 1 1-3 3","fog":"M3 8h18M5.5 12h13M3 16h18M7 20h10","lift":"M2 5.5 22 3M12 4.3V9M7 9h10a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-8a1 1 0 0 1 1-1zM6 14h12","car":"M3 16v-4l2.5-5h13L21 12v4zM3 12h18M7 16v2.5M17 16v2.5","peak":"M2 20 9 7l4 6 2-3 7 10zM6.8 11 9 9.5l2.2 2","star":"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6l-5.4 2.9 1.2-6L3.3 9.3l6.1-.7z","base":"M4 21V9M4 21h16M4 13h3M4 17h3M11 21V6l3-3 3 3v15","eye":"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM9 12a3 3 0 1 0 6 0a3 3 0 1 0-6 0","cam":"M3 7h4l2-3h6l2 3h4v13H3zM8.5 13a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0","cup":"M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"};
+const ic=(n,t)=>`<svg class="ic${t?' t '+t:''}" viewBox="0 0 24 24" aria-hidden="true"><path d="${IP[n]}"/></svg>`;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let R=[],C=[],DR={},L={},D=null,sel=0,sortK='sc',sortDir=-1,opn=null;
@@ -233,8 +242,8 @@ function why(s,w){
   const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g,s.fog),b=w?sky(...w[1]):a;
   return [head,snow,(a==b?up(a)+' all day':`${up(a)} morning, ${b} afternoon`)+(s.g>60?', lifts may stop.':'.')]}
 // shared by the top 10 cards and the All resorts rows: links, stats, the day in words
-const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">📷 Webcams</a><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a><a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
-function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>❄️</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c('📏',s.dp==null?'–':Math.round(s.dp),'base cm')}${c('☀️',s.sun.toFixed(1)+'h','sun')}${c('💨',Math.round(s.g),'gusts')}${c('👁️',s.fog==null?'–':s.fog<.05?'good':s.fog<.15?'ok':s.fog<.35?'poor':s.fog<.65?'bad':'awful','vis')}${c('🚡',s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c('🚗',(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
+const links=r=>`<span class="lk"><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/webcams/" target="_blank" rel="noopener">${ic('cam')} Webcams</a><a href="https://www.skiresort.com/en/ski-resort/${esc(r.sr)}/snow-report/" target="_blank" rel="noopener">Snow report</a><a href="https://duckduckgo.com/?q=!ducky+${encodeURIComponent(r.name+' ski resort official site')}" target="_blank" rel="noopener">Website</a></span>`;
+function info(x,s){const c=(i,v,l)=>`<span><i>${i}</i>${v}<em>${l}</em></span>`;return `<span class="st"><span class="sn" title="${s.rep?'reported':'forecast'} snow"><i>${ic('snow','t-s')}</i>${Math.round(s.storm)}/${Math.round(s.h24??0)}${s.snowDay>=1?`<b>+${Math.round(s.snowDay)}</b>`:''}<em>3d/24h cm</em></span>${c(ic('base','t-p'),s.dp==null?'–':Math.round(s.dp),'base cm')}${c(ic('sun','t-m'),s.sun.toFixed(1)+'h','sun')}${c(ic('wind','t-r'),Math.round(s.g),'gusts')}${c(ic('eye','t-s'),s.fog==null?'–':s.fog<.05?'good':s.fog<.15?'ok':s.fog<.35?'poor':s.fog<.65?'bad':'awful','vis')}${c(ic('lift','t-p'),s.lo==null?'–':`${s.lo}/${s.lt}`,'lifts')}${c(ic('car','t-r'),(x.d.est?'≈':'')+fmtH(x.d.h),'drive')}</span>${(([h,a,b])=>`<p class="why"><b>${h}</b> · ${a}<br><span>${b}</span></p>`)(why(s,s.half))}`}
 const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','OK']:['g1','Meh'];
 
 /* ---------- render ---------- */
@@ -253,6 +262,8 @@ function render(){
   const T=today();if(T<0)return;
   const days=D.days;if(T+sel>=days.length)sel=0;
   const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  {const b=scored(T+sel,st.max)[0],wk=Math.max(0,...[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>scored(T+o,st.max)[0]?.s.v||0)),dn=sel===0?'Oggi':sel===1?'Domani':new Intl.DateTimeFormat('it-IT',{weekday:'long'}).format(new Date(days[T+sel]+'T12:00')).replace(/^./,c=>c.toUpperCase());
+  $('voice').textContent=!b?'Da dove partite? Pick your city.':wk<30?'Grey all week. Good week for polenta.':`${dn}. ${b.r.name}. ${b.s.v>=70?'Partite presto.':b.s.v>=50?'Bella giornata.':b.s.v>=30?'Si scia.':'Meglio la polenta.'}`}
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
     const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'];
@@ -273,13 +284,13 @@ function renderDetail(k){
   $('max').style.background=`linear-gradient(to right,${bh.map((b,i)=>`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`).join()})`;
   // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h
   const si=bh.findIndex(b=>b&&b.s.v>=top-5),at=i=>`left:calc(13px + (100% - 26px)*${i/16})`;
-  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" data-h="${hs[si]}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">★${bh[si].s.v}</i>`:'';
+  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" data-h="${hs[si]}" title="${bh[si].s.v} at ${nm(bh[si])} in ${fmtH(bh[si].d.h)}">${ic('star')}${bh[si].s.v}</i>`:'';
   $('detail').innerHTML=map(rs,far)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s;
     return `<li class="${grade(s.v)[0]}" data-n="${n}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}</span>
-    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
+    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">${ic('star')}</button></span>
     ${info(x,s)}${links(x.r)}</li>`}).join('')}</ol>`
-    :`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ★ on a resort to add it, or turn off ★ Favourites.`:`No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
+    :`<p class="empty">${st.onlyFav?`Niente qui. No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap ${ic('star')} on a resort to add it, or turn off ${ic('star')} Favourites.`:`Troppo lontano. No resort within ${fmtH(st.max)} of ${esc(st.city)}. Raise the max drive.`}</p>`);
 }
 // map: shaded relief (alps.jpg, AWS Terrain Tiles), snow drawn on high ground (snow.jpg mask) where resorts score well
 function map(rs,all=rs){
@@ -300,15 +311,16 @@ function map(rs,all=rs){
 ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#111;stroke:#fff;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#111;font-size:${f(13)}px;font-weight:700;stroke:#fff;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
 // scorecard: 5 taps per row, left = worst
-const SC=[['rate','Overall',[['😞','Bad'],['😐','Meh'],['🙂','OK'],['😃','Good'],['🤩','Epic']]],['snow','Snow',[['🧊','Icy'],['🪨','Hard'],['💧','Slushy'],['🎿','Groomed'],['❄️','Powder']]],['vis','Visibility',[['⬜','Whiteout'],['🌫️','Fog'],['🌥️','Flat'],['⛅','Good'],['☀️','Bluebird']]],['crowd','Crowds',[['🐜','Packed'],['👥','Busy'],['🚶','Normal'],['🧘','Quiet'],['🏝️','Empty']]]];
+const SC=[['rate','Overall',['Bad','Meh','OK','Good','Epic']],['snow','Snow',['Icy','Hard','Slushy','Groomed','Powder']],['vis','Visibility',['Whiteout','Fog','Flat','Good','Bluebird']],['crowd','Crowds',['Packed','Busy','Normal','Quiet','Empty']]];
+const lvl=i=>`<svg class="lv" viewBox="0 0 30 20" aria-hidden="true">${[0,1,2,3,4].map(j=>`<rect x="${j*6+1}" y="${16-j*3.5}" width="4" height="${4+j*3.5}" rx="1"${j<=i?' class="on"':''}/>`).join('')}</svg>`;
 const rds=()=>{const x=new Date(D.days[today()]+'T12:00');x.setDate(x.getDate()+ +$('rday').value);return x.toLocaleDateString('sv-SE')};
 function renderRates(){
-  const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d)),fc=['','😞','😐','🙂','😃','🤩'];
-  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',(dr[b.dataset.k]??cur?.[b.dataset.k])==b.dataset.v));const n=Object.keys(dr).length;$('rsend').disabled=!n;$('rsend').textContent=!n&&cur?'Saved ✓':'Save';$('rn').textContent=r.length;
-  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${fc[x.rate]||'–'}${SC.slice(1).map(([k,,o])=>x[k]?o[x[k]-1][0]:'').join('')}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
+  const r=(st.rates||[]).slice().sort((a,b)=>b.d.localeCompare(a.d));
+  $('rbox').hidden=!r.length;const cur=D&&today()>=0&&r.find(x=>x.d===rds()&&x.id===$('rres').value);document.querySelectorAll('#card [data-k]').forEach(b=>b.setAttribute('aria-pressed',(dr[b.dataset.k]??cur?.[b.dataset.k])==b.dataset.v));const n=Object.keys(dr).length;$('rsend').disabled=!n;$('rsend').textContent=!n&&cur?'Salvato. Grazie!':'Save';$('rn').textContent=r.length;
+  $('rlist').innerHTML=r.length?`<div class="scroll"><table><thead><tr><th>Day</th><th>Resort</th><th>Score</th><th>You</th><th></th></tr></thead><tbody>${r.map(x=>`<tr><td>${esc(new Date(x.d+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'}))}</td><td>${esc(R.find(y=>y.id===x.id)?.name)}</td><td class="n">${x.v??'–'}</td><td>${SC.map(([k,,o])=>x[k]?o[x[k]-1]:'').filter(Boolean).join(' · ')||'–'}</td><td><button class="fav" data-rd="${esc(x.d+'|'+x.id)}" aria-label="Delete rating">×</button></td></tr>`).join('')}</tbody></table></div>
 `:'';
 }
-const COLS=[['sc','Score'],['sn','❄️ Snow'],['dp','📏 Base'],['sun','☀️ Sun'],['g','💨 Gusts'],['lo','🚡 Lifts'],['dr','🚗 Drive']]; // same order as the card stats
+const COLS=[['sc','Score'],['sn',ic('snow')+' Snow'],['dp',ic('base')+' Base'],['sun',ic('sun')+' Sun'],['g',ic('wind')+' Gusts'],['lo',ic('lift')+' Lifts'],['dr',ic('car')+' Drive']]; // same order as the card stats
 function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const d=drive(i),so=score(r,T);
@@ -317,7 +329,7 @@ function renderTable(T){
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return (typeof A==='string'?A.localeCompare(B):(A-B))*sortDir});
   $('th').innerHTML=COLS.map(([k,l])=>`<button data-s="${k}"${k===sortK?` aria-sort="${sortDir<0?'descending':'ascending'}"`:''}>${l}${k===sortK?(sortDir<0?' ↓':' ↑'):''}</button>`).join('');
   $('tb').innerHTML=rows.map((x,n)=>`<li class="${x.so?grade(x.sc)[0]:''}${opn===x.r.id?' hl':''}" data-id="${esc(x.r.id)}"><span class="rk">${n+1}</span><span class="nm">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></span>
-    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${x.so?x.sc:'–'}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">★</button></span>
+    <span style="display:flex;align-items:center;gap:4px"><span class="pts">${x.so?x.sc:'–'}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${x.fav}" aria-label="Favourite ${esc(x.r.name)}">${ic('star')}</button></span>
     ${x.so?info(x,x.so):'<p class="why">No forecast for this day.</p>'}${links(x.r)}</li>`).join('')||'<li>No resorts match.</li>';
 }
 
@@ -415,7 +427,7 @@ if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
   $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
-  $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map(([e,l],i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false"><span aria-hidden="true">${e}</span><small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" disabled>Save</button>';
+  $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map((l,i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false">${lvl(i)}<small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" disabled>Save</button>';
   $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c)$('rres').value=c.id;dr={};renderRates()});$('rres').addEventListener('change',()=>{dr={};renderRates()});
   $('rres').innerHTML=[...R].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');
   $('reg').innerHTML+=[...new Set(R.map(r=>r.region))].map(g=>`<option>${esc(g)}</option>`).join('');
