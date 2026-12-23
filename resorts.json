@@ -378,8 +378,8 @@
 "id": "estoul",
 "name": "Brusson-Estoul",
 "region": "Valle d'Aosta",
-"lat": 45.8,
-"lon": 7.7,
+"lat": 45.758,
+"lon": 7.765,
 "base": 1800,
 "top": 2300,
 "elev": 2125,
@@ -1002,7 +1002,7 @@
 "sr": "3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass",
 "av": "IT-32-BZ-20",
 "cam": 1415231108,
-"web": "https://www.dreizinnen.com/ski"
+"web": "https://www.dreizinnen.com/en/skiing"
 },
 {
 "id": "plose",
