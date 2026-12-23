@@ -48,7 +48,7 @@ header .hd{padding-top:12px;padding-bottom:12px}.hd+.wrap{padding-top:0!importan
 
 .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
 .ic.t{box-sizing:border-box;width:26px;height:26px;padding:4px;border-radius:4px;color:var(--ink);background:var(--bg);border:1px solid var(--line);vertical-align:middle}
-summary h2{display:flex;align-items:center;gap:10px}.fav .ic{width:24px;height:24px}.fav[aria-pressed=true] .ic{fill:currentColor}#marks i .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}
+summary h2{display:flex;align-items:center;gap:10px}.fav .ic{width:24px;height:24px}.fav[aria-pressed=true] .ic{fill:currentColor}
 .lv{width:30px;height:20px}.lv rect{fill:var(--line)}.lv .on{fill:currentColor}
 @media (hover:hover){.chk:hover,.sorts button:hover,#upb:hover,.rb:hover,.day:hover,.top li:not(.hl):hover,select:hover,.bar2 input:hover,.send:not(:disabled):hover{border-color:var(--mute)}}button:active,.chk:active{transform:translateY(1px)}
 button,select,li[data-n],li[data-id],summary,.map .dot,#marks i,.chk{touch-action:manipulation;-webkit-tap-highlight-color:transparent} /* no double-tap zoom on quick taps */
@@ -313,7 +313,7 @@ function renderDetail(k){
   $('max').style.background=`linear-gradient(to right,${bh.map((b,i)=>`var(--${b?grade(b.s.v)[0]:'line'}) ${(i-0.5)/16*100}% ${(i+0.5)/16*100}%`).join()})`;
   // under the slider: ★ sweet spot = shortest drive within 5 points of the best up to 5h
   const si=bh.findIndex(b=>b&&b.s.v>=top-5),at=i=>`left:calc(14px + (100% - 28px)*${i/16})`;
-  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" data-h="${hs[si]}" title="Best close by: ${bh[si].s.v} at ${nm(bh[si])} within ${fmtH(hs[si])}">${ic('peak')}${bh[si].s.v} within ${fmtH(hs[si])}</i>`:'';
+  $('marks').innerHTML=si>=0&&top?`<i style="${at(si)}" data-h="${hs[si]}" title="Best close by: ${bh[si].s.v} at ${nm(bh[si])} within ${fmtH(hs[si])}">Score ${bh[si].s.v} within ${fmtH(hs[si])}</i>`:'';
   const om=$('detail').querySelector?.('svg.map');$('detail').innerHTML=map(rs,far)+(rs.length?`<ol class="top">${rs.map((x,n)=>{
     const s=x.s;
     return `<li class="${grade(s.v)[0]}${x.r.id===opnD?' hl':''}" data-n="${n}" data-r="${esc(x.r.id)}"><span class="rk">${n+1}</span><button type="button" class="nm" data-n="${n}" aria-expanded="${x.r.id===opnD}">${esc(x.r.name)}</button>
