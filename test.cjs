@@ -5,7 +5,7 @@ const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},dataset:{},parentNode:{style:{}},addEventListener(){}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
-  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
+  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},innerWidth:375,matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
