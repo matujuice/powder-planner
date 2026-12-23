@@ -25,7 +25,7 @@ const now='2026-12-20T18:00:00Z';
   m.weather.limone.em=[0,0,0,1,0,0,0,0,0,0];m.weather.limone.es=[0,0,0,30,0,0,0,0,0,0];r=await run({cache:m,now});assert.ok(r.X.score(r.X.R[0],2).v<r.X.score(r.X.R[0],3).v);assert.equal(r.X.score(r.X.R[0],3).unsure,true); // big spread -> unsure
   m.weather.limone.em=Array(10).fill(null);r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,78); // no ensemble day: no damping
   const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<71); // rain yesterday: wet snow, older snow crusted
-  r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,1);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
+  r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,2);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
   r=await run({now});assert.match(r.els.status.textContent,/Could not load/);
   r=await run({net:net(days(18)),now:'2026-12-20T23:30:00Z'});assert.equal(r.X.today(),3);
