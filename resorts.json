@@ -11,7 +11,7 @@
 "km": 52,
 "sr": "riserva-bianca-limone-piemonte",
 "av": "IT-21-CN-02",
-"cam": 1358599882
+"cam": 1545481042
 },
 {
 "id": "prato-nevoso",
@@ -95,7 +95,7 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-03",
-"cam": 1352919961
+"cam": 1793901579
 },
 {
 "id": "sauze",
@@ -165,7 +165,7 @@
 "km": 100,
 "sr": "bardonecchia",
 "av": "IT-21-TO-03",
-"cam": 1456577222
+"cam": 1524141604
 },
 {
 "id": "bielmonte",
@@ -179,7 +179,7 @@
 "km": 20,
 "sr": "bielmonte",
 "av": "IT-21-VC-01",
-"cam": 1200422925
+"cam": 1478160685
 },
 {
 "id": "alagna",
@@ -193,7 +193,7 @@
 "km": 132,
 "sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
 "av": "IT-21-VB-01",
-"cam": 1647505953
+"cam": 1667866009
 },
 {
 "id": "macugnaga",
@@ -207,7 +207,7 @@
 "km": 32,
 "sr": "macugnaga",
 "av": "IT-21-VB-01",
-"cam": 1488290340
+"cam": 1444381568
 },
 {
 "id": "sandomenico",
@@ -235,7 +235,7 @@
 "km": 8,
 "sr": "domobianca",
 "av": "IT-21-VB-01",
-"cam": 1423567116
+"cam": 1793887758
 },
 {
 "id": "cervinia",
@@ -319,7 +319,7 @@
 "km": 132,
 "sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
 "av": "IT-23-AO-08",
-"cam": 1537300874
+"cam": 1667866009
 },
 {
 "id": "gressoney-sj",
@@ -347,7 +347,7 @@
 "km": 11,
 "sr": "antagnod",
 "av": "IT-23-AO-07",
-"cam": 1308602230
+"cam": 1793913256
 },
 {
 "id": "estoul",
@@ -361,7 +361,7 @@
 "km": 10,
 "sr": "brusson-estoul",
 "av": "IT-23-AO-07",
-"cam": 1793897972
+"cam": 1793918764
 },
 {
 "id": "champorcher",
@@ -389,7 +389,7 @@
 "km": 70,
 "sr": "pila",
 "av": "IT-23-AO-04",
-"cam": 1508889918
+"cam": 1508889901
 },
 {
 "id": "cogne",
@@ -431,7 +431,7 @@
 "km": 42,
 "sr": "courmayeur-checrouit-val-veny",
 "av": "IT-23-AO-22",
-"cam": 1220308451
+"cam": 1699919817
 },
 {
 "id": "crevacol",
@@ -459,7 +459,7 @@
 "km": 115,
 "sr": "livigno",
 "av": "IT-25-SO-03",
-"cam": 1636048457
+"cam": 1199736489
 },
 {
 "id": "bormio",
@@ -473,7 +473,7 @@
 "km": 50,
 "sr": "bormio-cima-bianca",
 "av": "IT-25-SO-03",
-"cam": 1243435942
+"cam": 1699660452
 },
 {
 "id": "santacaterina",
@@ -487,7 +487,7 @@
 "km": 20,
 "sr": "santa-caterina-valfurva",
 "av": "IT-25-SO-03",
-"cam": 1243436228
+"cam": 1748015128
 },
 {
 "id": "aprica",
@@ -501,7 +501,7 @@
 "km": 50,
 "sr": "aprica",
 "av": "IT-25-SO-04",
-"cam": 1583861504
+"cam": 1683636967
 },
 {
 "id": "madesimo",
@@ -515,7 +515,7 @@
 "km": 36,
 "sr": "valchiavenna-madesimo-campodolcino",
 "av": "IT-25-SO-01",
-"cam": 1592498170
+"cam": 1793880933
 },
 {
 "id": "valmalenco",
@@ -557,7 +557,7 @@
 "km": 22,
 "sr": "foppolo-carona-brembo-ski",
 "av": "IT-25-BG-01",
-"cam": 1282375553
+"cam": null
 },
 {
 "id": "colere",
@@ -571,7 +571,7 @@
 "km": 21,
 "sr": "colere",
 "av": "IT-25-BG-01",
-"cam": 1265875349
+"cam": 1736520360
 },
 {
 "id": "montepora",
@@ -599,7 +599,7 @@
 "km": 15,
 "sr": "spiazzi-di-gromo",
 "av": "IT-25-BG-01",
-"cam": 1322808518
+"cam": 1322808399
 },
 {
 "id": "bobbio",
@@ -627,7 +627,7 @@
 "km": 30,
 "sr": "montecampione-alpiaz-prato-secondino-plan-di-montecampione",
 "av": "IT-25-BS-02",
-"cam": 1679735321
+"cam": 1709204334
 },
 {
 "id": "campiglio",
@@ -641,7 +641,7 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-04",
-"cam": 1509983635
+"cam": 1447891873
 },
 {
 "id": "pinzolo",
@@ -655,7 +655,7 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-05",
-"cam": 1623159668
+"cam": 1592498372
 },
 {
 "id": "folgarida",
@@ -669,7 +669,7 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-04",
-"cam": 1359544877
+"cam": 1512598260
 },
 {
 "id": "peio",
@@ -711,7 +711,7 @@
 "km": 74,
 "sr": "folgaria-fiorentini",
 "av": "IT-32-TN-06",
-"cam": 1592498392
+"cam": 1553169855
 },
 {
 "id": "bondone",
@@ -739,7 +739,7 @@
 "km": 60,
 "sr": "san-martino-di-castrozza",
 "av": "IT-32-TN-13",
-"cam": 1576021851
+"cam": 1574813436
 },
 {
 "id": "cermis",
@@ -767,7 +767,7 @@
 "km": 49,
 "sr": "latemar-obereggen-pampeago-predazzo",
 "av": "IT-32-TN-09",
-"cam": 1201980510
+"cam": 1437750708
 },
 {
 "id": "canazei",
@@ -781,7 +781,7 @@
 "km": 55,
 "sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
 "av": "IT-32-TN-16",
-"cam": 1201965695
+"cam": 1521017198
 },
 {
 "id": "campitello",
@@ -837,7 +837,7 @@
 "km": 28,
 "sr": "alpe-lusia-moena-bellamonte",
 "av": "IT-32-TN-16",
-"cam": 1793910138
+"cam": 1793920237
 },
 {
 "id": "obereggen",
@@ -851,7 +851,7 @@
 "km": 49,
 "sr": "latemar-obereggen-pampeago-predazzo",
 "av": "IT-32-BZ-18-02",
-"cam": 1326844026
+"cam": 1437750712
 },
 {
 "id": "carezza",
@@ -865,7 +865,7 @@
 "km": 40,
 "sr": "carezza",
 "av": "IT-32-BZ-18-02",
-"cam": 1384991229
+"cam": 1621036652
 },
 {
 "id": "gardena",
@@ -879,7 +879,7 @@
 "km": 181,
 "sr": "val-gardena-groeden",
 "av": "IT-32-BZ-18-02",
-"cam": 1190359830
+"cam": 1471514629
 },
 {
 "id": "siusi",
@@ -907,7 +907,7 @@
 "km": 130,
 "sr": "alta-badia",
 "av": "IT-32-BZ-18-02",
-"cam": 1203160430
+"cam": 1592498065
 },
 {
 "id": "kronplatz",
@@ -935,7 +935,7 @@
 "km": 86,
 "sr": "3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass",
 "av": "IT-32-BZ-20",
-"cam": 1575912683
+"cam": 1415231108
 },
 {
 "id": "plose",
@@ -949,7 +949,7 @@
 "km": 42,
 "sr": "plose-brixen-bressanone",
 "av": "IT-32-BZ-18-01",
-"cam": 1278972909
+"cam": 1750780094
 },
 {
 "id": "gitschberg",
@@ -963,7 +963,7 @@
 "km": 55,
 "sr": "gitschberg-jochtal",
 "av": "IT-32-BZ-09",
-"cam": 1201966682
+"cam": 1722520822
 },
 {
 "id": "klausberg",
@@ -977,7 +977,7 @@
 "km": 40,
 "sr": "klausberg-skiworld-ahrntal",
 "av": "IT-32-BZ-11",
-"cam": 1563485122
+"cam": 1793871873
 },
 {
 "id": "speikboden",
@@ -1033,7 +1033,7 @@
 "km": 42,
 "sr": "val-senales-glacier-schnalstaler-gletscher",
 "av": "IT-32-BZ-03",
-"cam": 1228746840
+"cam": 1576885675
 },
 {
 "id": "solda",
@@ -1061,7 +1061,7 @@
 "km": 18,
 "sr": "watles-malles-venosta-mals",
 "av": "IT-32-BZ-01-02",
-"cam": 1563398746
+"cam": 1793872039
 },
 {
 "id": "schoeneben",
@@ -1075,7 +1075,7 @@
 "km": 65,
 "sr": "belpiano-schoeneben-malga-san-valentino-haideralm",
 "av": "IT-32-BZ-01-01",
-"cam": 1324079182
+"cam": 1793871983
 },
 {
 "id": "cortina",
@@ -1089,7 +1089,7 @@
 "km": 120,
 "sr": "cortina-dampezzo",
 "av": "IT-34-BL-02",
-"cam": 1617883750
+"cam": 1650651667
 },
 {
 "id": "arabba",
@@ -1103,7 +1103,7 @@
 "km": 63,
 "sr": "arabba-marmolada",
 "av": "IT-34-BL-01",
-"cam": 1592498034
+"cam": 1702598347
 },
 {
 "id": "civetta",
