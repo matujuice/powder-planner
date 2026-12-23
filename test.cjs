@@ -12,12 +12,13 @@ async function run({cache,net,now,lifts={},km=150,pp}){
 }
 const days=n=>Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,n+i)).toISOString().slice(0,10));
 const net=(d)=>({daily:{time:d,snowfall_sum:[10,10,10,4,0,0,0,0,0,0],sunshine_duration:Array(10).fill(7*3600/2),wind_gusts_10m_max:Array(10).fill(50)}});
-const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('resorts.json').map(r=>[r.id,{snow:[10,10,10,4,0,0,0,0,0,0],sun:Array(10).fill(3.5),gust:Array(10).fill(50)}]))});
+const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('resorts.json').map(r=>[r.id,{snow:[10,10,10,4,0,0,0,0,0,0],sun:Array(10).fill(3.5),gust:Array(10).fill(50)}])),av:{}});
 const now='2026-12-20T18:00:00Z';
 (async()=>{
   let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4+15+7.5=71
   assert.equal(r.X.score(r.X.R[0],3).v,71);assert.deepEqual(r.X.why(r.X.score(r.X.R[0],3)),['Powder day','~26 cm of fresh snow','Snowy and windy all day.']);assert.equal(r.X.why(r.X.score(r.X.R[0],3),[[4,4,0,20],[0,4,2,50]])[2],'Sunny morning, snowy and windy afternoon.');assert.equal(r.calls,4);{const m=r.X.merge([{d:'a',id:'x',rate:3},{fav:'x',on:1},{d:'a',id:'y',rate:5},{fav:'z',on:1},{fav:'x',on:0},{d:'b',id:'y',rate:2},{d:'b',id:'y',deleted:1}]);assert.deepEqual([JSON.stringify(m.rates),m.favs.join()],['[{"d":"a","id":"y","rate":5}]','z'])}assert.equal(r.X.fmtH(1.999),'2h00');assert.ok(r.X.near(3.12)&&!r.X.near(3.13));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
+  r=await run({cache:{...wx(days(17),'2026-12-20T17:30:00Z'),av:undefined},now});assert.equal(r.calls,4); // saved before the avalanche data: fetch again
   const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;const rs={top:2000,base:1000,elev:1500};assert.deepEqual(r.X.split({snowfall:h},rs),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
   {const tp=Array(48).fill(-5);tp[10]=-1;tp[11]=-3;const o=r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600),wind_gusts_10m:Array(48).fill(20),temperature_2m:tp},rs);assert.deepEqual(o.hr[0][0],[1,0,20,-3,0]);assert.deepEqual(o.tr[0],[-5,-1])} // 9-11 block: full sun, mean temp; 9-17 range
   const rn=Array(48).fill(0);rn[12]=10;rn[30]=10;const fl=Array(48).fill(1000);fl[30]=2000;const g=Array(48).fill(10);g[3]=90;g[12]=40;
