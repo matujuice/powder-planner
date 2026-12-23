@@ -27,10 +27,14 @@ def parse(html):
     flight = ''.join(json.loads('"' + c + '"') for c in re.findall(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)', html))
     rows = {m[1]: m[2] for m in re.finditer(r'^([0-9a-f]+):(\{.*)$', flight, re.M)}
     out = {}
-    for v in rows.values():
-        if v.startswith('{"id"') and '"lo"' in v:
-            t = json.loads(v)
-            slug = json.loads(rows[t['path'][1:]])['slug']
+    # path was a "$ref" to another row until 2026-12-22, an inline object since: take both
+    for m in re.finditer(r'\{"id":"[^"]*","(?:name|path)":', flight):
+        try: t = json.JSONDecoder().raw_decode(flight, m.start())[0]
+        except ValueError: continue
+        p = t.get('path')
+        if isinstance(p, str) and p.startswith('$') and p[1:] in rows: p = json.loads(rows[p[1:]])
+        if 'lo' in t and isinstance(p, dict) and 'slug' in p:
+            slug = p['slug']
             out[slug] = [t['lo'] or 0, t['lt'] or 0, t['flag'], t['opens'], t['base'], t['summit'], t['d24'], t['d48'], t['d72'], t['ro'], t['rt'], t['upd']]
             # flag 1 open, 2 closed, 4 weekends only; base/summit depth and d24/48/72 new snow in cm; ro/rt runs open/total; upd report time
     return out
