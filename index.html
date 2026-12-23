@@ -274,11 +274,19 @@ function scored(k,lim){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>rnd(x.d
 // expected crowds from the date and that day's weather at its best resort (x = its score, may be missing); a label only, never scored.
 // From cars counted at South Tyrol lift car parks (Open Data Hub, winters 24/25 and 25/26, Dec 26). Against a fine weekday, median car park: fine weekend 1.4x, grey or snowy 1.1-1.2x; holidays 1.8x, grey or snowy 1.0-1.1x; carnival 1.3x and Christmas week 1.3x in any weather.
 // ponytail: Easter Monday is assumed, not measured; no foreign school holidays. Recheck when a full winter covers more car parks.
-function crowd(day,x){
+// level 0-3 and why, before ratings; stay = skiers are already there, so weather does not thin them out
+function crowd0(day,x){
   const t=new Date(day+'T00:00Z'),y=t.getUTCFullYear(),md=day.slice(5),d=(19*(y%19)+24)%30,e=(2*(y%4)+4*(y%7)+6*d+5)%7,off=(t-Date.UTC(y,2,22+d+e))/864e5; // days from Easter (Gauss, right until 2048)
-  const[n,w]=md>='12-26'||md<='01-06'?[2,'Christmas holidays']:md>='12-05'&&md<='12-08'?[2,'8 December holiday']:md>='12-22'?[1,'Christmas week']:off>=-50&&off<=-42?[1,'carnival week']:off===1?[1,'Easter Monday']:t.getUTCDay()%6?[0,'normal weekday']:[1,'weekend'];
-  const bad=x&&(x.sun<5||x.snowDay>=3)&&(n>1||w==='weekend'); // bad weather keeps day trippers home: one level down
-  return[['Quiet','Busy','Packed'][n-!!bad],w+(bad?', bad weather':'')];
+  const[n,w,stay]=md>='12-26'||md<='01-06'?[3,'Christmas holidays']:md>='12-05'&&md<='12-08'?[3,'8 December holiday']:md>='12-22'?[2,'Christmas week',1]:off>=-50&&off<=-42?[2,'carnival week',1]:off===1?[2,'Easter Monday',1]:t.getUTCDay()%6?[1,'weekday']:[2,'weekend'];
+  const bad=x&&(x.sun<5||x.snowDay>=3)&&!stay; // bad weather keeps day trippers home: one level down
+  return[n-!!bad,w,bad];
+}
+// your crowd ratings (1 Packed ... 5 Empty) of the same resort or the same kind of day shift the level: two that agree, or one that is far off, move it a step
+function crowd(day,x,id){
+  const[n,w,bad]=crowd0(day,x);let sum=0,c=0;
+  for(const q of st.rates||[])if(q.crowd){const[m,k]=crowd0(q.d,{sun:q.sun,snowDay:q.sd});if(q.id===id||k===w){sum+=Math.max(0,4-q.crowd)-m;c++}}
+  const l=Math.min(3,Math.max(0,n+Math.round(sum/(c+1.5))));
+  return[['Quiet','Normal','Busy','Packed'][l],w+(bad?', bad weather':'')+(l!==n?', adjusted by your ratings':'')];
 }
 // drive further? up = resort up to 1h past the range that gains 8+ points per extra half hour (best net gain);
 function further(all){
@@ -287,7 +295,7 @@ function further(all){
   return{up,b};
 }
 // poster = print of the photo nearest the day's best resort, cross-faded over the old one
-const PS=[['cervinia',45.93,7.63],['lathuile',45.71,6.94],['livigno',46.54,8.13],['bormio',46.47,10.37],['gardena',46.57,11.73]];
+const PS=[['cervinia',45.93,7.63],['lathuile',45.71,6.94],['livigno',46.54,10.13],['bormio',46.47,10.37],['gardena',46.57,11.73]];
 function poster(n){n+=dk();const i=$('pimg'),s=`img/p-${n}.jpg`;if(i.dataset.n===n)return;i.dataset.n=n;i.getAnimations?.().forEach(a=>a.cancel());if(i.complete&&i.naturalWidth)i.parentNode.style.backgroundImage=`url(${i.src})`;if(calm()){i.src=s;return}
   i.style.opacity=0;i.src=s;i.decode().catch(()=>{}).then(()=>{if(i.dataset.n!==n)return;i.style.opacity='';i.animate({opacity:[0,1]},{duration:450,easing:'ease-out'})})}
 function render(){
@@ -302,7 +310,7 @@ function render(){
   const vt=!b?'Da dove partite?':wk<30?'Settimana grigia. Meglio la polenta.':`${dn}. ${b.r.name}. ${b.s.v>=70?'Partite presto.':b.s.v>=50?'Bella giornata.':b.s.v>=30?'Si scia.':'Meglio la polenta.'}`;if($('voice').textContent!==vt)$('voice').textContent=vt;{const v=$('vsub'),o=v.textContent,t=!b?'Pick where you start from':wk<30?'A grey week: no good skiing within your drive':(([h,,l])=>`${sel===0?'Today':sel===1?'Tomorrow':fmt.format(new Date(days[T+sel]+'T12:00')).split(' ')[0]}: ${b.r.name.replace(/ \(.*\)/,'')} · ${h} · ${l.replace(/(, lifts may stop)?\.$/,'').replace(/ all day$/,'').replace(/ morning, (.+) afternoon$/,', then $1')}`)(why(b.s,b.s.half));if(t!==o)v.textContent=t;if(o&&o!==t&&!calm())v.animate?.({opacity:[0,1]},{duration:450,easing:'ease-out'})}} // live region: speak only real changes
   {const c=$('cal'),t=c.cloneNode(false);t.innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=top7[o];
-    const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'],[cr,cw]=crowd(days[k],best?.s);
+    const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'],[cr,cw]=crowd(days[k],best?.s,best?.r.id);
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}" aria-label="${o===0?'Today, ':o===1?'Tomorrow, ':''}${esc(fmt.format(dt))}: ${best?`best ${v} of 100, ${l}, ${esc(best.r.name.replace(/ \(.*\)/,''))}`:'nothing in range'}. Expected crowds: ${cr}, ${cw}" title="Expected crowds: ${cr} (${cw})">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])}<span class="sd"> ${dt.getDate()}/${dt.getMonth()+1}</span><span class="lo" style="display:block;font-weight:400">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
       <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span><span class="more">
@@ -441,7 +449,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
   const rk=e.target.closest('[data-k]');if(rk){dr[rk.dataset.k]=+rk.dataset.v;renderRates()}
   if(e.target.closest('#rsend')&&today()>=0){const ds=rds(),k=today()+ +$('rday').value,r=R.find(x=>x.id===$('rres').value),s=k>=0&&score(r,k); // weather only goes back 3 days
     st.rates??=[];const old=st.rates.find(x=>x.d===ds&&x.id===r.id)||{};st.rates=st.rates.filter(x=>x.d!==ds); // one rating per day: a new one replaces that day's old one
-    st.rates.push({...old,d:ds,id:r.id,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,g:s.g,dp:s.dp,lo:s.lo,fog:s.fog}),...dr});dr={};
+    st.rates.push({...old,d:ds,id:r.id,...(s&&{v:s.v,powder:Math.round(s.powder),sun:s.sun,sd:s.snowDay,g:s.g,dp:s.dp,lo:s.lo,fog:s.fog}),...dr});dr={};
     st.out=(st.out||[]).filter(o=>!(o.d===ds&&!o.deleted&&!o.t&&!fly.has(o)));st.out.push(st.rates.at(-1));save();sync();render()}
   const rd=e.target.closest('[data-rd]');if(rd){st.rates=st.rates.filter(x=>x.d+'|'+x.id!==rd.dataset.rd);const[d,id]=rd.dataset.rd.split('|');(st.out=st.out||[]).push({d,id,deleted:1});save();sync();render()}
   const tr=!e.target.closest('a,button:not(.nm)')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;smooth($('tb'),()=>renderTable(today()+sel))}
