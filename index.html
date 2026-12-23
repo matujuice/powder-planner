@@ -10,7 +10,7 @@
 <style>@font-face{font-family:Anton;src:url(fonts/anton.woff2) format('woff2');font-display:swap}@font-face{font-family:'Inter Tight';src:url(fonts/intertight.woff2) format('woff2');font-weight:100 900;font-display:swap}</style>
 <style>
 :root{color-scheme:light dark;--bg:#f4ecdc;--card:#fffaf0;--ink:#1c1c1c;--mute:#6b6457;--line:#cfc6b4;--acc:#c8341f;--snow:#2161c4;--star:#8a6000;--g4:#1f4d3a;--g3:#8a6000;--g2:#a84f00;--g1:#c8341f}
-@media (prefers-color-scheme:dark){:root{--bg:#1a1714;--card:#25201b;--ink:#f4ecdc;--mute:#a89f8e;--line:#463e33;--acc:#ff6a4d;--snow:#7fb0ff;--star:#e0a41b;--g4:#5fbf8a;--g3:#e0a41b;--g2:#f08a24;--g1:#ff6a4d}.map{background:#1a1714}.map .base{filter:url(#dk)}.ph{filter:brightness(.72) contrast(1.1) sepia(.18)}}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1714;--card:#25201b;--ink:#f4ecdc;--mute:#a89f8e;--line:#463e33;--acc:#ff6a4d;--snow:#7fb0ff;--star:#e0a41b;--g4:#5fbf8a;--g3:#e0a41b;--g2:#f08a24;--g1:#ff6a4d}.map,.ph{background-color:#1c1814}}
 html{overflow-anchor:none}/* shrinking header must not pull the page back above the mini threshold */
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Inter Tight',-apple-system,system-ui,sans-serif}
@@ -267,7 +267,7 @@ function further(all){
 }
 // poster = print of the photo nearest the day's best resort, cross-faded over the old one
 const PS=[['cervinia',45.93,7.63],['lathuile',45.71,6.94],['livigno',46.54,8.13],['bormio',46.47,10.37],['gardena',46.57,11.73]];
-function poster(n){const i=$('pimg'),s=`img/p-${n}.jpg`;if(i.dataset.n===n)return;i.dataset.n=n;i.getAnimations?.().forEach(a=>a.cancel());if(i.complete&&i.naturalWidth)i.parentNode.style.backgroundImage=`url(${i.src})`;if(calm()){i.src=s;return}
+function poster(n){n+=dk();const i=$('pimg'),s=`img/p-${n}.jpg`;if(i.dataset.n===n)return;i.dataset.n=n;i.getAnimations?.().forEach(a=>a.cancel());if(i.complete&&i.naturalWidth)i.parentNode.style.backgroundImage=`url(${i.src})`;if(calm()){i.src=s;return}
   i.style.opacity=0;i.src=s;i.decode().catch(()=>{}).then(()=>{if(i.dataset.n!==n)return;i.style.opacity='';i.animate({opacity:[0,1]},{duration:450,easing:'ease-out'})})}
 function render(){
   const T=today();if(T<0)return;
@@ -321,9 +321,9 @@ function map(rs,all=rs){
   const dot=(x,n)=>{const cx=X(x.r.lon).toFixed(1),cy=Y(x.r.lat).toFixed(1);
     return`<g class="dot${x.r.id===opnD?' hl':''}" data-n="${n}"><title>${esc(x.r.name)} · ${x.s.v}</title><rect x="${(cx-11*z).toFixed(1)}" y="${(cy-11*z).toFixed(1)}" width="${f(22)}" height="${f(22)}" rx="${f(3)}" style="fill:${INK[grade(x.s.v)[0]]};stroke:#1c1c1c;stroke-width:${f(1.5)}"/><text x="${cx}" y="${cy}" dy="${f(5)}" text-anchor="middle" fill="#fffaf0" style="font:400 ${f(14)}px Anton,Impact,sans-serif">${n+1}</text></g>`};
   return `<svg class="map" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of the top 10 resorts from ${esc(st.city)}">
-<defs><filter id="dk" color-interpolation-filters="sRGB"><feColorMatrix values="-1 0 0 0 1 0 -1 0 0 1 0 0 -1 0 1 0 0 0 1 0"/><feColorMatrix type="hueRotate" values="180"/><feComponentTransfer><feFuncR type="linear" slope=".82" intercept=".07"/><feFuncG type="linear" slope=".8" intercept=".06"/><feFuncB type="linear" slope=".78" intercept=".05"/></feComponentTransfer></filter><radialGradient id="sn"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<defs><radialGradient id="sn"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="${H}"><image href="snow.jpg" width="600" height="${H}" preserveAspectRatio="none"/></mask></defs>
-<image class="base" href="img/map.jpg" width="600" height="${H}" preserveAspectRatio="none"/>
+<image href="img/map${dk()}.jpg" width="600" height="${H}" preserveAspectRatio="none"/>
 <g mask="url(#hm)">${all.map(x=>`<circle cx="${X(x.r.lon).toFixed(1)}" cy="${Y(x.r.lat).toFixed(1)}" r="50" fill="url(#sn)" opacity="${Math.min(1,Math.max(0,(x.s.v-20)/55)).toFixed(2)}"/>`).join('')}</g>
 ${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:var(--ink);stroke:var(--bg);stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:var(--ink);font-size:${f(13)}px;font-weight:700;stroke:var(--bg);stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
@@ -358,6 +358,8 @@ document.addEventListener('click',e=>{const h=e.target.closest('[data-h]')?.data
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
 if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>{const d=document.documentElement.style;PH=document.querySelector('header .hd').offsetTop;d.setProperty('--ph',PH+'px');const pin=e.target.offsetHeight-PH,big=innerHeight<=500;e.target.style.position=big?'static':'';d.setProperty('--cb',big?'0px':pin+'px'); /* phone landscape: pinned bar would fill the screen, so it scrolls away */if(!e.target.classList.contains('mini'))d.setProperty('--pmax',Math.max(96,innerHeight-(e.target.offsetHeight-PH)-24)+'px'); /* fit poster+calendar in the first screen; width changes only, so iOS bar resizes don't jiggle it */d.setProperty('--bw',getComputedStyle(document.querySelector('.pnl')).borderLeftWidth);dispatchEvent(new Event('scroll')) /* parallax recomputed with the new poster height */}).observe(document.querySelector('header')); // map sticks right where the calendar cuts the list
 // smooth motion: cards grow and shrink, panels slide open, calendar shrinks once scrolled past the title
+const DK=matchMedia('(prefers-color-scheme:dark)'),dk=()=>DK.matches?'-d':''; // night prints: tools/darkprint.py
+DK.addEventListener?.('change',()=>D&&render());if(DK.matches){const i=$('pimg');i.src='img/p-cervinia-d.jpg';i.dataset.n='cervinia-d'}
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,ease={duration:300,easing:'ease'};
 function smooth(box,fn){const k=x=>x.dataset.id||x.dataset.n,h={},li=()=>box.querySelectorAll('li[data-id],li[data-n]');li().forEach(x=>h[k(x)]=x.offsetHeight);fn();if(!calm())li().forEach(x=>{const o=h[k(x)],n=x.offsetHeight;if(o&&o!==n)x.animate({height:[o+'px',n+'px']},ease)})}
 document.addEventListener('click',e=>{const s=e.target.closest('summary'),d=s?.parentNode;if(!d||calm())return;e.preventDefault();if(d.getAnimations().length)return;
