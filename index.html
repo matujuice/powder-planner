@@ -290,7 +290,7 @@ function render(){
       <span class="lo">${best?esc(best.r.name.replace(/ \(.*\)/,'')):'nothing in range'}</span></span></button>`}).join('');
   const rv=$('rday').value||'0',ago=n=>{const x=new Date(days[T]+'T12:00');x.setDate(x.getDate()-n);return x};
   $('rday').innerHTML=[0,1,2,3,4,5,6,7].map(n=>`<option value="${-n}">${n===0?'Today':n===1?'Yesterday':esc(fmt.format(ago(n)))}</option>`).join('');$('rday').value=rv;
-  $('trt').textContent=(st.onlyFav?'Top favourites':'Top resorts')+' · '+(sel===0?'today':sel===1?'tomorrow':fmt.format(new Date(days[T+sel]+'T12:00')).split(' ')[0]);
+  $('trt').textContent=(st.onlyFav?'Top favourites':'Top resorts');
   renderDetail(T+sel);if($('list').firstElementChild?.open!==false)renderTable(T+sel);renderRates(); // closed list: skip 80 cards per slider frame
   if(fq&&!a.isConnected)document.querySelector(fq)?.focus({preventScroll:true});
 }
