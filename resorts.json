@@ -9,7 +9,8 @@
 "top": 2050,
 "elev": 1682,
 "km": 52,
-"sr": "riserva-bianca-limone-piemonte"
+"sr": "riserva-bianca-limone-piemonte",
+"av": "IT-21-CN-02"
 },
 {
 "id": "prato-nevoso",
@@ -21,7 +22,8 @@
 "top": 1950,
 "elev": 1792,
 "km": 105,
-"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso"
+"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
+"av": "IT-21-CN-01"
 },
 {
 "id": "artesina",
@@ -33,7 +35,8 @@
 "top": 2100,
 "elev": 1820,
 "km": 105,
-"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso"
+"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
+"av": "IT-21-CN-01"
 },
 {
 "id": "frabosa",
@@ -45,7 +48,8 @@
 "top": 1750,
 "elev": 1452,
 "km": 105,
-"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso"
+"sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
+"av": "IT-21-CN-01"
 },
 {
 "id": "garessio",
@@ -57,7 +61,8 @@
 "top": 1800,
 "elev": 1655,
 "km": 12,
-"sr": "garessio-2000"
+"sr": "garessio-2000",
+"av": "IT-21-CN-01"
 },
 {
 "id": "prali",
@@ -69,7 +74,8 @@
 "top": 2500,
 "elev": 2132,
 "km": 9,
-"sr": "prali"
+"sr": "prali",
+"av": "IT-21-TO-01"
 },
 {
 "id": "sestriere",
@@ -81,7 +87,8 @@
 "top": 2800,
 "elev": 2532,
 "km": 400,
-"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre"
+"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+"av": "IT-21-TO-03"
 },
 {
 "id": "sauze",
@@ -93,7 +100,8 @@
 "top": 2500,
 "elev": 2154,
 "km": 400,
-"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre"
+"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+"av": "IT-21-TO-03"
 },
 {
 "id": "sansicario",
@@ -105,7 +113,8 @@
 "top": 2700,
 "elev": 2228,
 "km": 400,
-"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre"
+"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+"av": "IT-21-TO-03"
 },
 {
 "id": "claviere",
@@ -117,7 +126,8 @@
 "top": 2600,
 "elev": 2306,
 "km": 400,
-"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre"
+"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+"av": "IT-21-TO-03"
 },
 {
 "id": "pragelato",
@@ -129,7 +139,8 @@
 "top": 2500,
 "elev": 2150,
 "km": 400,
-"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre"
+"sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
+"av": "IT-21-TO-02"
 },
 {
 "id": "bardonecchia",
@@ -141,7 +152,8 @@
 "top": 2750,
 "elev": 2247,
 "km": 100,
-"sr": "bardonecchia"
+"sr": "bardonecchia",
+"av": "IT-21-TO-03"
 },
 {
 "id": "bielmonte",
@@ -153,7 +165,8 @@
 "top": 1600,
 "elev": 1460,
 "km": 20,
-"sr": "bielmonte"
+"sr": "bielmonte",
+"av": "IT-21-VC-01"
 },
 {
 "id": "alagna",
@@ -165,7 +178,8 @@
 "top": 3275,
 "elev": 2549,
 "km": 132,
-"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski"
+"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
+"av": "IT-21-VB-01"
 },
 {
 "id": "macugnaga",
@@ -177,7 +191,8 @@
 "top": 2970,
 "elev": 2395,
 "km": 32,
-"sr": "macugnaga"
+"sr": "macugnaga",
+"av": "IT-21-VB-01"
 },
 {
 "id": "sandomenico",
@@ -189,7 +204,8 @@
 "top": 2500,
 "elev": 2118,
 "km": 33,
-"sr": "san-domenico-alpe-ciamporino"
+"sr": "san-domenico-alpe-ciamporino",
+"av": "IT-21-VB-02"
 },
 {
 "id": "domobianca",
@@ -201,7 +217,8 @@
 "top": 2000,
 "elev": 1702,
 "km": 8,
-"sr": "domobianca"
+"sr": "domobianca",
+"av": "IT-21-VB-01"
 },
 {
 "id": "cervinia",
@@ -213,7 +230,8 @@
 "top": 3480,
 "elev": 2980,
 "km": 322,
-"sr": "zermatt-breuil-cervinia-valtournenche-matterhorn"
+"sr": "zermatt-breuil-cervinia-valtournenche-matterhorn",
+"av": "IT-23-AO-20"
 },
 {
 "id": "valtournenche",
@@ -225,7 +243,8 @@
 "top": 3100,
 "elev": 2548,
 "km": 322,
-"sr": "zermatt-breuil-cervinia-valtournenche-matterhorn"
+"sr": "zermatt-breuil-cervinia-valtournenche-matterhorn",
+"av": "IT-23-AO-24"
 },
 {
 "id": "torgnon",
@@ -237,7 +256,8 @@
 "top": 2400,
 "elev": 2085,
 "km": 20,
-"sr": "torgnon"
+"sr": "torgnon",
+"av": "IT-23-AO-05"
 },
 {
 "id": "chamois",
@@ -249,7 +269,8 @@
 "top": 2300,
 "elev": 2125,
 "km": 8,
-"sr": "chamois"
+"sr": "chamois",
+"av": "IT-23-AO-05"
 },
 {
 "id": "champoluc",
@@ -261,7 +282,8 @@
 "top": 2700,
 "elev": 2304,
 "km": 132,
-"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski"
+"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
+"av": "IT-23-AO-07"
 },
 {
 "id": "gressoney",
@@ -273,7 +295,8 @@
 "top": 2971,
 "elev": 2504,
 "km": 132,
-"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski"
+"sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
+"av": "IT-23-AO-08"
 },
 {
 "id": "gressoney-sj",
@@ -285,7 +308,8 @@
 "top": 2020,
 "elev": 1798,
 "km": 12,
-"sr": "gressoney-saint-jean-weissmatten"
+"sr": "gressoney-saint-jean-weissmatten",
+"av": "IT-23-AO-08"
 },
 {
 "id": "antagnod",
@@ -297,7 +321,8 @@
 "top": 2300,
 "elev": 2090,
 "km": 11,
-"sr": "antagnod"
+"sr": "antagnod",
+"av": "IT-23-AO-07"
 },
 {
 "id": "estoul",
@@ -309,7 +334,8 @@
 "top": 2300,
 "elev": 2125,
 "km": 10,
-"sr": "brusson-estoul"
+"sr": "brusson-estoul",
+"av": "IT-23-AO-07"
 },
 {
 "id": "champorcher",
@@ -321,7 +347,8 @@
 "top": 2500,
 "elev": 2124,
 "km": 14,
-"sr": "champorcher"
+"sr": "champorcher",
+"av": "IT-23-AO-11"
 },
 {
 "id": "pila",
@@ -333,7 +360,8 @@
 "top": 2750,
 "elev": 2418,
 "km": 70,
-"sr": "pila"
+"sr": "pila",
+"av": "IT-23-AO-04"
 },
 {
 "id": "cogne",
@@ -345,7 +373,8 @@
 "top": 2250,
 "elev": 1998,
 "km": 8,
-"sr": "cogne-gran-paradiso"
+"sr": "cogne-gran-paradiso",
+"av": "IT-23-AO-12"
 },
 {
 "id": "lathuile",
@@ -357,7 +386,8 @@
 "top": 2641,
 "elev": 2221,
 "km": 143,
-"sr": "espace-san-bernardo-la-rosiere-la-thuile"
+"sr": "espace-san-bernardo-la-rosiere-la-thuile",
+"av": "IT-23-AO-15"
 },
 {
 "id": "courmayeur",
@@ -369,7 +399,8 @@
 "top": 2755,
 "elev": 2219,
 "km": 42,
-"sr": "courmayeur-checrouit-val-veny"
+"sr": "courmayeur-checrouit-val-veny",
+"av": "IT-23-AO-22"
 },
 {
 "id": "crevacol",
@@ -381,7 +412,8 @@
 "top": 2300,
 "elev": 2055,
 "km": 21,
-"sr": "crevacol"
+"sr": "crevacol",
+"av": "IT-23-AO-18"
 },
 {
 "id": "livigno",
@@ -393,7 +425,8 @@
 "top": 2798,
 "elev": 2454,
 "km": 115,
-"sr": "livigno"
+"sr": "livigno",
+"av": "IT-25-SO-03"
 },
 {
 "id": "bormio",
@@ -405,7 +438,8 @@
 "top": 3012,
 "elev": 2387,
 "km": 50,
-"sr": "bormio-cima-bianca"
+"sr": "bormio-cima-bianca",
+"av": "IT-25-SO-03"
 },
 {
 "id": "santacaterina",
@@ -417,7 +451,8 @@
 "top": 2725,
 "elev": 2380,
 "km": 20,
-"sr": "santa-caterina-valfurva"
+"sr": "santa-caterina-valfurva",
+"av": "IT-25-SO-03"
 },
 {
 "id": "aprica",
@@ -429,7 +464,8 @@
 "top": 2300,
 "elev": 1908,
 "km": 50,
-"sr": "aprica"
+"sr": "aprica",
+"av": "IT-25-SO-04"
 },
 {
 "id": "madesimo",
@@ -441,7 +477,8 @@
 "top": 2948,
 "elev": 2459,
 "km": 36,
-"sr": "valchiavenna-madesimo-campodolcino"
+"sr": "valchiavenna-madesimo-campodolcino",
+"av": "IT-25-SO-01"
 },
 {
 "id": "valmalenco",
@@ -453,7 +490,8 @@
 "top": 2336,
 "elev": 1886,
 "km": 21,
-"sr": "valmalenco-alpe-palu"
+"sr": "valmalenco-alpe-palu",
+"av": "IT-25-SO-02"
 },
 {
 "id": "tonale",
@@ -465,7 +503,8 @@
 "top": 3016,
 "elev": 2619,
 "km": 100,
-"sr": "ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale"
+"sr": "ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale",
+"av": "IT-25-BS-01"
 },
 {
 "id": "foppolo",
@@ -477,7 +516,8 @@
 "top": 2160,
 "elev": 1932,
 "km": 22,
-"sr": "foppolo-carona-brembo-ski"
+"sr": "foppolo-carona-brembo-ski",
+"av": "IT-25-BG-01"
 },
 {
 "id": "colere",
@@ -489,7 +529,8 @@
 "top": 2200,
 "elev": 1798,
 "km": 21,
-"sr": "colere"
+"sr": "colere",
+"av": "IT-25-BG-01"
 },
 {
 "id": "montepora",
@@ -501,7 +542,8 @@
 "top": 1880,
 "elev": 1694,
 "km": 14,
-"sr": "monte-pora"
+"sr": "monte-pora",
+"av": "IT-25-BG-01"
 },
 {
 "id": "spiazzi",
@@ -513,7 +555,8 @@
 "top": 2000,
 "elev": 1720,
 "km": 15,
-"sr": "spiazzi-di-gromo"
+"sr": "spiazzi-di-gromo",
+"av": "IT-25-BG-01"
 },
 {
 "id": "bobbio",
@@ -525,7 +568,8 @@
 "top": 1900,
 "elev": 1795,
 "km": 35,
-"sr": "piani-di-bobbio"
+"sr": "piani-di-bobbio",
+"av": "IT-25-LC-01"
 },
 {
 "id": "montecampione",
@@ -537,7 +581,8 @@
 "top": 2000,
 "elev": 1720,
 "km": 30,
-"sr": "montecampione-alpiaz-prato-secondino-plan-di-montecampione"
+"sr": "montecampione-alpiaz-prato-secondino-plan-di-montecampione",
+"av": "IT-25-BS-02"
 },
 {
 "id": "campiglio",
@@ -549,7 +594,8 @@
 "top": 2500,
 "elev": 2168,
 "km": 155,
-"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva"
+"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
+"av": "IT-32-TN-04"
 },
 {
 "id": "pinzolo",
@@ -561,7 +607,8 @@
 "top": 2100,
 "elev": 1645,
 "km": 155,
-"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva"
+"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
+"av": "IT-32-TN-05"
 },
 {
 "id": "folgarida",
@@ -573,7 +620,8 @@
 "top": 2180,
 "elev": 1732,
 "km": 155,
-"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva"
+"sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
+"av": "IT-32-TN-04"
 },
 {
 "id": "peio",
@@ -585,7 +633,8 @@
 "top": 3000,
 "elev": 2440,
 "km": 20,
-"sr": "pejo-3000"
+"sr": "pejo-3000",
+"av": "IT-32-TN-19"
 },
 {
 "id": "paganella",
@@ -597,7 +646,8 @@
 "top": 2125,
 "elev": 1745,
 "km": 40,
-"sr": "paganella-andalo"
+"sr": "paganella-andalo",
+"av": "IT-32-TN-05"
 },
 {
 "id": "folgaria",
@@ -609,7 +659,8 @@
 "top": 2000,
 "elev": 1710,
 "km": 74,
-"sr": "folgaria-fiorentini"
+"sr": "folgaria-fiorentini",
+"av": "IT-32-TN-06"
 },
 {
 "id": "bondone",
@@ -621,7 +672,8 @@
 "top": 2090,
 "elev": 1814,
 "km": 19,
-"sr": "monte-bondone"
+"sr": "monte-bondone",
+"av": "IT-32-TN-03"
 },
 {
 "id": "sanmartino",
@@ -633,7 +685,8 @@
 "top": 2357,
 "elev": 2023,
 "km": 60,
-"sr": "san-martino-di-castrozza"
+"sr": "san-martino-di-castrozza",
+"av": "IT-32-TN-13"
 },
 {
 "id": "cermis",
@@ -645,7 +698,8 @@
 "top": 2229,
 "elev": 1799,
 "km": 24,
-"sr": "alpe-cermis-cavalese"
+"sr": "alpe-cermis-cavalese",
+"av": "IT-32-TN-07"
 },
 {
 "id": "pampeago",
@@ -657,7 +711,8 @@
 "top": 2415,
 "elev": 2182,
 "km": 49,
-"sr": "latemar-obereggen-pampeago-predazzo"
+"sr": "latemar-obereggen-pampeago-predazzo",
+"av": "IT-32-TN-09"
 },
 {
 "id": "canazei",
@@ -669,7 +724,8 @@
 "top": 2400,
 "elev": 2071,
 "km": 55,
-"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa"
+"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
+"av": "IT-32-TN-16"
 },
 {
 "id": "campitello",
@@ -681,7 +737,8 @@
 "top": 2450,
 "elev": 2100,
 "km": 55,
-"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa"
+"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
+"av": "IT-32-TN-16"
 },
 {
 "id": "ciampac",
@@ -693,7 +750,8 @@
 "top": 2500,
 "elev": 2150,
 "km": 55,
-"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa"
+"sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
+"av": "IT-32-TN-16"
 },
 {
 "id": "sanpellegrino",
@@ -705,7 +763,8 @@
 "top": 2500,
 "elev": 2290,
 "km": 68,
-"sr": "passo-san-pellegrino-falcade"
+"sr": "passo-san-pellegrino-falcade",
+"av": "IT-32-TN-16"
 },
 {
 "id": "lusia",
@@ -717,7 +776,8 @@
 "top": 2500,
 "elev": 2045,
 "km": 28,
-"sr": "alpe-lusia-moena-bellamonte"
+"sr": "alpe-lusia-moena-bellamonte",
+"av": "IT-32-TN-16"
 },
 {
 "id": "obereggen",
@@ -729,7 +789,8 @@
 "top": 2500,
 "elev": 2168,
 "km": 49,
-"sr": "latemar-obereggen-pampeago-predazzo"
+"sr": "latemar-obereggen-pampeago-predazzo",
+"av": "IT-32-BZ-18-02"
 },
 {
 "id": "carezza",
@@ -741,7 +802,8 @@
 "top": 2330,
 "elev": 2074,
 "km": 40,
-"sr": "carezza"
+"sr": "carezza",
+"av": "IT-32-BZ-18-02"
 },
 {
 "id": "gardena",
@@ -753,7 +815,8 @@
 "top": 2518,
 "elev": 2069,
 "km": 181,
-"sr": "val-gardena-groeden"
+"sr": "val-gardena-groeden",
+"av": "IT-32-BZ-18-02"
 },
 {
 "id": "siusi",
@@ -765,7 +828,8 @@
 "top": 2300,
 "elev": 2125,
 "km": 62,
-"sr": "alpe-di-siusi-seiser-alm"
+"sr": "alpe-di-siusi-seiser-alm",
+"av": "IT-32-BZ-18-02"
 },
 {
 "id": "altabadia",
@@ -777,7 +841,8 @@
 "top": 2778,
 "elev": 2269,
 "km": 130,
-"sr": "alta-badia"
+"sr": "alta-badia",
+"av": "IT-32-BZ-18-02"
 },
 {
 "id": "kronplatz",
@@ -789,7 +854,8 @@
 "top": 2275,
 "elev": 1806,
 "km": 125,
-"sr": "kronplatz-plan-de-corones"
+"sr": "kronplatz-plan-de-corones",
+"av": "IT-32-BZ-19"
 },
 {
 "id": "trezinne",
@@ -801,7 +867,8 @@
 "top": 2200,
 "elev": 1826,
 "km": 86,
-"sr": "3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass"
+"sr": "3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass",
+"av": "IT-32-BZ-20"
 },
 {
 "id": "plose",
@@ -813,7 +880,8 @@
 "top": 2500,
 "elev": 1998,
 "km": 42,
-"sr": "plose-brixen-bressanone"
+"sr": "plose-brixen-bressanone",
+"av": "IT-32-BZ-18-01"
 },
 {
 "id": "gitschberg",
@@ -825,7 +893,8 @@
 "top": 2500,
 "elev": 2098,
 "km": 55,
-"sr": "gitschberg-jochtal"
+"sr": "gitschberg-jochtal",
+"av": "IT-32-BZ-09"
 },
 {
 "id": "klausberg",
@@ -837,7 +906,8 @@
 "top": 2510,
 "elev": 2016,
 "km": 40,
-"sr": "klausberg-skiworld-ahrntal"
+"sr": "klausberg-skiworld-ahrntal",
+"av": "IT-32-BZ-11"
 },
 {
 "id": "speikboden",
@@ -849,7 +919,8 @@
 "top": 2400,
 "elev": 1892,
 "km": 42,
-"sr": "speikboden-skiworld-ahrntal"
+"sr": "speikboden-skiworld-ahrntal",
+"av": "IT-32-BZ-10"
 },
 {
 "id": "racines",
@@ -861,7 +932,8 @@
 "top": 2150,
 "elev": 1852,
 "km": 28,
-"sr": "racines-giovo-ratschings-jaufen-malga-calice-kalcheralm"
+"sr": "racines-giovo-ratschings-jaufen-malga-calice-kalcheralm",
+"av": "IT-32-BZ-04-02"
 },
 {
 "id": "merano2000",
@@ -873,7 +945,8 @@
 "top": 2300,
 "elev": 2055,
 "km": 40,
-"sr": "meran-2000"
+"sr": "meran-2000",
+"av": "IT-32-BZ-08-01"
 },
 {
 "id": "senales",
@@ -885,7 +958,8 @@
 "top": 3212,
 "elev": 2792,
 "km": 42,
-"sr": "val-senales-glacier-schnalstaler-gletscher"
+"sr": "val-senales-glacier-schnalstaler-gletscher",
+"av": "IT-32-BZ-03"
 },
 {
 "id": "solda",
@@ -897,7 +971,8 @@
 "top": 3250,
 "elev": 2780,
 "km": 40,
-"sr": "sulden-am-ortler-solda-allortles"
+"sr": "sulden-am-ortler-solda-allortles",
+"av": "IT-32-BZ-14"
 },
 {
 "id": "watles",
@@ -909,7 +984,8 @@
 "top": 2550,
 "elev": 2270,
 "km": 18,
-"sr": "watles-malles-venosta-mals"
+"sr": "watles-malles-venosta-mals",
+"av": "IT-32-BZ-01-02"
 },
 {
 "id": "schoeneben",
@@ -921,7 +997,8 @@
 "top": 2390,
 "elev": 2064,
 "km": 65,
-"sr": "belpiano-schoeneben-malga-san-valentino-haideralm"
+"sr": "belpiano-schoeneben-malga-san-valentino-haideralm",
+"av": "IT-32-BZ-01-01"
 },
 {
 "id": "cortina",
@@ -933,7 +1010,8 @@
 "top": 2500,
 "elev": 2053,
 "km": 120,
-"sr": "cortina-dampezzo"
+"sr": "cortina-dampezzo",
+"av": "IT-34-BL-02"
 },
 {
 "id": "arabba",
@@ -945,7 +1023,8 @@
 "top": 2950,
 "elev": 2478,
 "km": 63,
-"sr": "arabba-marmolada"
+"sr": "arabba-marmolada",
+"av": "IT-34-BL-01"
 },
 {
 "id": "civetta",
@@ -957,7 +1036,8 @@
 "top": 2100,
 "elev": 1715,
 "km": 72,
-"sr": "civetta-alleghe-selva-di-cadore-palafavera-zoldo"
+"sr": "civetta-alleghe-selva-di-cadore-palafavera-zoldo",
+"av": "IT-34-BL-01"
 },
 {
 "id": "marmolada",
@@ -969,6 +1049,7 @@
 "top": 3265,
 "elev": 2630,
 "km": 63,
-"sr": "arabba-marmolada"
+"sr": "arabba-marmolada",
+"av": "IT-34-BL-01"
 }
 ]
