@@ -11,7 +11,8 @@
 "km": 52,
 "sr": "riserva-bianca-limone-piemonte",
 "av": "IT-21-CN-02",
-"cam": 1545481042
+"cam": 1545481042,
+"web": "https://riservabianca.it"
 },
 {
 "id": "prato-nevoso",
@@ -25,7 +26,8 @@
 "km": 105,
 "sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
 "av": "IT-21-CN-01",
-"cam": 1676984152
+"cam": 1676984152,
+"web": "https://mondole.it"
 },
 {
 "id": "artesina",
@@ -39,7 +41,8 @@
 "km": 105,
 "sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
 "av": "IT-21-CN-01",
-"cam": 1657363820
+"cam": 1657363820,
+"web": "https://mondole.it"
 },
 {
 "id": "frabosa",
@@ -53,7 +56,8 @@
 "km": 105,
 "sr": "mondole-ski-artesina-frabosa-soprana-prato-nevoso",
 "av": "IT-21-CN-01",
-"cam": 1676984152
+"cam": 1676984152,
+"web": "https://mondole.it"
 },
 {
 "id": "garessio",
@@ -67,7 +71,8 @@
 "km": 12,
 "sr": "garessio-2000",
 "av": "IT-21-CN-01",
-"cam": 1667814163
+"cam": 1667814163,
+"web": "https://www.facebook.com/Garessio2000/"
 },
 {
 "id": "prali",
@@ -81,7 +86,8 @@
 "km": 9,
 "sr": "prali",
 "av": "IT-21-TO-01",
-"cam": 1355489386
+"cam": 1355489386,
+"web": "https://www.praliskiarea.com"
 },
 {
 "id": "sestriere",
@@ -95,7 +101,8 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-03",
-"cam": 1793901579
+"cam": 1793901579,
+"web": "https://www.vialattea.it/"
 },
 {
 "id": "sauze",
@@ -109,7 +116,8 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-03",
-"cam": 1234360398
+"cam": 1234360398,
+"web": "https://www.vialattea.it/"
 },
 {
 "id": "sansicario",
@@ -123,7 +131,8 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-03",
-"cam": 1793901579
+"cam": 1793901579,
+"web": "https://www.vialattea.it/"
 },
 {
 "id": "claviere",
@@ -137,7 +146,8 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-03",
-"cam": 1708347667
+"cam": 1708347667,
+"web": "https://www.vialattea.it/"
 },
 {
 "id": "pragelato",
@@ -151,7 +161,8 @@
 "km": 400,
 "sr": "via-lattea-sestriere-sauze-doulx-san-sicario-claviere-montgenevre",
 "av": "IT-21-TO-02",
-"cam": 1716623460
+"cam": 1716623460,
+"web": "https://www.vialattea.it/"
 },
 {
 "id": "bardonecchia",
@@ -165,7 +176,8 @@
 "km": 100,
 "sr": "bardonecchia",
 "av": "IT-21-TO-03",
-"cam": 1524141604
+"cam": 1524141604,
+"web": "https://www.bardonecchiaski.com"
 },
 {
 "id": "bielmonte",
@@ -179,7 +191,8 @@
 "km": 20,
 "sr": "bielmonte",
 "av": "IT-21-VC-01",
-"cam": 1478160685
+"cam": 1478160685,
+"web": "https://www.oasizegna.com/it/bielmonte-inverno/"
 },
 {
 "id": "alagna",
@@ -193,7 +206,8 @@
 "km": 132,
 "sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
 "av": "IT-21-VB-01",
-"cam": 1667866009
+"cam": 1667866009,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "macugnaga",
@@ -207,7 +221,8 @@
 "km": 32,
 "sr": "macugnaga",
 "av": "IT-21-VB-01",
-"cam": 1444381568
+"cam": 1444381568,
+"web": "https://www.visitmonterosaest.it/impianti/"
 },
 {
 "id": "sandomenico",
@@ -221,7 +236,8 @@
 "km": 33,
 "sr": "san-domenico-alpe-ciamporino",
 "av": "IT-21-VB-02",
-"cam": 1726848002
+"cam": 1726848002,
+"web": "https://www.san-domenico.com"
 },
 {
 "id": "domobianca",
@@ -235,7 +251,8 @@
 "km": 8,
 "sr": "domobianca",
 "av": "IT-21-VB-01",
-"cam": 1793887758
+"cam": 1793887758,
+"web": "https://www.domobianca365.it"
 },
 {
 "id": "cervinia",
@@ -249,7 +266,8 @@
 "km": 322,
 "sr": "zermatt-breuil-cervinia-valtournenche-matterhorn",
 "av": "IT-23-AO-20",
-"cam": 1511632060
+"cam": 1511632060,
+"web": "https://www.cervinia.it"
 },
 {
 "id": "valtournenche",
@@ -263,7 +281,8 @@
 "km": 322,
 "sr": "zermatt-breuil-cervinia-valtournenche-matterhorn",
 "av": "IT-23-AO-24",
-"cam": 1470828041
+"cam": 1470828041,
+"web": "https://www.cervinia.it"
 },
 {
 "id": "torgnon",
@@ -277,7 +296,8 @@
 "km": 20,
 "sr": "torgnon",
 "av": "IT-23-AO-05",
-"cam": 1553786139
+"cam": 1553786139,
+"web": "https://www.torgnon.org"
 },
 {
 "id": "chamois",
@@ -291,7 +311,8 @@
 "km": 8,
 "sr": "chamois",
 "av": "IT-23-AO-05",
-"cam": 1592498152
+"cam": 1592498152,
+"web": "https://www.cervinia.it/it/inverno/skirama-chamois"
 },
 {
 "id": "champoluc",
@@ -305,7 +326,8 @@
 "km": 132,
 "sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
 "av": "IT-23-AO-07",
-"cam": 1667865588
+"cam": 1667865588,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "gressoney",
@@ -319,7 +341,8 @@
 "km": 132,
 "sr": "alagna-valsesia-gressoney-la-trinite-champoluc-frachey-monterosa-ski",
 "av": "IT-23-AO-08",
-"cam": 1667866009
+"cam": 1667866009,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "gressoney-sj",
@@ -333,7 +356,8 @@
 "km": 12,
 "sr": "gressoney-saint-jean-weissmatten",
 "av": "IT-23-AO-08",
-"cam": 1793887807
+"cam": 1793887807,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "antagnod",
@@ -347,7 +371,8 @@
 "km": 11,
 "sr": "antagnod",
 "av": "IT-23-AO-07",
-"cam": 1793913256
+"cam": 1793913256,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "estoul",
@@ -361,7 +386,8 @@
 "km": 10,
 "sr": "brusson-estoul",
 "av": "IT-23-AO-07",
-"cam": 1793918764
+"cam": 1793918764,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "champorcher",
@@ -375,7 +401,8 @@
 "km": 14,
 "sr": "champorcher",
 "av": "IT-23-AO-11",
-"cam": 1480969138
+"cam": 1480969138,
+"web": "https://monterosaski.eu"
 },
 {
 "id": "pila",
@@ -389,7 +416,8 @@
 "km": 70,
 "sr": "pila",
 "av": "IT-23-AO-04",
-"cam": 1508889901
+"cam": 1508889901,
+"web": "https://pila.it/"
 },
 {
 "id": "cogne",
@@ -403,7 +431,8 @@
 "km": 8,
 "sr": "cogne-gran-paradiso",
 "av": "IT-23-AO-12",
-"cam": 1200059572
+"cam": 1200059572,
+"web": "https://www.visitcogne.it/outdoor/sci-alpino-e-snowboard-nella-valle-di-cogne/"
 },
 {
 "id": "lathuile",
@@ -417,7 +446,8 @@
 "km": 143,
 "sr": "espace-san-bernardo-la-rosiere-la-thuile",
 "av": "IT-23-AO-15",
-"cam": 1452425597
+"cam": 1452425597,
+"web": "https://www.espacesanbernardo.ski/"
 },
 {
 "id": "courmayeur",
@@ -431,7 +461,8 @@
 "km": 42,
 "sr": "courmayeur-checrouit-val-veny",
 "av": "IT-23-AO-22",
-"cam": 1699919817
+"cam": 1699919817,
+"web": "https://www.courmayeur-montblanc.com/"
 },
 {
 "id": "crevacol",
@@ -445,7 +476,8 @@
 "km": 21,
 "sr": "crevacol",
 "av": "IT-23-AO-18",
-"cam": 1793876465
+"cam": 1793876465,
+"web": "https://www.crevacol.it"
 },
 {
 "id": "livigno",
@@ -459,7 +491,8 @@
 "km": 115,
 "sr": "livigno",
 "av": "IT-25-SO-03",
-"cam": 1199736489
+"cam": 1199736489,
+"web": "https://www.livigno.eu/"
 },
 {
 "id": "bormio",
@@ -473,7 +506,8 @@
 "km": 50,
 "sr": "bormio-cima-bianca",
 "av": "IT-25-SO-03",
-"cam": 1699660452
+"cam": 1699660452,
+"web": "https://www.bormioski.eu"
 },
 {
 "id": "santacaterina",
@@ -487,7 +521,8 @@
 "km": 20,
 "sr": "santa-caterina-valfurva",
 "av": "IT-25-SO-03",
-"cam": 1748015128
+"cam": 1748015128,
+"web": "https://www.santacaterinaimpianti.it"
 },
 {
 "id": "aprica",
@@ -501,7 +536,8 @@
 "km": 50,
 "sr": "aprica",
 "av": "IT-25-SO-04",
-"cam": 1683636967
+"cam": 1683636967,
+"web": "https://www.apricaonline.com"
 },
 {
 "id": "madesimo",
@@ -515,7 +551,8 @@
 "km": 36,
 "sr": "valchiavenna-madesimo-campodolcino",
 "av": "IT-25-SO-01",
-"cam": 1793880933
+"cam": 1793880933,
+"web": "https://www.skiareavalchiavenna.it"
 },
 {
 "id": "valmalenco",
@@ -529,7 +566,8 @@
 "km": 21,
 "sr": "valmalenco-alpe-palu",
 "av": "IT-25-SO-02",
-"cam": 1759761560
+"cam": 1759761560,
+"web": "https://valmalencoskiresort.com"
 },
 {
 "id": "tonale",
@@ -543,7 +581,8 @@
 "km": 100,
 "sr": "ponte-di-legno-tonale-presena-glacier-temu-pontedilegno-tonale",
 "av": "IT-25-BS-01",
-"cam": 1668899624
+"cam": 1668899624,
+"web": "https://www.pontedilegnotonale.com"
 },
 {
 "id": "foppolo",
@@ -557,7 +596,8 @@
 "km": 22,
 "sr": "foppolo-carona-brembo-ski",
 "av": "IT-25-BG-01",
-"cam": null
+"cam": null,
+"web": "https://belmont-alpidibergamo.it"
 },
 {
 "id": "colere",
@@ -571,7 +611,8 @@
 "km": 21,
 "sr": "colere",
 "av": "IT-25-BG-01",
-"cam": 1736520360
+"cam": 1736520360,
+"web": "https://www.colere.it"
 },
 {
 "id": "montepora",
@@ -585,7 +626,8 @@
 "km": 14,
 "sr": "monte-pora",
 "av": "IT-25-BG-01",
-"cam": 1226945306
+"cam": 1226945306,
+"web": "https://www.montepora.com"
 },
 {
 "id": "spiazzi",
@@ -599,7 +641,8 @@
 "km": 15,
 "sr": "spiazzi-di-gromo",
 "av": "IT-25-BG-01",
-"cam": 1322808399
+"cam": 1322808399,
+"web": "https://www.spiazzidigromo.it"
 },
 {
 "id": "bobbio",
@@ -613,7 +656,8 @@
 "km": 35,
 "sr": "piani-di-bobbio",
 "av": "IT-25-LC-01",
-"cam": 1518955621
+"cam": 1518955621,
+"web": "https://pianidibobbio.com"
 },
 {
 "id": "montecampione",
@@ -627,7 +671,8 @@
 "km": 30,
 "sr": "montecampione-alpiaz-prato-secondino-plan-di-montecampione",
 "av": "IT-25-BS-02",
-"cam": 1709204334
+"cam": 1709204334,
+"web": "https://www.visitmontecampione.it/ski-area-montecampione"
 },
 {
 "id": "campiglio",
@@ -641,7 +686,8 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-04",
-"cam": 1447891873
+"cam": 1447891873,
+"web": "https://www.ski.it"
 },
 {
 "id": "pinzolo",
@@ -655,7 +701,8 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-05",
-"cam": 1592498372
+"cam": 1592498372,
+"web": "https://www.ski.it"
 },
 {
 "id": "folgarida",
@@ -669,7 +716,8 @@
 "km": 155,
 "sr": "madonna-di-campiglio-pinzolo-folgarida-marilleva",
 "av": "IT-32-TN-04",
-"cam": 1512598260
+"cam": 1512598260,
+"web": "https://www.ski.it"
 },
 {
 "id": "peio",
@@ -683,7 +731,8 @@
 "km": 20,
 "sr": "pejo-3000",
 "av": "IT-32-TN-19",
-"cam": 1608641766
+"cam": 1608641766,
+"web": "https://www.skipejo.it"
 },
 {
 "id": "paganella",
@@ -697,7 +746,8 @@
 "km": 40,
 "sr": "paganella-andalo",
 "av": "IT-32-TN-05",
-"cam": 1592498329
+"cam": 1592498329,
+"web": "https://www.paganella.net"
 },
 {
 "id": "folgaria",
@@ -711,7 +761,8 @@
 "km": 74,
 "sr": "folgaria-fiorentini",
 "av": "IT-32-TN-06",
-"cam": 1553169855
+"cam": 1553169855,
+"web": "https://www.alpecimbra.it"
 },
 {
 "id": "bondone",
@@ -725,7 +776,8 @@
 "km": 19,
 "sr": "monte-bondone",
 "av": "IT-32-TN-03",
-"cam": 1701780966
+"cam": 1701780966,
+"web": "https://www.visittrento.it/en/territory/mountain-monte-bondone"
 },
 {
 "id": "sanmartino",
@@ -739,7 +791,8 @@
 "km": 60,
 "sr": "san-martino-di-castrozza",
 "av": "IT-32-TN-13",
-"cam": 1574813436
+"cam": 1574813436,
+"web": "https://www.sanmartino.com"
 },
 {
 "id": "cermis",
@@ -753,7 +806,8 @@
 "km": 24,
 "sr": "alpe-cermis-cavalese",
 "av": "IT-32-TN-07",
-"cam": null
+"cam": null,
+"web": "https://www.alpecermis.it"
 },
 {
 "id": "pampeago",
@@ -767,7 +821,8 @@
 "km": 49,
 "sr": "latemar-obereggen-pampeago-predazzo",
 "av": "IT-32-TN-09",
-"cam": 1437750708
+"cam": 1437750708,
+"web": "https://www.latemar.it"
 },
 {
 "id": "canazei",
@@ -781,7 +836,8 @@
 "km": 55,
 "sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
 "av": "IT-32-TN-16",
-"cam": 1521017198
+"cam": 1521017198,
+"web": "https://www.valdifassalift.it/"
 },
 {
 "id": "campitello",
@@ -795,7 +851,8 @@
 "km": 55,
 "sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
 "av": "IT-32-TN-16",
-"cam": 1521017441
+"cam": 1521017441,
+"web": "https://www.valdifassalift.it/"
 },
 {
 "id": "ciampac",
@@ -809,7 +866,8 @@
 "km": 55,
 "sr": "belvedere-col-rodella-ciampac-buffaure-canazei-campitello-alba-pozza-di-fassa",
 "av": "IT-32-TN-16",
-"cam": 1190359830
+"cam": 1190359830,
+"web": "https://www.valdifassalift.it/"
 },
 {
 "id": "sanpellegrino",
@@ -823,7 +881,8 @@
 "km": 68,
 "sr": "passo-san-pellegrino-falcade",
 "av": "IT-32-TN-16",
-"cam": 1793891324
+"cam": 1793891324,
+"web": "https://www.skiareasanpellegrino.it/"
 },
 {
 "id": "lusia",
@@ -837,7 +896,8 @@
 "km": 28,
 "sr": "alpe-lusia-moena-bellamonte",
 "av": "IT-32-TN-16",
-"cam": 1793920237
+"cam": 1793920237,
+"web": "https://www.alpelusia.it"
 },
 {
 "id": "obereggen",
@@ -851,7 +911,8 @@
 "km": 49,
 "sr": "latemar-obereggen-pampeago-predazzo",
 "av": "IT-32-BZ-18-02",
-"cam": 1437750712
+"cam": 1437750712,
+"web": "https://www.latemar.it"
 },
 {
 "id": "carezza",
@@ -865,7 +926,8 @@
 "km": 40,
 "sr": "carezza",
 "av": "IT-32-BZ-18-02",
-"cam": 1621036652
+"cam": 1621036652,
+"web": "https://carezza.it"
 },
 {
 "id": "gardena",
@@ -879,7 +941,8 @@
 "km": 181,
 "sr": "val-gardena-groeden",
 "av": "IT-32-BZ-18-02",
-"cam": 1471514629
+"cam": 1471514629,
+"web": "https://www.valgardena.it"
 },
 {
 "id": "siusi",
@@ -893,7 +956,8 @@
 "km": 62,
 "sr": "alpe-di-siusi-seiser-alm",
 "av": "IT-32-BZ-18-02",
-"cam": 1793872008
+"cam": 1793872008,
+"web": "https://www.seiseralm.it"
 },
 {
 "id": "altabadia",
@@ -907,7 +971,8 @@
 "km": 130,
 "sr": "alta-badia",
 "av": "IT-32-BZ-18-02",
-"cam": 1592498065
+"cam": 1592498065,
+"web": "https://www.altabadia.org"
 },
 {
 "id": "kronplatz",
@@ -921,7 +986,8 @@
 "km": 125,
 "sr": "kronplatz-plan-de-corones",
 "av": "IT-32-BZ-19",
-"cam": 1543363411
+"cam": 1543363411,
+"web": "https://www.kronplatz.com"
 },
 {
 "id": "trezinne",
@@ -935,7 +1001,8 @@
 "km": 86,
 "sr": "3-zinnen-dolomites-helm-stiergarten-rotwand-kreuzbergpass",
 "av": "IT-32-BZ-20",
-"cam": 1415231108
+"cam": 1415231108,
+"web": "https://www.dreizinnen.com/ski"
 },
 {
 "id": "plose",
@@ -949,7 +1016,8 @@
 "km": 42,
 "sr": "plose-brixen-bressanone",
 "av": "IT-32-BZ-18-01",
-"cam": 1750780094
+"cam": 1750780094,
+"web": "https://www.plose.org"
 },
 {
 "id": "gitschberg",
@@ -963,7 +1031,8 @@
 "km": 55,
 "sr": "gitschberg-jochtal",
 "av": "IT-32-BZ-09",
-"cam": 1722520822
+"cam": 1722520822,
+"web": "https://www.gitschberg-jochtal.com"
 },
 {
 "id": "klausberg",
@@ -977,7 +1046,8 @@
 "km": 40,
 "sr": "klausberg-skiworld-ahrntal",
 "av": "IT-32-BZ-11",
-"cam": 1793871873
+"cam": 1793871873,
+"web": "https://www.skiworldahrntal.it/"
 },
 {
 "id": "speikboden",
@@ -991,7 +1061,8 @@
 "km": 42,
 "sr": "speikboden-skiworld-ahrntal",
 "av": "IT-32-BZ-10",
-"cam": 1721739349
+"cam": 1721739349,
+"web": "https://www.skiworldahrntal.it/"
 },
 {
 "id": "racines",
@@ -1005,7 +1076,8 @@
 "km": 28,
 "sr": "racines-giovo-ratschings-jaufen-malga-calice-kalcheralm",
 "av": "IT-32-BZ-04-02",
-"cam": 1216285687
+"cam": 1216285687,
+"web": "https://www.ratschings-jaufen.it"
 },
 {
 "id": "merano2000",
@@ -1019,7 +1091,8 @@
 "km": 40,
 "sr": "meran-2000",
 "av": "IT-32-BZ-08-01",
-"cam": 1074338828
+"cam": 1074338828,
+"web": "https://www.meran2000.com"
 },
 {
 "id": "senales",
@@ -1033,7 +1106,8 @@
 "km": 42,
 "sr": "val-senales-glacier-schnalstaler-gletscher",
 "av": "IT-32-BZ-03",
-"cam": 1576885675
+"cam": 1576885675,
+"web": "https://www.schnalstal.com/"
 },
 {
 "id": "solda",
@@ -1047,7 +1121,8 @@
 "km": 40,
 "sr": "sulden-am-ortler-solda-allortles",
 "av": "IT-32-BZ-14",
-"cam": 1264061923
+"cam": 1264061923,
+"web": "https://www.seilbahnensulden.it/"
 },
 {
 "id": "watles",
@@ -1061,7 +1136,8 @@
 "km": 18,
 "sr": "watles-malles-venosta-mals",
 "av": "IT-32-BZ-01-02",
-"cam": 1793872039
+"cam": 1793872039,
+"web": "https://www.watles.net"
 },
 {
 "id": "schoeneben",
@@ -1075,7 +1151,8 @@
 "km": 65,
 "sr": "belpiano-schoeneben-malga-san-valentino-haideralm",
 "av": "IT-32-BZ-01-01",
-"cam": 1793871983
+"cam": 1793871983,
+"web": "https://www.schoeneben.it"
 },
 {
 "id": "cortina",
@@ -1089,7 +1166,8 @@
 "km": 120,
 "sr": "cortina-dampezzo",
 "av": "IT-34-BL-02",
-"cam": 1650651667
+"cam": 1650651667,
+"web": "https://www.skipasscortina.com"
 },
 {
 "id": "arabba",
@@ -1103,7 +1181,8 @@
 "km": 63,
 "sr": "arabba-marmolada",
 "av": "IT-34-BL-01",
-"cam": 1702598347
+"cam": 1702598347,
+"web": "https://www.arabba.it/"
 },
 {
 "id": "civetta",
@@ -1117,7 +1196,8 @@
 "km": 72,
 "sr": "civetta-alleghe-selva-di-cadore-palafavera-zoldo",
 "av": "IT-34-BL-01",
-"cam": 1269444113
+"cam": 1269444113,
+"web": "https://skicivetta.com"
 },
 {
 "id": "marmolada",
@@ -1131,6 +1211,7 @@
 "km": 63,
 "sr": "arabba-marmolada",
 "av": "IT-34-BL-01",
-"cam": 1702598450
+"cam": 1702598450,
+"web": "https://www.visitmarmolada.com"
 }
 ]
