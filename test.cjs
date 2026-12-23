@@ -56,6 +56,7 @@ const now='2026-12-20T18:00:00Z';
    assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[0.16,0]); // sunny: no fog, snow alone is poor
    assert.equal(v({},1500),undefined);} // 1500 m reads 850 hPa, not sent here
   for(const[d,l]of Object.entries({'2026-12-04':'Quiet','2026-12-08':'Packed','2026-12-12':'Busy','2026-12-21':'Quiet','2026-12-24':'Busy','2026-12-26':'Packed','2027-01-06':'Packed','2027-01-07':'Quiet','2027-02-05':'Quiet','2027-02-10':'Busy','2027-02-15':'Quiet','2027-03-29':'Busy','2027-03-30':'Quiet','2028-04-17':'Busy'}))assert.equal(r.X.crowd(d)[0],l,d); // Easter 28 Mar 2027, 16 Apr 2028
+  for(const[d,sun,snowDay,l]of[['2026-12-12',7,0,'Busy'],['2026-12-12',4,0,'Quiet'],['2026-12-12',7,3,'Quiet'],['2026-12-27',2,5,'Busy'],['2026-12-23',2,5,'Busy'],['2026-12-15',2,5,'Quiet']])assert.equal(r.X.crowd(d,{sun,snowDay})[0],l,d+' sun '+sun); // grey or snowy: one level down
   assert.match(r.els.cal.innerHTML,/Expected crowds: Quiet, normal weekday/);
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});

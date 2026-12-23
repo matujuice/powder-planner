@@ -271,11 +271,14 @@ const grade=v=>v>=70?['g4','Great']:v>=50?['g3','Good']:v>=30?['g2','Fair']:['g1
 const rnd=h=>Math.round(h*4)/4,near=h=>rnd(h)<=st.max;
 // scored resorts within lim hours of driving, best first
 function scored(k,lim){return R.map((r,i)=>({r,i,d:drive(i)})).filter(x=>rnd(x.d.h)<=lim&&(!st.onlyFav||st.favs.includes(x.r.id))).map(x=>({...x,s:score(x.r,k)})).filter(x=>x.s).sort((a,b)=>b.s.v-a.s.v)}
-// expected crowds by date only, same for every resort, never scored. From cars counted at South Tyrol lift car parks (Open Data Hub, winter 25/26 + Dec 26): against a normal weekday, weekends 1-3.6x, carnival 1.9x, 26 Dec-6 Jan 2.2x, 5-8 Dec 1.2-4.4x
-// ponytail: Easter Monday is assumed, not measured; no foreign school holidays. Recheck against a full winter of counts.
-function crowd(day){
+// expected crowds from the date and that day's weather at its best resort (x = its score, may be missing); a label only, never scored.
+// From cars counted at South Tyrol lift car parks (Open Data Hub, winters 24/25 and 25/26, Dec 26). Against a fine weekday, median car park: fine weekend 1.4x, grey or snowy 1.1-1.2x; holidays 1.8x, grey or snowy 1.0-1.1x; carnival 1.3x and Christmas week 1.3x in any weather.
+// ponytail: Easter Monday is assumed, not measured; no foreign school holidays. Recheck when a full winter covers more car parks.
+function crowd(day,x){
   const t=new Date(day+'T00:00Z'),y=t.getUTCFullYear(),md=day.slice(5),d=(19*(y%19)+24)%30,e=(2*(y%4)+4*(y%7)+6*d+5)%7,off=(t-Date.UTC(y,2,22+d+e))/864e5; // days from Easter (Gauss, right until 2048)
-  return md>='12-26'||md<='01-06'?['Packed','Christmas holidays']:md>='12-05'&&md<='12-08'?['Packed','8 December holiday']:md>='12-22'?['Busy','Christmas week']:off>=-50&&off<=-42?['Busy','carnival week']:off===1?['Busy','Easter Monday']:t.getUTCDay()%6?['Quiet','normal weekday']:['Busy','weekend'];
+  const[n,w]=md>='12-26'||md<='01-06'?[2,'Christmas holidays']:md>='12-05'&&md<='12-08'?[2,'8 December holiday']:md>='12-22'?[1,'Christmas week']:off>=-50&&off<=-42?[1,'carnival week']:off===1?[1,'Easter Monday']:t.getUTCDay()%6?[0,'normal weekday']:[1,'weekend'];
+  const bad=x&&(x.sun<5||x.snowDay>=3)&&(n>1||w==='weekend'); // bad weather keeps day trippers home: one level down
+  return[['Quiet','Busy','Packed'][n-!!bad],w+(bad?', bad weather':'')];
 }
 // drive further? up = resort up to 1h past the range that gains 8+ points per extra half hour (best net gain);
 function further(all){
@@ -299,7 +302,7 @@ function render(){
   const vt=!b?'Da dove partite?':wk<30?'Settimana grigia. Meglio la polenta.':`${dn}. ${b.r.name}. ${b.s.v>=70?'Partite presto.':b.s.v>=50?'Bella giornata.':b.s.v>=30?'Si scia.':'Meglio la polenta.'}`;if($('voice').textContent!==vt)$('voice').textContent=vt;{const v=$('vsub'),o=v.textContent,t=!b?'Pick where you start from':wk<30?'A grey week: no good skiing within your drive':(([h,,l])=>`${sel===0?'Today':sel===1?'Tomorrow':fmt.format(new Date(days[T+sel]+'T12:00')).split(' ')[0]}: ${b.r.name.replace(/ \(.*\)/,'')} · ${h} · ${l.replace(/(, lifts may stop)?\.$/,'').replace(/ all day$/,'').replace(/ morning, (.+) afternoon$/,', then $1')}`)(why(b.s,b.s.half));if(t!==o)v.textContent=t;if(o&&o!==t&&!calm())v.animate?.({opacity:[0,1]},{duration:450,easing:'ease-out'})}} // live region: speak only real changes
   {const c=$('cal'),t=c.cloneNode(false);t.innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=top7[o];
-    const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'],[cr,cw]=crowd(days[k]);
+    const v=best?best.s.v:0,[g,l]=best?grade(v):['','&nbsp;'],[cr,cw]=crowd(days[k],best?.s);
     return `<button class="day ${g}" data-o="${o}" aria-pressed="${o===sel}" aria-label="${o===0?'Today, ':o===1?'Tomorrow, ':''}${esc(fmt.format(dt))}: ${best?`best ${v} of 100, ${l}, ${esc(best.r.name.replace(/ \(.*\)/,''))}`:'nothing in range'}. Expected crowds: ${cr}, ${cw}" title="Expected crowds: ${cr} (${cw})">
       <span class="dn">${o===0?'Today':o===1?'Tomorrow':esc(fmt.format(dt).split(' ')[0])}<span class="sd"> ${dt.getDate()}/${dt.getMonth()+1}</span><span class="lo" style="display:block;font-weight:400">${esc(fmt.format(dt).split(' ').slice(1).join(' '))}</span></span>
       <span class="sc">${best?v:'–'}</span><span class="bar"><i style="width:${v}%"></i></span><span class="more">
