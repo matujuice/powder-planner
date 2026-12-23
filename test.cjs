@@ -1,6 +1,6 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,why,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,why,crowd,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{},dataset:{},parentNode:{style:{}},addEventListener(){},cloneNode(){return this}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
@@ -55,5 +55,7 @@ const now='2026-12-20T18:00:00Z';
    assert.deepEqual(v({},1900),[1,0.49]); // in cloud all day: whiteout while snowing, thick fog after
    assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[0.16,0]); // sunny: no fog, snow alone is poor
    assert.equal(v({},1500),undefined);} // 1500 m reads 850 hPa, not sent here
+  for(const[d,l]of Object.entries({'2026-12-04':'Quiet','2026-12-08':'Packed','2026-12-12':'Busy','2026-12-21':'Quiet','2026-12-24':'Busy','2026-12-26':'Packed','2027-01-06':'Packed','2027-01-07':'Quiet','2027-02-05':'Quiet','2027-02-10':'Busy','2027-02-15':'Quiet','2027-03-29':'Busy','2027-03-30':'Quiet','2028-04-17':'Busy'}))assert.equal(r.X.crowd(d)[0],l,d); // Easter 28 Mar 2027, 16 Apr 2028
+  assert.match(r.els.cal.innerHTML,/Expected crowds: Quiet, normal weekday/);
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});
