@@ -27,7 +27,11 @@ header{position:sticky;top:0;z-index:5;background:var(--bg)} /* controls + calen
 <body>
 
 <style>
-header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-top:var(--cb,300px)}header .hd{padding-top:16px;padding-bottom:16px}.hd+.wrap{padding-top:0!important}.hd{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px}.hd h1{flex:none}.tag{flex:1 1 0;min-width:0;margin:-4px 0 -4px auto;text-align:right;font-size:11px;line-height:13px;max-height:40px;max-width:36em;text-wrap:balance;overflow:hidden;color:var(--mute);transition:opacity .3s}.tag{opacity:0}.mini .tag{opacity:1}.intro{flex-basis:100%;margin:8px 0 0;font-size:15px;line-height:1.45;max-height:12em;overflow:hidden;color:var(--mute);transition:max-height .3s,margin .3s,opacity .3s}.mini .intro{max-height:0;margin-top:0;opacity:0} /* big intro at the top, small tagline once scrolled */ /* tagline fades out on scroll */ /* title: 16px above and below */
+header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-top:var(--cb,300px)}header{top:calc(-1*var(--ph,0px))} /* poster scrolls away, title band + controls + calendar stay pinned */
+.hero{padding-bottom:0!important}.ph{overflow:hidden;border:1px solid var(--line);border-radius:4px;background:#f4ecdc center/cover}.ph img{display:block;width:100%;height:auto;aspect-ratio:3;max-height:300px;object-fit:cover;transform-origin:50% 100%}
+header .hd{padding-top:12px;padding-bottom:12px}.hd+.wrap{padding-top:0!important}.hd{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:12px}.hd h1{flex:none}.where{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+#voice{flex-basis:100%;margin:2px 0 0;font-family:Anton,Impact,sans-serif;font-size:clamp(18px,4.8vw,24px);line-height:1.15;letter-spacing:.03em;text-transform:uppercase}
+.intro{flex-basis:100%;margin:6px 0 0;font-size:14px;line-height:1.4;max-height:6em;overflow:hidden;color:var(--mute);transition:max-height .3s,margin .3s,opacity .3s}.mini .intro{max-height:0;margin-top:0;opacity:0} /* how-to line folds once scrolled */
 .city{display:flex;align-items:center;gap:8px;font-size:15px;min-height:0;overflow:hidden}.city select{min-height:40px;font-size:16px;border-radius:3px;border:1px solid var(--line);padding:0 10px;background:var(--card)}
 .hd h1{font-size:clamp(28px,5vw,36px);font-weight:400;letter-spacing:.04em;color:var(--acc);margin:0;line-height:1.15em;display:flex;align-items:center;gap:.3em}.hd h1 a{display:flex;align-items:center;gap:inherit;color:inherit;text-decoration:none}
 .ctl{display:grid;grid-template-columns:1fr auto;gap:0 16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:none;padding:var(--g)}
@@ -45,10 +49,8 @@ header .wrap{padding-top:8px;padding-bottom:var(--g)}main section{scroll-margin-
 .ic.t{box-sizing:border-box;width:26px;height:26px;padding:4px;border-radius:2px;color:#f4ecdc;vertical-align:middle}.t-r{background:#c8341f}.t-s{background:#2a6fdb}.t-p{background:#1f4d3a}.t-m{background:#e0a41b}
 summary h2{display:flex;align-items:center;gap:10px}.fav .ic{width:24px;height:24px}.fav[aria-pressed=true] .ic{fill:currentColor}#marks i .ic{width:11px;height:11px;margin-right:2px;vertical-align:-1px}
 .lv{width:30px;height:20px}.lv rect{fill:var(--line)}.lv .on{fill:currentColor}
-.poster{margin:var(--g) 0 0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#f4ecdc}.poster img{display:block;width:100%;height:auto}
-.poster figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:8px 12px 10px;color:#c8341f}.poster b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(20px,5vw,30px);line-height:1.1;letter-spacing:.04em;text-transform:uppercase}.poster small{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#1c1c1c}
 </style>
-<header><div class="wrap hd"><h1><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Bluebird, back to top">BLUEBIRD</a></h1><p class="tag" aria-hidden="true">Chase the bluebird day. Set your city and how far you want to drive, and see where it’s best to ski this week.</p><p class="intro">Wondering where to ski this week? Bluebird checks the fresh snow, the weather and the drive from your city to every resort, then picks the best day and place for you. Choose where you’re starting from, slide to how far you want to drive, and tap a day to see the top spots.</p></div><div class="wrap">
+<header id="hdr"><div class="wrap hero"><div class="ph"><img id="pimg" src="img/p-cervinia.jpg" data-n="cervinia" alt="" width="1200" height="400"></div></div><div class="wrap hd"><h1><a href="#" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="Bluebird, back to top">BLUEBIRD</a></h1><small class="where">Alpi italiane</small><p id="voice">Chase the bluebird day</p><p class="intro">Fresh snow, sun and the drive from your city, scored for every resort. Tap a day for the best spots.</p></div><div class="wrap">
   <div class="ctl">
     <div class="cty"><label class="city">From<select id="city"></select></label></div>
     <label class="drv"><b><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16v-4l2.5-5h13L21 12v4zM3 12h18M7 16v2.5M17 16v2.5"/></svg> <span id="maxv">3h00</span></b><span class="sl"><input id="max" type="range" min="1" max="5" step="0.25" value="3" aria-label="Max drive"><span id="marks"></span></span></label>
@@ -60,7 +62,7 @@ summary h2{display:flex;align-items:center;gap:10px}.fav .ic{width:24px;height:2
 </div></header>
 
 <style>
-main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:14px;font-weight:600}
+main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}#stl{margin:var(--g) 0 0;display:flex;align-items:center;gap:10px}#upb{flex:none;display:flex;align-items:center;gap:6px;white-space:nowrap;min-height:40px;padding:0 12px;border-radius:3px;border:1px solid var(--line);background:var(--card);color:var(--acc);font-size:14px;font-weight:600}
 .pnl{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:none;padding:0 var(--g) var(--g)}
 .cap{position:sticky;top:var(--cb,0px);z-index:4;height:calc(var(--g) + 1px);margin:0 calc(-1*var(--g) - var(--bw,1px));background:var(--bg);box-shadow:0 calc(-1*var(--g)) 0 var(--bg),4px 0 var(--bg),-4px 0 var(--bg);}.cap::before{content:'';position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:4px 4px 0 0} /* panel top stays rounded; list is cut 1 gap inside it */#detail .top li{background:var(--bg)} /* sections as panels */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(136px,1fr));gap:8px;padding:2px}
@@ -75,7 +77,6 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .day .sc,.day .lab{color:var(--c)}.day .bar i{background:var(--c)}
 </style>
 <main class="wrap">
-<figure class="poster"><img src="img/poster.jpg" alt="" width="880" height="340"><figcaption><b id="voice">Chase the bluebird day</b><small>Alpi italiane</small></figcaption></figure>
   <section id="topr" class="fold" aria-labelledby="trh">
     <details open><summary><h2 id="trh"><svg class="ic t t-r" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v4M8 21h8"/></svg> Top resorts</h2></summary>
 
@@ -83,17 +84,17 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 #detail{margin-top:0;padding-top:var(--g)!important}#topr{margin-top:0}#detail>.map:first-child{margin-top:0}
 .top{list-style:none;margin:var(--g) 0 0;padding:0;display:grid;gap:8px}
 .top li{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:12px 12px 12px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center}
-.rk{font-size:22px;font-weight:800;color:var(--acc);width:1.4em}
+.rk,.top .pts,.day .sc{font-family:Anton,Impact,sans-serif;font-weight:400!important;letter-spacing:.02em}.rk{font-size:22px;color:var(--acc);width:1.4em}
 .nm{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:17px}.nm .rg{font-family:'Inter Tight',-apple-system,system-ui,sans-serif;text-transform:none;letter-spacing:0}.st{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:6px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-size:13px;letter-spacing:-.3px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.st i{display:flex;justify-content:center;font-style:normal;margin-bottom:4px}.st b,.lg b{color:var(--acc)}.st small{font-size:9px;margin-left:1px}.st em{display:block;font-style:normal;font-size:9px;opacity:.8}.lg{font-size:12px;color:var(--mute);line-height:1.6}
 .top .pts{font-size:22px;font-weight:800}
 .fav{background:none;border:0;font-size:24px;line-height:1;min-width:44px;min-height:44px;color:var(--mute)}
 .fav[aria-pressed=true]{color:var(--star)}
 .empty{padding:16px;border:1px dashed var(--line);border-radius:4px}
-.map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:var(--card);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.map{display:block;width:100%;max-width:640px;margin:var(--g) 0 0;background:#f4ecdc;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 @media (min-width:1000px){#detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--g);align-items:start}#detail>.empty{grid-column:1/-1}#detail .map{position:sticky;top:calc(var(--cb,195px) + var(--sh) + var(--g));margin:0;max-width:none;grid-column:2;grid-row:1}#detail .top{grid-column:1;grid-row:1;margin:0}} /* computer: map right of the top 10, */
 .top li{scroll-margin:calc(var(--cb,195px) + var(--sh) + var(--g)) 0 16px;overflow:clip;transition:box-shadow .2s,border-color .2s,background .2s}.sorts button{transition:color .2s,border-color .2s}.top li.hl{border-color:var(--c);box-shadow:0 0 0 3px var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
 .top li{cursor:pointer}.why{grid-column:1/-1;margin:0;padding-top:10px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}.why span{color:var(--mute);font-size:13px}.top li:not(.hl) .why{display:none}.top li:not(.hl) .lk{display:none}.map .dot{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}.map .dot.hl{transform:scale(1.6)}
-.map text{font:700 15px -apple-system,system-ui,sans-serif}
+.map text{font:700 15px 'Inter Tight',-apple-system,system-ui,sans-serif}
 .lk{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 8px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;font-weight:400}.lk a+a::before{content:'·';display:inline-block;margin-right:8px;color:var(--mute)}.lk a{white-space:nowrap}.lk a{color:var(--acc)}
 .rb{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:3px;background:var(--card)}
 #rlist table{margin-top:8px}.fold>details,#rbox{background:var(--card);border:1px solid var(--line);border-radius:4px;box-shadow:none;margin-top:var(--g)}
@@ -106,7 +107,7 @@ main.wrap{padding-top:0}:root{--g:12px}@media (min-width:600px){:root{--g:16px}}
 .fold summary h2{margin:0;font-size:inherit}.fold>details>summary,.fold summary h2{line-height:24px}:root{--sh:calc(2*var(--g) + 27px)}#list #th{position:sticky;top:calc(var(--cb,0px) + var(--sh) - 1px);z-index:2;background:var(--card);padding-top:var(--g)!important;margin-top:calc(-1*var(--g))!important}#tb li{scroll-margin-top:calc(var(--cb,195px) + var(--sh) + 3*var(--g) + 48px)}.fold>details>:not(summary):not(#rbox),#rlist{padding:var(--g)}.fold>details>:not(summary)+:not(summary):not(#rbox){padding-top:0;margin-top:0}.fold{margin-top:var(--g)}.fold>details{margin:0}#rbox{margin:0 var(--g) var(--g)}#rbox>summary{font-weight:400}
 </style>
   <section id="detail" aria-live="polite"></section>
-  <p id="stl" class="small mute"><button id="upb">↻ Update</button> <span id="status">Loading…</span></p>
+  <p id="stl" class="small mute"><button id="upb"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg> Update</button> <span id="status">Loading…</span></p>
     </details>
   </section>
 
@@ -150,6 +151,7 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
   <footer class="small mute">
     <p>Snow is in cm on the upper slopes. Past snow and lifts come from the resort's report when there is one, otherwise from forecasts. Drive times skip closed passes but not traffic (≈ = rough estimate). Check the resort before you go.</p>
     <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Drive times: from Monza and Torino read off Google Maps (Dec 2026); other cities <a href="https://project-osrm.org/">OSRM</a> x0.92 (about 7 min off on average), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
+    <p>Posters printed from Wikimedia Commons photos: Breuil-Cervinia by Giustino (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), La Thuile by DimiTalen (CC0), Livigno by Ting read (public domain), Bormio by Maurizio Moro5153 and Val Gardena by Wolfgang Moroder (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">3.0</a>; the halftone prints share their licence).</p>
   </footer>
 </main>
 
@@ -258,11 +260,16 @@ function further(all){
   for(const x of all){const e=rnd(x.d.h)-st.max;if(e>0&&x.s.v-b>=Math.max(8,16*e)&&(!up||x.s.v-16*e>up.s.v-16*up.e))up={...x,e}}
   return{up,b};
 }
+// poster = print of the photo nearest the day's best resort, cross-faded over the old one
+const PS=[['cervinia',45.93,7.63],['lathuile',45.71,6.94],['livigno',46.54,8.13],['bormio',46.47,10.37],['gardena',46.57,11.73]];
+function poster(n){const i=$('pimg'),s=`img/p-${n}.jpg`;if(i.dataset.n===n)return;i.dataset.n=n;i.parentNode.style.backgroundImage=`url(${i.src})`;if(calm()){i.src=s;return}
+  i.style.opacity=0;i.src=s;i.decode().catch(()=>{}).then(()=>{if(i.dataset.n!==n)return;i.style.opacity='';i.animate({opacity:[0,1]},{duration:450,easing:'ease-out'})})}
 function render(){
   const T=today();if(T<0)return;
   const days=D.days;if(T+sel>=days.length)sel=0;
   const fmt=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'});
   {const b=scored(T+sel,st.max)[0],wk=Math.max(0,...[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>scored(T+o,st.max)[0]?.s.v||0)),dn=sel===0?'Oggi':sel===1?'Domani':new Intl.DateTimeFormat('it-IT',{weekday:'long'}).format(new Date(days[T+sel]+'T12:00')).replace(/^./,c=>c.toUpperCase());
+  if(b)poster(PS.reduce((a,p)=>Math.hypot(p[1]-b.r.lat,(p[2]-b.r.lon)*.7)<Math.hypot(a[1]-b.r.lat,(a[2]-b.r.lon)*.7)?p:a)[0]);
   $('voice').textContent=!b?'Da dove partite? Pick your city.':wk<30?'Grey all week. Good week for polenta.':`${dn}. ${b.r.name}. ${b.s.v>=70?'Partite presto.':b.s.v>=50?'Bella giornata.':b.s.v>=30?'Si scia.':'Meglio la polenta.'}`}
   $('cal').innerHTML=[0,1,2,3,4,5,6].filter(o=>T+o<days.length).map(o=>{
     const k=T+o,dt=new Date(days[k]+'T12:00'),best=scored(k,st.max)[0];
@@ -302,13 +309,13 @@ function map(rs,all=rs){
   const cl=(v,m)=>Math.max(0,Math.min(m,v)),vx=cl((Math.max(...xs)+Math.min(...xs)-w)/2,600-w),vy=cl((Math.max(...ys)+Math.min(...ys)-h)/2,H-h),f=v=>(v*z).toFixed(1);
   // worst first so the best are drawn on top
   const dot=(x,n)=>{const cx=X(x.r.lon).toFixed(1),cy=Y(x.r.lat).toFixed(1);
-    return`<g class="dot" data-n="${n}"><title>${esc(x.r.name)} · ${x.s.v}</title><circle cx="${cx}" cy="${cy}" r="${f(11)}" style="fill:var(--${grade(x.s.v)[0]});stroke:#fff;stroke-width:${f(1.5)}"/><text x="${cx}" y="${cy}" dy="${f(4.5)}" text-anchor="middle" fill="#fff" style="font-size:${f(13)}px;font-weight:700;stroke:#0009;stroke-width:${f(2.5)}px;paint-order:stroke">${n+1}</text></g>`};
+    return`<g class="dot" data-n="${n}"><title>${esc(x.r.name)} · ${x.s.v}</title><circle cx="${cx}" cy="${cy}" r="${f(11)}" style="fill:var(--${grade(x.s.v)[0]});stroke:#f4ecdc;stroke-width:${f(1.5)}"/><text x="${cx}" y="${cy}" dy="${f(4.5)}" text-anchor="middle" fill="#fff" style="font-size:${f(13)}px;font-weight:700;stroke:#0009;stroke-width:${f(2.5)}px;paint-order:stroke">${n+1}</text></g>`};
   return `<svg class="map" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="Map of the top 10 resorts from ${esc(st.city)}">
 <defs><radialGradient id="sn"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
 <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="${H}"><image href="snow.jpg?v=3" width="600" height="${H}" preserveAspectRatio="none"/></mask></defs>
-<image href="alps.jpg?v=5" width="600" height="${H}" preserveAspectRatio="none"/>
+<image href="img/map.jpg" width="600" height="${H}" preserveAspectRatio="none"/>
 <g mask="url(#hm)">${all.map(x=>`<circle cx="${X(x.r.lon).toFixed(1)}" cy="${Y(x.r.lat).toFixed(1)}" r="50" fill="url(#sn)" opacity="${Math.min(1,Math.max(0,(x.s.v-20)/55)).toFixed(2)}"/>`).join('')}</g>
-${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#111;stroke:#fff;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#111;font-size:${f(13)}px;font-weight:700;stroke:#fff;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
+${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:#1c1c1c;stroke:#f4ecdc;stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:#1c1c1c;font-size:${f(13)}px;font-weight:700;stroke:#f4ecdc;stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
 // scorecard: 5 taps per row, left = worst
 const SC=[['rate','Overall',['Bad','Meh','OK','Good','Epic']],['snow','Snow',['Icy','Hard','Slushy','Groomed','Powder']],['vis','Visibility',['Whiteout','Fog','Flat','Good','Bluebird']],['crowd','Crowds',['Packed','Busy','Normal','Quiet','Empty']]];
@@ -339,14 +346,16 @@ $('city').addEventListener('change',e=>{st.city=e.target.value;save();render()})
 $('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();save();render()});
 $('marks').addEventListener('click',e=>{const h=e.target.closest('[data-h]')?.dataset.h;if(h){e.preventDefault();$('max').value=h;$('max').dispatchEvent(new Event('input'))}});
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
-if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>{const d=document.documentElement.style;d.setProperty('--cb',e.target.offsetHeight+'px');d.setProperty('--bw',getComputedStyle(document.querySelector('.pnl')).borderLeftWidth)}).observe(document.querySelector('header')); // map sticks right where the calendar cuts the list
+if(typeof ResizeObserver!='undefined')new ResizeObserver(([e])=>{const d=document.documentElement.style;PH=document.querySelector('header .hd').offsetTop;d.setProperty('--ph',PH+'px');d.setProperty('--cb',e.target.offsetHeight-PH+'px');d.setProperty('--bw',getComputedStyle(document.querySelector('.pnl')).borderLeftWidth)}).observe(document.querySelector('header')); // map sticks right where the calendar cuts the list
 // smooth motion: cards grow and shrink, panels slide open, calendar shrinks once scrolled past the title
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches,ease={duration:300,easing:'ease'};
 function smooth(box,fn){const k=x=>x.dataset.id||x.dataset.n,h={},li=()=>box.querySelectorAll('li[data-id],li[data-n]');li().forEach(x=>h[k(x)]=x.offsetHeight);fn();if(!calm())li().forEach(x=>{const o=h[k(x)],n=x.offsetHeight;if(o&&o!==n)x.animate({height:[o+'px',n+'px']},ease)})}
 document.addEventListener('click',e=>{const s=e.target.closest('summary'),d=s?.parentNode;if(!d||calm())return;e.preventDefault();if(d.getAnimations().length)return;
   const a=d.offsetHeight,shut=d.open;d.open=!shut;const b=d.offsetHeight;if(shut)d.open=true;d.style.overflow='clip';
   d.animate({height:[a+'px',b+'px']},ease).onfinish=()=>{if(shut)d.open=false;d.style.overflow=''}});
-addEventListener('scroll',()=>{document.querySelector('header').classList.toggle('mini',scrollY>8)/* shrink as soon as scrolling starts, grow back at the top */},{passive:true});
+let PH=1,tick=0;const hdr=$('hdr'),pim=$('pimg');
+addEventListener('scroll',()=>{hdr.classList.toggle('mini',scrollY>8)/* shrink as soon as scrolling starts, grow back at the top */;
+  if(!tick&&!calm())tick=requestAnimationFrame(()=>{tick=0;const y=Math.min(Math.max(scrollY,0),PH);pim.style.transform=y?`translateY(${(y*.45).toFixed(1)}px) scale(${(1+y/PH*.06).toFixed(3)})`:''})},{passive:true}); // poster drifts slower than the page as it slides away
 $('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button')&&e.target.closest('[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');smooth(d,()=>d.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl')));if(on)return;const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);smooth(d,()=>li.classList.add('hl'));g.classList.add('hl');g.parentNode.appendChild(g);if(t===g)li.scrollIntoView({behavior:'smooth',block:'start'})/* start: the card grows after the scroll is planned */});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;render();$('cal').querySelector(`.day[data-o="${sel}"]`)?.scrollIntoView({behavior:calm()?'auto':'smooth',block:'nearest',inline:'nearest'})}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
