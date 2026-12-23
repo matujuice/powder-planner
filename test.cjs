@@ -55,12 +55,12 @@ const now='2026-12-20T18:00:00Z';
    assert.deepEqual(v({},1900),[1,0.49]); // in cloud all day: whiteout while snowing, thick fog after
    assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[0.16,0]); // sunny: no fog, snow alone is poor
    assert.equal(v({},1500),undefined);} // 1500 m reads 850 hPa, not sent here
-  for(const[d,l]of Object.entries({'2026-12-04':'Normal','2026-12-08':'Packed','2026-12-12':'Busy','2026-12-21':'Normal','2026-12-24':'Busy','2026-12-26':'Packed','2027-01-06':'Packed','2027-01-07':'Normal','2027-02-05':'Normal','2027-02-10':'Busy','2027-02-15':'Normal','2027-03-29':'Busy','2027-03-30':'Normal','2028-04-17':'Busy'}))assert.equal(r.X.crowd(d)[0],l,d); // Easter 28 Mar 2027, 16 Apr 2028
-  for(const[d,sun,snowDay,l]of[['2026-12-12',7,0,'Busy'],['2026-12-12',4,0,'Normal'],['2026-12-12',7,3,'Normal'],['2026-12-27',2,5,'Busy'],['2026-12-23',2,5,'Busy'],['2026-12-15',2,5,'Quiet']])assert.equal(r.X.crowd(d,{sun,snowDay})[0],l,d+' sun '+sun); // grey or snowy: one level down
+  for(const[d,l]of Object.entries({'2026-12-04':'Quiet','2026-12-08':'Packed','2026-12-12':'Busy','2026-12-21':'Quiet','2026-12-24':'Busy','2026-12-26':'Packed','2027-01-06':'Packed','2027-01-07':'Normal','2027-02-05':'Normal','2027-02-10':'Busy','2027-02-15':'Normal','2027-03-29':'Busy','2027-03-30':'Quiet','2027-03-20':'Busy','2028-04-17':'Busy'}))assert.equal(r.X.crowd(d)[0],l,d); // Easter 28 Mar 2027, 16 Apr 2028
+  for(const[d,sun,snowDay,l]of[['2026-12-12',7,0,'Busy'],['2026-12-12',4,0,'Normal'],['2026-12-12',7,3,'Normal'],['2026-12-27',2,5,'Busy'],['2026-12-23',2,5,'Busy'],['2026-12-15',2,5,'Empty'],['2027-01-12',2,5,'Quiet']])assert.equal(r.X.crowd(d,{sun,snowDay})[0],l,d+' sun '+sun); // grey or snowy: one level down
   {const cr=async(rates,d='2026-12-12',id='livigno')=>(await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now,pp:{rates,out:[]}})).X.crowd(d,{sun:7,snowDay:0},id)[0],q=(crowd,d='2026-12-13',id='limone')=>({d,id,crowd,sun:7,sd:0});
    assert.equal(await cr([]),'Busy');assert.equal(await cr([q(3)]),'Busy');assert.equal(await cr([q(3),q(3,'2026-12-19')]),'Normal');assert.equal(await cr([q(1),q(1,'2026-12-19')]),'Packed'); // one near miss is not enough, two are
-   assert.equal(await cr([q(5)]),'Normal');assert.equal(await cr([q(5)],'2026-12-15'),'Normal');assert.equal(await cr([q(1,'2026-12-16'),q(1,'2026-12-17')],'2026-12-12'),'Busy'); // other resort, other kind of day: no effect
+   assert.equal(await cr([q(5)]),'Normal');assert.equal(await cr([q(5)],'2026-12-15'),'Quiet');assert.equal(await cr([q(1,'2026-12-16'),q(1,'2026-12-17')],'2026-12-12'),'Busy'); // other resort, other kind of day: no effect
    assert.equal(await cr([q(1,'2026-12-16','livigno'),q(1,'2026-12-17','livigno')]),'Packed');assert.equal(await cr([{d:'2026-12-13',id:'livigno',rate:4}]),'Busy');} // same resort counts on any day; no crowd rating, no effect
-  assert.match(r.els.cal.innerHTML,/Expected crowds: (Normal|Quiet), weekday/);
+  assert.match(r.els.cal.innerHTML,/Expected crowds: (Quiet|Empty), off-season weekday/);
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});
