@@ -43,7 +43,7 @@ header .hd{padding-top:12px;padding-bottom:12px}.hd+.wrap{padding-top:0!importan
 .sl{position:relative;display:block;height:56px}.sl input{margin:16px 0 0!important}#marks i{cursor:pointer;position:absolute;top:38px;transform:translateX(-50%);font-style:normal;font-size:12px;font-weight:700;white-space:nowrap;padding:1px 6px;border-radius:4px;background:var(--card);color:var(--acc);border:1px solid var(--acc)}#marks i::before{content:'';position:absolute;left:50%;top:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom-color:var(--acc)}
 .ctl input[type=range]::-moz-range-thumb{width:26px;height:26px;box-sizing:border-box;border-radius:50%;background:var(--bg);border:2px solid var(--ink);box-shadow:none}
 .ctl b{font:400 20px Anton,Impact,sans-serif;letter-spacing:.02em}
-.ctl .chk{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}.chk:has(input:checked){color:var(--star);border-color:var(--star)}.chk:has(input:checked) .ic{fill:currentColor}
+.ctl .chk,#list .chk{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s}.chk:has(:focus-visible){outline:2px solid var(--ink);outline-offset:2px}.chk:has(input:checked){color:var(--star);border-color:var(--star)}.chk:has(input:checked) .ic{fill:currentColor}
 @media (max-width:599px){.fl{display:none}.ctl .chk{padding:0 11px}}.chk input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
 
 .ic{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em}
@@ -125,7 +125,7 @@ th:nth-child(3),td:nth-child(3){text-align:left;white-space:normal;width:100%}th
 #rlist th,#rlist td{text-align:left;width:auto;padding-right:12px}#rlist td:nth-child(2){width:100%;white-space:normal}#rlist td.n{text-align:right}th{font-size:13px;color:var(--mute);font-weight:600}
 td.n{font-variant-numeric:tabular-nums}
 #tb .rg{font-weight:400;display:block;font-size:12px;color:var(--mute)}
-#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input{flex:1;min-width:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600}.sorts button[aria-pressed=true]{color:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+#tb li{background:var(--bg)}#list .bar2{flex-wrap:nowrap}#list .bar2 select{flex:0 0 auto}#list .bar2 input[type=search]{flex:1;min-width:0}#list .chk input{min-height:0;padding:0}.sorts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}.sorts::-webkit-scrollbar{display:none}.sorts button{flex:none;white-space:nowrap;min-height:44px;padding:0 12px;border:1px solid var(--edge);border-radius:4px;background:var(--card);color:var(--mute);font-size:14px;font-weight:600}.sorts button[aria-pressed=true]{color:var(--acc);border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 footer{margin-top:var(--g)}footer a{color:var(--acc)}
 </style>
   <section id="list" class="fold" aria-labelledby="lh">
@@ -133,6 +133,7 @@ footer{margin-top:var(--g)}footer a{color:var(--acc)}
     <div class="bar2">
       <select id="reg" aria-label="Region"><option value="">All regions</option></select>
       <input id="q" type="search" placeholder="Search resorts" aria-label="Search resorts by name">
+      <label class="chk"><input id="anyd" type="checkbox"> Any drive</label>
     </div>
     <div id="th" class="sorts" role="group" aria-label="Sort by"></div>
     <ol class="top" id="tb"></ol>
@@ -380,7 +381,7 @@ function renderTable(T){
   const reg=$('reg').value,of=st.onlyFav,nf=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),q=nf($('q').value||'');
   let rows=R.map((r,i)=>{const d=drive(i),so=score(r,T);
     return{r,i,d,fav:st.favs.includes(r.id),name:r.name,so,sc:so?.v??-1,sn:so?.storm??-1,dp:so?.dp??-1,sun:so?.sun??-1,g:so?.g??-1,lo:lifts(r.id,T)??-1,lt:L.r?.[r.id]?.[1],dr:d.h}})
-    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&rnd(x.d.h)<=st.max&&nf(x.name).includes(q));
+    .filter(x=>(!reg||x.r.region===reg)&&(!of||x.fav)&&($('anyd').checked||rnd(x.d.h)<=st.max)&&nf(x.name).includes(q));
   rows.sort((a,b)=>{const A=a[sortK],B=b[sortK];return A===-1||B===-1?(A===-1)-(B===-1):(typeof A==='string'?A.localeCompare(B):(A-B))*sortDir}); // no data (-1) always last
   $('th').innerHTML=COLS.map(([k,l])=>`<button data-s="${k}" aria-pressed="${k===sortK}">${l}${k===sortK?ic('dn').replace('class="ic"',`class="ic${sortDir>0?' up':''}"`)+`<span class="vh">, ${sortDir<0?'high to low':'low to high'}</span>`:''}</button>`).join('');
   $('tb').innerHTML=rows.map((x,n)=>`<li class="${x.so?grade(x.sc)[0]:''}${opn===x.r.id?' hl':''}" data-id="${esc(x.r.id)}"><span class="rk">${n+1}</span><button type="button" class="nm" data-id="${esc(x.r.id)}" aria-expanded="${opn===x.r.id}">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></button>
@@ -426,7 +427,7 @@ document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)
   const tr=!e.target.closest('a,button:not(.nm)')&&e.target.closest('#tb li[data-id]');if(tr){opn=opn===tr.dataset.id?null:tr.dataset.id;smooth($('tb'),render)}
   const s=e.target.closest('[data-s]');if(s){const k=s.dataset.s;sortDir=k===sortK?-sortDir:(k==='dr'||k==='g'?1:-1);sortK=k;render()}});
 $('onlyfav').addEventListener('change',e=>{st.onlyFav=e.target.checked;save();render()});
-$('reg').addEventListener('change',()=>D&&renderTable(today()+sel));
+$('reg').addEventListener('change',()=>D&&renderTable(today()+sel));$('anyd').addEventListener('change',()=>D&&renderTable(today()+sel));
 $('q').addEventListener('input',()=>D&&renderTable(today()+sel));$('list').firstElementChild?.addEventListener('toggle',e=>e.target.open&&D&&renderTable(today()+sel));
 
 /* ---------- load ---------- */
