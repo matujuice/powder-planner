@@ -1,10 +1,11 @@
-"""Build drive.json: seconds by car from each city to each resort, {city: {resort id: s}}.
+"""Build drive.json: seconds by car from each city to each resort, {city: {resort id: s}},
+and route.json: what the page needs to do the same sum for a typed address (trips() in index.html).
 
 Run again after editing resorts.json or cities.json: python drive.py
 OSRM ignores winter closures, so any leg that crosses a pass in CLOSED is dropped
 and the trip is rebuilt from legs between HUBS on roads that stay open.
 """
-import json, os, urllib.request
+import json, math, os, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 load = lambda f: json.load(open(os.path.join(HERE, f), encoding="utf-8"))
@@ -13,6 +14,7 @@ HUBS = {  # lat, lon
     "Colico": (46.1350, 9.3750),
     "Tirano": (46.2160, 10.1690), "Edolo": (46.1790, 10.3300), "Bormio": (46.4660, 10.3700),
     "Bolzano": (46.4830, 11.3350), "Glorenza": (46.6710, 10.5560),
+    "Lecco": (45.8560, 9.3970),
     "St. Moritz": (46.4900, 9.8400), "Zernez": (46.6990, 10.0930),
 }
 CLOSED = {  # normally shut from late autumn to spring
@@ -24,9 +26,23 @@ CLOSED = {  # normally shut from late autumn to spring
     "Spluga": (46.5053, 9.3303), "Finestre": (45.0717, 7.0533), "San Carlo": (45.7475, 6.9914),
     "Piccolo San Bernardo": (45.6803, 6.8836), "Moncenisio": (45.2603, 6.9008),
 }
-# OSRM's demo car profile is a bit slow: on 21 routes checked against Google Maps (Dec 2026)
-# x0.92 fits best, mean error about 7 min. google.json (minutes read off Google Maps by hand) wins where present.
-SCALE = 0.92
+# where cars go, for resorts whose point in resorts.json sits up on the slopes
+BASE = {
+    "limone": (44.2020, 7.5760), "alagna": (45.8512, 7.9372), "valtournenche": (45.8790, 7.6230),
+    "bormio": (46.4640, 10.3730), "folgarida": (46.3031, 10.8656), "folgaria": (45.9026, 11.1866),
+    "lusia": (46.3769, 11.6593), "kronplatz": (46.7767, 11.9503), "bondone": (46.0389, 11.0660),
+    "macugnaga": (45.9682, 7.9674),
+}
+# google.json: minutes read off Google Maps by hand. Google / OSRM per resort corrects OSRM from anywhere,
+# the nearer of the two cities counting more. BUSY: those minutes are for a quiet road; Google's typical range
+# for Saturday 9 January 06:30 (middle of the range, 28 routes) is 12% longer.
+# Checked on 12 other routes: mean error about 5 min.
+BUSY = 1.12
+
+
+def km(a, b):  # same as hav() in index.html
+    la, lo, lb, lp = map(math.radians, (*a, *b))
+    return 12742 * math.asin(math.sqrt(math.sin((lb - la) / 2) ** 2 + math.cos(la) * math.cos(lb) * math.sin((lp - lo) / 2) ** 2))
 
 
 def table(src, dst):
@@ -35,7 +51,7 @@ def table(src, dst):
     idx = lambda a, n: ";".join(str(a + i) for i in range(n))
     url = ("https://router.project-osrm.org/table/v1/driving/" + ";".join(f"{lon},{lat}" for lat, lon in pts)
            + f"?sources={idx(0, len(src))}&destinations={idx(len(src), len(dst))}&annotations=duration")
-    with urllib.request.urlopen(url, timeout=60) as r:
+    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "board-builder/1.0"}), timeout=60) as r:
         t = json.load(r)
     for n, p in zip([*src, *dst], t["sources"] + t["destinations"]):
         if p["distance"] > 600:
@@ -45,7 +61,7 @@ def table(src, dst):
 
 def main():
     cities = {n: (la, lo) for n, la, lo in load("cities.json")}
-    resorts = {r["id"]: (r["lat"], r["lon"]) for r in load("resorts.json")}
+    resorts = {r["id"]: BASE.get(r["id"], (r["lat"], r["lon"])) for r in load("resorts.json")}
     src = {**cities, **HUBS, **CLOSED}
     t = {}
     items = list(resorts.items())
@@ -57,22 +73,37 @@ def main():
         crosses = s is None or any(t[a, p] + t[p, b] - s < 60 for p in CLOSED)
         return float("inf") if crosses else s
 
-    out = {}
-    for c in cities:
-        at = {h: leg(c, h) for h in HUBS}
+    def winter(c):
+        """{resort: (seconds, hubs passed)}"""
+        at = {h: (leg(c, h), [h]) for h in HUBS}
+        on = lambda g, x: (at[g][0] + leg(g, x), at[g][1])
         for _ in HUBS:
-            at = {h: min(at[h], *(at[g] + leg(g, h) for g in HUBS if g != h)) for h in HUBS}
-        out[c] = {}
-        for r in resorts:
-            s = min(leg(c, r), *(at[h] + leg(h, r) for h in HUBS))
-            assert s < 12 * 3600, f"no winter route {c} -> {r}"
-            if s - t[c, r] > 300:
-                print(f"{c} -> {r}: {t[c, r] / 3600:.2f}h in summer, {s / 3600:.2f}h in winter")
-            out[c][r] = round(s * SCALE)
-    for c, m in load("google.json").items():
-        for r, v in m.items():
-            out[c][r] = v * 60
-    json.dump(out, open(os.path.join(HERE, "drive.json"), "w"), separators=(",", ":"))
+            at = {h: min(at[h], *((s, v + [h]) for s, v in (on(g, h) for g in HUBS if g != h))) for h in HUBS}
+        return {r: min((leg(c, r), []), *(on(h, r) for h in HUBS)) for r in resorts}
+
+    best = {c: winter(c) for c in [*cities, *HUBS]}
+    vias = lambda c: {r: v for r, (_, p) in best[c].items() if (v := [[*HUBS].index(h) for h in p if h != c])}
+    raw = {c: {r: s for r, (s, _) in m.items()} for c, m in best.items()}
+    google = load("google.json")
+    fix = {r: {g: round(BUSY * m[r] * 60 / raw[g][r], 3) for g, m in google.items() if r in m} for r in resorts}
+
+    def factor(at, r):
+        w = {g: (km(at, cities[g]) + 1) ** -2 for g in fix[r]}
+        return sum(w[g] * fix[r][g] for g in w) / sum(w.values())
+
+    out = {c: {r: round(s * factor(cities[c], r)) for r, s in raw[c].items()} for c in cities}
+    assert all(s < 14 * 3600 for m in out.values() for s in m.values()), "no winter route"
+    ends = [*HUBS, *resorts]
+    route = {
+        "ids": [*resorts], "hubs": len(HUBS), "at": {g: cities[g] for g in google}, "fix": [fix[r] for r in resorts],
+        "p": [*HUBS.values(), *resorts.values(), *CLOSED.values()],
+        "hub": [[round(s) for s in raw[h].values()] for h in HUBS],
+        # hubs (by number) the winter road goes through, where it is not the direct one: the page draws it
+        "via": {c: vias(c) for c in cities}, "hubvia": [vias(h) for h in HUBS],
+        "pass": [[round(t[p, e]) for e in ends] for p in CLOSED],
+    }
+    for name, d in ("drive.json", out), ("route.json", route):
+        json.dump(d, open(os.path.join(HERE, name), "w"), separators=(",", ":"))
 
 
 if __name__ == "__main__":

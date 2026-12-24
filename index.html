@@ -21,8 +21,8 @@ h1,h2{line-height:1.05;margin:0}h1,h2{font-family:Anton,Impact,sans-serif;font-w
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}button.nm{background:none;border:0;padding:12px 0;margin:-12px 0;text-align:left;display:block;min-width:0}:focus-visible{outline:2px solid var(--ink);outline-offset:2px}html{scroll-padding-top:calc(var(--cb,0px) + 60px)}main{min-height:100vh} /* focus not hidden under the pinned header; page always long enough that the collapse can't bounce */
 .scroll{overflow-x:auto;scrollbar-width:none}.scroll::-webkit-scrollbar{display:none} /* bars drew over card edges; swipe still works */
-header{position:sticky;top:0;z-index:5;pointer-events:none}header>*{background:var(--bg);pointer-events:auto}header .hd{position:sticky;top:0;z-index:1}header .wrap>.intro{margin:12px 0 14px}.vsub{margin:2px 0 0;font-size:16px;line-height:1.35;min-height:2.7em;font-weight:600;color:var(--ink)}@media (min-width:600px){.vsub{min-height:1.35em}} /* two lines reserved so a longer resort name never shifts the panel */#sync input,#sync button{min-height:44px;padding:0 10px;margin:4px 0;border:1px solid var(--edge);border-radius:4px;background:var(--card);font-size:16px;color:var(--ink)}#sync code{color:var(--ink);font-size:14px;user-select:all}@media (max-width:599px){.ph #pimg{aspect-ratio:2}}.logo{width:1em;height:1em;flex:none}.sl{transition:height .3s}.mini .sl{height:60px}#maxv{display:inline-block;min-width:2.3em} /* same width for 2h and 4h45: the bar never changes length */.nt,.nt *{transition:none!important}.mini .cty{grid-template-rows:0fr;opacity:0;margin-bottom:0;pointer-events:none} /* pinned: city row folds, panel frame stays under the title */header *{transition-timing-function:cubic-bezier(.4,0,.2,1)!important} /* header box keeps its full height while the panel shrinks inside it, so the page below never jumps; one easing for every fold */ /* controls + calendar stay on top while scrolling */
-#cal:empty{min-height:191px}@media (min-width:900px){#cal:empty{min-height:172px}} /* room for the day cards before the forecast is in */#calbar{margin-top:0;padding:calc(var(--g) - 4px);border-top:0;border-radius:0 0 4px 4px}.ctl{border-bottom:0!important;border-radius:4px 4px 0 0!important;box-shadow:none!important;padding-bottom:0!important} /* controls + calendar = one panel */
+header{position:sticky;top:0;z-index:5;pointer-events:none}header>*{background:var(--bg);pointer-events:auto}header .hd{position:sticky;top:0;z-index:1}header .wrap>.intro{margin:12px 0 14px}.vsub{margin:2px 0 0;font-size:16px;line-height:1.35;min-height:2.7em;font-weight:600;color:var(--ink)}@media (min-width:600px){.vsub{min-height:1.35em}} /* two lines reserved so a longer resort name never shifts the panel */#sync input,#sync button,#adr input,#adr button{min-height:44px;padding:0 10px;margin:4px 0;border:1px solid var(--edge);border-radius:4px;background:var(--card);font-size:16px;color:var(--ink)}#sync code{color:var(--ink);font-size:14px;user-select:all}@media (max-width:599px){.ph #pimg{aspect-ratio:2}}.logo{width:1em;height:1em;flex:none}.sl{transition:height .3s}.mini .sl{height:60px}#maxv{display:inline-block;min-width:2.3em} /* same width for 2h and 4h45: the bar never changes length */.nt,.nt *{transition:none!important}.mini .cty{grid-template-rows:0fr;opacity:0;margin-bottom:0;pointer-events:none} /* pinned: city row folds, panel frame stays under the title */header *{transition-timing-function:cubic-bezier(.4,0,.2,1)!important} /* header box keeps its full height while the panel shrinks inside it, so the page below never jumps; one easing for every fold */ /* controls + calendar stay on top while scrolling */
+#adr{width:min(440px,calc(100vw - 32px));padding:var(--g);border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}#adr::backdrop{background:#0008}#adr h2{font-size:21px;text-transform:uppercase}#adr p{margin:8px 0;font-size:14px;color:var(--mute)}#adr form{display:flex;gap:8px}#adr input{flex:1}#adr button{cursor:pointer}#adrl button{display:block;width:100%;text-align:left;padding:8px 10px}#adr .x{float:right;margin:-8px -8px 0 0;width:44px;padding:0;border:0;background:none}#cal:empty{min-height:191px}@media (min-width:900px){#cal:empty{min-height:172px}} /* room for the day cards before the forecast is in */#calbar{margin-top:0;padding:calc(var(--g) - 4px);border-top:0;border-radius:0 0 4px 4px}.ctl{border-bottom:0!important;border-radius:4px 4px 0 0!important;box-shadow:none!important;padding-bottom:0!important} /* controls + calendar = one panel */
 .mute{color:var(--mute)}.small{font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -153,13 +153,18 @@ td.n{font-variant-numeric:tabular-nums}
     </details>
   </section>
   <footer class="small mute">
-    <p>Snow is in cm, about two thirds of the way up. Past snow comes from the resort's report when there is one, otherwise from the forecast. Lifts and base come from the resort's latest report. Drive times skip closed passes but not traffic (≈ = rough estimate).</p>
+    <p>Snow is in cm, about two thirds of the way up. Past snow comes from the resort's report when there is one, otherwise from the forecast. Lifts and base come from the resort's latest report. Drive times are for a usual Saturday morning, on roads open in winter (≈ = rough estimate).</p>
     <p>Score: fresh snow gives up to 55 points, sun 30, calm wind 15, then less for each hour of gusts over about 60 km/h, fog, rain, warm or old snow, a thin base or a small ski area. So a sunny day with no new snow tops out at 45, which counts as Good. New snow counts to 9:00 that day. Expected crowds are a guess from the date and the weather. Check the resort before you go.</p>
     <p id="sync">Your favourites and ratings are saved on this device and in an online sheet, under a random code and without your name. That sheet is not private: anyone with its link can read it, and deleting a rating hides it here without erasing it there. Your code: <code id="code"></code>. To share them with your other phone or computer, enter its code here: <input id="lnk" aria-label="Sync code from your other device" autocomplete="off" autocapitalize="off" spellcheck="false" size="14"> <button type="button" id="lnkb">Link</button> <span id="lnkm" role="status"></span></p>
-    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Avalanche danger: <a href="https://avalanche.report/">avalanche.report</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and the other regional services, for ground off the pistes. Drive times: from Monza and Torino read off Google Maps (Dec 2026); other cities <a href="https://project-osrm.org/">OSRM</a>, adjusted (about 5 to 12 min off on average), © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
+    <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts: <a href="https://www.onthesnow.com/italy/skireport">OnTheSnow</a> <span id="lupd"></span>. Avalanche danger: <a href="https://avalanche.report/">avalanche.report</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and the other regional services, for ground off the pistes. Drive times and roads: <a href="https://project-osrm.org/">OSRM</a>, corrected against Google Maps (Dec 2026, about 5 min off on average). Address search: <a href="https://photon.komoot.io/">Photon</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
     <p>Posters printed from Wikimedia Commons photos: Breuil-Cervinia by Giustino (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), La Thuile by DimiTalen (CC0), Livigno by Ting read (public domain), Bormio by Maurizio Moro5153 and Val Gardena by Wolfgang Moroder (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">3.0</a>; the halftone prints share their licence).</p>
   </footer>
 </main>
+
+<dialog id="adr" aria-labelledby="adrh"><button type="button" class="x" id="adrx" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><h2 id="adrh">Your address</h2>
+<p>Street and town. It is saved on this device only, and sent to two map services, Photon to find it and OSRM for the drive times and the road on the map.</p>
+<form id="adrf"><input id="adrq" aria-label="Street and town" autocomplete="street-address" enterkeyhint="search" placeholder="Via Italia 5, Monza" required><button>Find</button></form>
+<p id="adrm" role="status"></p><div id="adrl"></div></dialog>
 
 <script>
 {
@@ -198,6 +203,18 @@ function drive(i){
   const c=C.find(x=>x[0]===st.city)||C[0],r=R[i];
   return{h:hav(c[1],c[2],r.lat,r.lon)*1.45/67+0.2,est:true};
 }
+// the typed address becomes one more city, 'Home', with its own drive times; same sum as drive.py
+async function trips(la,lo,v={}){ // v gets the hubs passed, for the road on the map
+  const q=await j('route.json'),nh=q.hubs,nr=q.ids.length;
+  const ask=async a=>{const d=await j(`https://router.project-osrm.org/table/v1/driving/${[[la,lo],...a].map(p=>p[1]+','+p[0]).join(';')}?sources=0`);if(d.sources?.[0]?.distance>3000)throw Error('road');return d.durations[0].slice(1)}; // at most 100 points per call
+  const s=[...await ask(q.p.slice(0,90)),...await ask(q.p.slice(90))],P=s.slice(nh+nr);
+  const leg=i=>s[i]==null||P.some((v,k)=>v!=null&&v+q.pass[k][i]-s[i]<60)?Infinity:s[i]; // over a pass shut in winter: go round by the hubs
+  return Object.fromEntries(q.ids.map((id,i)=>{const w=Object.keys(q.fix[i]).map(g=>[(hav(la,lo,...q.at[g])+1)**-2,q.fix[i][g]]);
+    const a=[leg(nh+i),...q.hub.map((h,k)=>leg(k)+h[i])],m=Math.min(...a),k=a.indexOf(m)-1;if(k>=0)v[id]=[k,...q.hubvia[k][id]||[]];
+    return[id,Math.round(m*w.reduce((a,[x,f])=>a+x*f,0)/w.reduce((a,[x])=>a+x,0))]}).filter(x=>isFinite(x[1])));
+}
+function useHome(){const h=st.home;C=C.filter(c=>c[0]!=='Home');RF=null;if(h){C.push(['Home',h.la,h.lo]);DR.Home=h.t}
+  $('city').innerHTML=C.map(c=>`<option value="${esc(c[0])}">${c[0]==='Home'?'Home: '+esc(h.n):esc(c[0])}</option>`).join('')+`<option value="+">${h?'Change address…':'Your address…'}</option>`}
 const fmtH=h=>{const m=Math.round(h*60);return Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')};
 
 /* ---------- scoring: powder > sun > wind (lifts are shown, not scored) ---------- */
@@ -347,7 +364,7 @@ function renderDetail(k){
     return `<li class="${grade(s.v)[0]}${x.r.id===opnD?' hl':''}" data-n="${n}" data-r="${esc(x.r.id)}"><span class="rk">${n+1}</span><button type="button" class="nm" data-n="${n}" aria-expanded="${x.r.id===opnD}">${esc(x.r.name)}<span class="rg">${esc(x.r.region)}</span></button>
     <span style="display:flex;align-items:center;gap:4px"><span class="pts">${s.v}</span><button class="fav" data-f="${esc(x.r.id)}" aria-pressed="${st.favs.includes(x.r.id)}" aria-label="Favourite ${esc(x.r.name)}">${ic('star')}</button></span>
     ${info(x,s)}${links(x.r)}</li>`}).join('')}</ol>`
-    :(nx=>`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap the star ${ic('star')} on a resort to add it, or turn off Favourites.`:`No open resort within ${fmtH(st.max)} of ${esc(st.city)}.`}${nx>st.max&&nx<=5?`<button data-h="${nx}">Show up to ${fmtH(nx)}</button>`:''}</p>`)(Math.min(...far.map(x=>rnd(x.d.h)))));mapMove(om);
+    :(nx=>`<p class="empty">${st.onlyFav?`No favourite within ${fmtH(st.max)} of ${esc(st.city)}. Tap the star ${ic('star')} on a resort to add it, or turn off Favourites.`:`No open resort within ${fmtH(st.max)} of ${esc(st.city)}.`}${nx>st.max&&nx<=5?`<button data-h="${nx}">Show up to ${fmtH(nx)}</button>`:''}</p>`)(Math.min(...far.map(x=>rnd(x.d.h)))));mapMove(om);road();
 }
 // map: shaded relief (alps.jpg, AWS Terrain Tiles), snow drawn on high ground (snow.jpg mask) where resorts score well
 const INK={g1:'#c8341f',g2:'#a84f00',g3:'#8a6000',g4:'#1f4d3a'}; // map is printed on paper in both themes
@@ -377,10 +394,24 @@ let mvA;function mapMove(o){if(!o||calm())return;const n=$('detail').querySelect
   ['.sg','.rch','.ld'].forEach(q=>{const x=o.querySelector(q),y=n.querySelector(q);if(!x||!y||x.innerHTML===y.innerHTML)return;const c=x.cloneNode(true);c.querySelectorAll('[id]').forEach(e=>e.id+='0');c.querySelectorAll('[filter],[mask]').forEach(e=>['filter','mask'].forEach(k=>e.hasAttribute(k)&&e.setAttribute(k,e.getAttribute(k).replace(')','0)'))));y.before(c);c.animate({opacity:[1,0]},ease).onfinish=()=>c.remove();y.animate({opacity:[0,1]},ease)});
   const P=new Map([...o.querySelectorAll('.dot')].map(g=>[g.dataset.r,g]));
   n.querySelectorAll('.dot').forEach(g=>{const p=P.get(g.dataset.r);P.delete(g.dataset.r);if(!p)return g.animate({opacity:[0,1]},ease);const[x0,y0]=p.dataset.p.split(','),[x1,y1]=g.dataset.p.split(',');if(x0!==x1||y0!==y1)g.animate({transform:[`translate(${x0-x1}px,${y0-y1}px)`,'none']},ease)});
-  P.forEach(g=>{const c=g.cloneNode(true);c.removeAttribute('data-n');c.style.pointerEvents='none';n.querySelector('.ld').after(c);c.animate({opacity:[1,0]},ease).onfinish=()=>c.remove()})}
+  P.forEach(g=>{const c=g.cloneNode(true);c.removeAttribute('data-n');c.style.pointerEvents='none';n.querySelector('.way').after(c);c.animate({opacity:[1,0]},ease).onfinish=()=>c.remove()})}
+// the road to the open resort, drawn from the city to its pin; resolves when the line has arrived
+const MK=600/((16.3-5.3)*0.7),MX=b=>(b-5.3)*0.7*MK,MY=a=>(48.2-a)*MK,WAY={};
+async function wayPts(c,id){const q=await j('route.json'),v=(c[0]==='Home'?st.home.v:q.via[c[0]])?.[id]||[]; // v: hubs that keep the line off passes shut in winter
+  const d=await j(`https://router.project-osrm.org/route/v1/driving/${[[c[1],c[2]],...v.map(k=>q.p[k]),q.p[q.hubs+q.ids.indexOf(id)]].map(p=>p[1]+','+p[0]).join(';')}?overview=simplified&geometries=geojson&continue_straight=false`);
+  return d.routes[0].geometry.coordinates.map(([b,a])=>[MX(b),MY(a)])}
+async function road(go){
+  const id=opnD,g=$('detail').querySelector?.('.way'),dot=id&&$('detail').querySelector(`.dot[data-n][data-r="${id}"]`);if(!g)return;
+  [...g.children].forEach(x=>calm()?x.remove():x.animate({opacity:[1,0]},ease).onfinish=()=>x.remove());if(!dot)return;
+  const c=C.find(x=>x[0]===st.city)||C[0],k=c+id;if(go&&WAY[k]?.length===0)delete WAY[k]; // a tap tries again after a failure
+  let p=WAY[k]??=wayPts(c,id).catch(()=>[]);if(p.then){go=true;p=WAY[k]=await p;if(opnD!==id||!g.isConnected||g.lastElementChild?.dataset.k===k)return}
+  if(!p.length)return;
+  const d='M'+[[MX(c[2]),MY(c[1])],...p,dot.dataset.p.split(',').map(Number)].map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L'),z=g.dataset.z;
+  g.insertAdjacentHTML('beforeend',[['bg',4],['acc',2]].map(([v,w])=>`<path data-k="${esc(k)}" d="${d}" pathLength="1" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke:var(--${v});stroke-width:${(w*z).toFixed(1)}"/>`).join(''));
+  if(go&&!calm())await Promise.all([...g.children].slice(-2).map(x=>x.animate({strokeDasharray:['1 1','1 1'],strokeDashoffset:[1,0]},{duration:1100,easing:ease.easing}).finished)).catch(()=>{});
+}
 function map(rs,all=rs){
-  const c=C.find(x=>x[0]===st.city)||C[0],y0=48.2,x0=5.3,K=600/((16.3-x0)*0.7),H=Math.round((y0-43.6)*K);
-  const X=b=>(b-x0)*0.7*K,Y=a=>(y0-a)*K;
+  const c=C.find(x=>x[0]===st.city)||C[0],X=MX,Y=MY,H=Math.round(Y(43.6));
   // zoom to the top 10 and the city: padded box, map's aspect, at most 2x (the relief image is 1200 px wide)
   const P=[...rs.map(x=>[X(x.r.lon),Y(x.r.lat)]),[X(c[2]),Y(c[1])]],xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);
   const w=Math.min(600,Math.max(300,Math.max(...xs)-Math.min(...xs)+70,(Math.max(...ys)-Math.min(...ys)+70)*600/H)),h=w*H/600,z=w/600*Math.max(1,560/Math.min(560,innerWidth-48)); /* pins ~22px on screen even on a phone: big enough to tap */
@@ -401,7 +432,7 @@ function map(rs,all=rs){
 <mask id="hm" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="${H}"><image href="snow.jpg" width="600" height="${H}" preserveAspectRatio="none"/></mask></defs>
 <image href="img/map${dk()}.jpg" width="600" height="${H}" preserveAspectRatio="none"/>
 <g class="sg" mask="url(#hm)">${all.map(x=>`<circle cx="${X(x.r.lon).toFixed(1)}" cy="${Y(x.r.lat).toFixed(1)}" r="50" fill="url(#sn)" opacity="${Math.min(1,Math.max(0,(x.s.v-20)/55)).toFixed(2)}"/>`).join('')}</g>
-<g class="rch">${reach(X,Y,c,z,f,[vx,vy,w,h])}</g><g class="ld">${lead}</g>${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:var(--ink);stroke:var(--bg);stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:var(--ink);font-size:${f(13)}px;font-weight:700;stroke:var(--bg);stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
+<g class="rch">${reach(X,Y,c,z,f,[vx,vy,w,h])}</g><g class="ld">${lead}</g><g class="way" data-z="${z.toFixed(3)}" pointer-events="none"></g>${rs.map(dot).reverse().join('')}<rect x="${f(X(c[2])/z-6)}" y="${f(Y(c[1])/z-6)}" width="${f(12)}" height="${f(12)}" style="fill:var(--ink);stroke:var(--bg);stroke-width:${f(1.5)}"/><text x="${f(X(c[2])/z+9)}" y="${f(Y(c[1])/z+5)}" style="fill:var(--ink);font-size:${f(13)}px;font-weight:700;stroke:var(--bg);stroke-width:${f(3)}px;paint-order:stroke">${esc(c[0])}</text></svg>`;
 }
 // scorecard: 5 taps per row, left = worst
 const SC=[['rate','Overall',['Bad','Meh','OK','Good','Epic']],['snow','Snow',['Icy','Hard','Slushy','Groomed','Powder']],['vis','Visibility',['Whiteout','Fog','Flat','Good','Bluebird']],['crowd','Crowds',['Packed','Busy','Normal','Quiet','Empty']]];
@@ -432,7 +463,17 @@ function renderTable(T){
 /* ---------- controls ---------- */
 const hrs=h=>fmtH(h).replace(/(\d+)h(\d*)/,(_,a,b)=>`${a} hour${a==1?'':'s'}${b?` ${+b} minutes`:''}`); // spoken drive time
 function applySettings(){$('onlyfav').checked=!!st.onlyFav;$('city').value=st.city;$('max').value=st.max;$('maxv').textContent=fmtH(st.max);$('max').ariaValueText=hrs(st.max)}
-$('city').addEventListener('change',e=>{st.city=e.target.value;save();grow(render)});
+$('city').addEventListener('change',e=>{if(e.target.value==='+'){e.target.value=st.city;$('adrm').textContent='';$('adrl').innerHTML='';$('adr').showModal();return}st.city=e.target.value;save();grow(render)});
+$('adrx').addEventListener('click',()=>$('adr').close());
+let found=[];
+$('adrf').addEventListener('submit',async e=>{e.preventDefault();const m=$('adrm');m.textContent='Searching…';$('adrl').innerHTML='';
+  try{const d=await j('https://photon.komoot.io/api/?limit=10&bbox=5.3,43.5,14.5,48.2&layer=house&layer=street&layer=locality&layer=district&layer=city&q='+encodeURIComponent($('adrq').value.trim()));
+    found=[...new Map(d.features.map(({properties:p,geometry:{coordinates:[lo,la]}})=>[[p.street?p.street+(p.housenumber?' '+p.housenumber:''):p.name,p.city||p.county].filter((x,i,a)=>x&&a.indexOf(x)===i).join(', '),{la,lo}]))].map(([n,x])=>({n,...x})).filter(x=>x.n).slice(0,5);
+    m.textContent=found.length?'Tap the right one. Not here? Add the postcode.':'Nothing found. Try the street and the town.';
+    $('adrl').innerHTML=found.map((x,i)=>`<button type="button" data-i="${i}">${esc(x.n)}</button>`).join('')}catch(e){m.textContent='The address search did not answer. Try again in a minute.'}});
+$('adrl').addEventListener('click',async e=>{const x=found[e.target.dataset.i];if(!x)return;const m=$('adrm');m.textContent='Working out the drive times…';
+  try{const v={};st.home={...x,t:await trips(x.la,x.lo,v),v};st.city='Home';save();useHome();$('city').value='Home';$('adr').close();if(scrollY<5)mini(false);grow(render)}
+  catch(e){m.textContent=e.message==='road'?'No road near that place.':'The drive time service did not answer. Try again in a minute.'}});
 let rq=0;$('max').addEventListener('input',e=>{st.max=+e.target.value;applySettings();clearTimeout(rq);rq=setTimeout(()=>{save();grow(render)},120)}); // redraw once the drag pauses: a full render per frame drops frames on phones
 document.addEventListener('click',e=>{const h=e.target.closest('[data-h]')?.dataset.h;if(h){e.preventDefault();$('max').value=h;$('max').dispatchEvent(new Event('input'))}});
 // tap a map number or a list entry: both light up; from the map, scroll to the entry
@@ -457,7 +498,8 @@ const UNF=160;let sy0=0,snap; // folded view: the first entry is a soft stop; a 
 addEventListener('scroll',()=>{const up=scrollY<sy0;sy0=scrollY;if(performance.now()<hold)return;mini(hdr.classList.contains('mini')?!up||scrollY>Math.max(4,FOLD-UNF):scrollY>FOLD-4) /* folded stays folded until you scroll back up to the top (or tap the logo) *//* hysteresis: an iOS momentum stop at the edge can't flap; shrink once the header reaches the top */;
 clearTimeout(snap);snap=setTimeout(()=>{if(hdr.classList.contains('mini')&&scrollY<FOLD-2&&scrollY>FOLD-UNF)scrollTo({top:FOLD,behavior:calm()?'auto':'smooth'})},180) /* settles after momentum ends */;
 },{passive:true});
-$('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button:not(.nm)')&&e.target.closest('li[data-n],g[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');clearTimeout(go1);const cl=()=>d.querySelectorAll('.hl').forEach(x=>{x.classList.remove('hl');x.querySelector('.nm')?.setAttribute('aria-expanded',false)});opnD=null;if(on)return smooth(d,cl);const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);opnD=li.dataset.r;smooth(d,()=>{cl();li.classList.add('hl')});li.querySelector('.nm').setAttribute('aria-expanded',true);g.classList.add('hl');g.parentNode.appendChild(g);mini(true);go1=setTimeout(()=>li.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'}),calm()?0:Math.max(ease.duration,hold-performance.now()))/* map or list: the open card settles just under the panel title, after the cards finish moving, or the two fight */});
+$('detail').addEventListener('click',e=>{const t=!e.target.closest('a,button:not(.nm)')&&e.target.closest('li[data-n],g[data-n]');if(!t)return;const d=$('detail'),on=t.classList.contains('hl');clearTimeout(go1);const cl=()=>d.querySelectorAll('.hl').forEach(x=>{x.classList.remove('hl');x.querySelector('.nm')?.setAttribute('aria-expanded',false)});opnD=null;if(on){road();return smooth(d,cl)}const li=d.querySelector(`li[data-n="${t.dataset.n}"]`),g=d.querySelector(`.dot[data-n="${t.dataset.n}"]`);opnD=li.dataset.r;smooth(d,()=>{cl();li.classList.add('hl')});li.querySelector('.nm').setAttribute('aria-expanded',true);g.classList.add('hl');g.parentNode.appendChild(g);const drawn=road(true),y=scrollY,go=()=>{mini(true);go1=setTimeout(()=>li.scrollIntoView({behavior:calm()?'auto':'smooth',block:'start'}),calm()?0:Math.max(ease.duration,hold-performance.now()))}/* map or list: the open card settles just under the panel title, after the cards finish moving, or the two fight */;
+  if(t!==g||calm()||getComputedStyle(d.querySelector('.map')).position==='sticky')return go();const id=opnD;let once=()=>{once=()=>{};if(opnD===id&&li.isConnected&&Math.abs(scrollY-y)<5)go()};drawn.then(()=>once());go1=setTimeout(()=>once(),2500)/* phone: the map is above the list, so watch the road arrive before going down to the card */});
 $('cal').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=+b.dataset.o;selD=D.days[today()+sel];opnD=null;grow(render);{const d=$('cal').querySelector(`.day[data-o="${sel}"]`)?.getBoundingClientRect(),sc=$('cal').parentNode,c=sc.getBoundingClientRect();if(d)sc.scrollBy({left:d.left<c.left?d.left-c.left:d.right>c.right?d.right-c.right:0,behavior:calm()?'auto':'smooth'})} /* strip only: scrollIntoView would also move the page under the pinned header */}});
 document.addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f)toggleFav(f.dataset.f);
   const rk=e.target.closest('[data-k]');if(rk){$('rsm').textContent='';dr[rk.dataset.k]=+rk.dataset.v;renderRates()}
@@ -560,8 +602,8 @@ st.out??=(st.rates||[]).slice(); // first run also sends ratings made before syn
 if(!st.fv){st.fv=1;st.out.push(...st.favs.map(f=>({fav:f,on:1})))}sync(); // and favourites made before they synced
 (async()=>{
   try{[R,C,DR,L]=await Promise.all([j('resorts.json'),j('cities.json'),j('drive.json').catch(()=>({})),j('lifts.json').catch(()=>({}))])}catch(e){$('status').textContent='Could not load the resort list.';return}
+  if(!st.home?.t)delete st.home;useHome();
   if(!C.some(c=>c[0]===st.city))st.city=C[0][0];
-  $('city').innerHTML=C.map(c=>`<option>${esc(c[0])}</option>`).join('');
   $('card').innerHTML='<p>Tap what fits, skip what you don\'t know.</p>'+SC.map(([k,t,o])=>`<div class="rrow" role="group" aria-label="${t}"><b>${t}</b><span>${o.map((l,i)=>`<button class="rb" data-k="${k}" data-v="${i+1}" aria-pressed="false">${lvl(i)}<small>${l}</small></button>`).join('')}</span></div>`).join('')+'<button id="rsend" class="send" aria-disabled="true">Save</button><span id="rsm" class="vh" role="status"></span>';
   $('rday').addEventListener('change',()=>{const c=(st.rates||[]).find(x=>x.d===rds());if(c){rt=true;$('rres').value=c.id}dr={};renderRates()});$('rres').addEventListener('change',()=>{rt=true;dr={};renderRates()});
   $('rres').innerHTML=[...R].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<option value="${esc(r.id)}">${esc(r.name)}</option>`).join('');

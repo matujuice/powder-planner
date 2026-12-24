@@ -1,13 +1,14 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,merge,why,crowd,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,trips,merge,why,crowd,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
+let osrm;
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{setProperty(k,v){this[k]=v}},dataset:{},parentNode:{style:{}},addEventListener(){},cloneNode(){return this}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
-   fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
+   fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('osrm'))return{ok:true,json:async()=>osrm(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
 }
 const days=n=>Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,n+i)).toISOString().slice(0,10));
@@ -44,6 +45,13 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,50); // report 30 overnight and 0 before; the forecast's 10 + 10 is higher than those zeros
   // size: a 10 km resort (~2 lifts) scores 60% of a 150 km one on a storm day, and loses more after dry days
   {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,43);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.6);}
+  // typed address: from Monza's own spot, with OSRM's answer faked, the sum gives drive.json's Monza times back; a road over a shut pass goes round by a hub
+  {const q=file('route.json'),nh=q.hubs,nr=q.ids.length,fake=f=>{let o=0;return u=>{const n=u.split('/').pop().split(';').length-1,a=Array.from({length:n},(_,k)=>f(o+k));o+=n;return{sources:[{distance:5}],durations:[[0,...a]]}}};
+   const l=q.ids.indexOf('limone'),f=q.ids.indexOf('foppolo'),sm=q.pass.findIndex((p,k)=>Math.abs(q.p[nh+nr+k][0]-46.0475)<1e-6),x=q.pass[sm][nh+f];
+   osrm=fake(i=>i<nh?1e6:i<nh+nr?6000:1e6);assert.ok(Math.abs((await r.X.trips(...q.at.Monza)).limone-6000*q.fix[l].Monza)<20);
+   osrm=fake(i=>i<nh?3000:i===nh+f?x:i===nh+nr+sm?0:1e6);const got=(await r.X.trips(...q.at.Monza)).foppolo/q.fix[f].Monza,via=Math.min(...q.hub.map((h,k)=>q.pass[sm][k]<3060?1e9:3000+h[f]));assert.ok(x+600<via&&Math.abs(got-via)<20);
+   {osrm=fake(i=>i<nh?3000:i===nh+f?x:i===nh+nr+sm?0:1e6);const v={};await r.X.trips(...q.at.Monza,v);assert.ok(v.foppolo?.length&&v.foppolo.every(k=>k<nh))}
+   osrm=()=>({sources:[{distance:9000}],durations:[[0]]});await assert.rejects(r.X.trips(40,5),/road/);}
   // drive further: only one resort just past the 3h range got snow -> hint names it; map drawn, at most 10 ranked
   {const f=wx(days(17),'2026-12-20T17:30:00Z');for(const id in f.weather)f.weather[id].snow=Array(10).fill(0);
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
