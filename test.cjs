@@ -1,12 +1,12 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,okRow,list(k){st.max=5;renderTable(k);return[...$("tb").innerHTML.matchAll(/<li[^>]*data-id="([^"]+)"/g)].map(m=>m[1])},pins(rs,k){MV=null;map(rs);MV=k>1?inBox({x:BX.x,y:BX.y,w:BX.w/k}):null;const h=map(rs);MV=null;return{h,at:rs.map(x=>[MX(x.r.lon),MY(x.r.lat)])}},get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
-let osrm;
+let osrm,J=0;
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{setProperty(k,v){this[k]=v}},dataset:{},parentNode:{style:{}},addEventListener(){},cloneNode(){return this}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
-  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,querySelector:()=>null,addEventListener(){},querySelectorAll:()=>[]},
+  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,setInterval(){},AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,querySelector:()=>null,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('osrm'))return{ok:true,json:async()=>osrm(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
@@ -94,5 +94,14 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:rp(100,0)});assert.equal(r.X.score(r.X.R[0],3).v,71); // a reported 0 does not erase forecast snow
   {const c=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(c.weather.limone,{snow:Array(10).fill(0),sun:Array(10).fill(7),gust:Array(10).fill(80)});const q=await run({cache:c,now});assert.equal(q.X.why(q.X.score(q.X.R[0],3))[0],'Gusts 80 km/h');assert.equal(q.X.score(q.X.R.find(x=>x.shut),3),null);
    c.weather.limone.gust.fill(20);const z=await run({cache:c,now,lifts:rp(20,0)});assert.equal(z.X.score(z.X.R[0],3).v,45);assert.equal(z.X.why(z.X.score(z.X.R[0],3))[0],'Sunny groomers');} // calm sunny day, thin base: still 45, Good
+  // map zoom: pins never cover each other, drift without jumping, and end on their true spots
+  for(let g=0;g<r.X.R.length;g+=10){const rs=r.X.R.slice(g,g+10).map((r,n)=>({r,n,s:{v:50}}));let was,first,gap;
+   for(let k=1;k<=12;k*=1.02){const{h,at}=r.X.pins(rs,k),z=+h.match(/viewBox="\S+ \S+ (\S+)/)[1]/600*(560/327),p=[...h.matchAll(/data-p="([^,]+),([^"]+)"/g)].map(m=>[+m[1],+m[2]]).reverse();assert.equal(p.length,rs.length);
+    p.forEach((a,i)=>p.forEach((b,j)=>j>i&&assert.ok(Math.max(Math.abs(a[0]-b[0]),Math.abs(a[1]-b[1]))>22*z,`pins ${i} ${j} overlap at ${k}`)));
+    gap=p.reduce((s,a,i)=>s+Math.hypot(a[0]-at[i][0],a[1]-at[i][1]),0);first??=gap;if(was)p.forEach((a,i)=>{const d=Math.hypot(a[0]-was[i][0],a[1]-was[i][1])/z;J=Math.max(J,d)});was=p}
+   assert.ok(gap<=first*.05+.1,`group ${g}: ${first} -> ${gap}`)}
+  assert.ok(r.X.okRow({d:'2026-12-20',id:'limone',crowd:3})&&!r.X.okRow({d:'x',id:'limone'})&&!r.X.okRow({d:'2026-12-20',id:'limone',crowd:'a'})&&!r.X.okRow(null)); // a broken synced row must not break the page
+  {const q=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now}),l=q.X.list(3),top=q.X.scored(3,5).map(x=>x.r.id);assert.ok(l.length>20);assert.deepEqual(l.slice(0,10),top.slice(0,10))} // ties: same rank in All resorts as in Top resorts
+  assert.ok(J<5,`a pin jumps ${J}px in one 2% step`);
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});

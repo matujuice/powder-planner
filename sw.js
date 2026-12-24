@@ -1,7 +1,7 @@
-// Page and data: network first, saved copy if offline or slower than 4 s. Fonts and images: saved copy, fetched once on a miss (a new CACHE refreshes them).
-const CACHE = 'bluebird-59';
+// Page and data: network first, saved copy if offline or slow (page 4 s, data 1.5 s). Fonts and images: saved copy, fetched once on a miss (a new CACHE refreshes them).
+const CACHE = 'bluebird-60';
 self.addEventListener('install', e => (self.skipWaiting(), e.waitUntil(
-  caches.open(CACHE).then(c => c.addAll(['./', 'resorts.json', 'cities.json', 'drive.json', 'lifts.json', 'fonts/anton.woff2', 'fonts/intertight.woff2'])))));
+  caches.open(CACHE).then(c => c.addAll(['./', 'resorts.json', 'cities.json', 'drive.json', 'lifts.json', 'route.json', 'img/map.jpg', 'img/map-d.jpg', 'fonts/anton.woff2', 'fonts/intertight.woff2'])))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()))); // drop old caches, take over open tabs
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
@@ -9,7 +9,7 @@ self.addEventListener('fetch', e => {
   const net = () => caches.open(CACHE).then(c => fetch(e.request).then(r => { if (r.ok) c.put(e.request, r.clone()); return r; }));
   if (e.request.mode === 'navigate' || u.pathname.endsWith('.json')) {
     const n = net(); e.waitUntil(n.catch(() => {})); // called during dispatch: older WebKit throws if it comes after an await
-    e.respondWith(Promise.race([n.then(r => r.ok ? r : Promise.reject()), new Promise((_, no) => setTimeout(no, 4000))])
+    e.respondWith(Promise.race([n.then(r => r.ok ? r : Promise.reject()), new Promise((_, no) => setTimeout(no, e.request.mode === 'navigate' ? 4000 : 1500))])
       .catch(() => caches.match(e.request, { ignoreSearch: e.request.mode === 'navigate' }).then(hit => hit || n))); // weak signal or 5xx: saved copy; nothing saved: wait for the network
   } else e.respondWith(caches.match(e.request).then(hit => hit || net()));
 });
