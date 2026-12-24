@@ -1,12 +1,12 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,trips,merge,why,crowd,get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace(/\}\s*$/,'')+'\n;globalThis.X={score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 let osrm;
 async function run({cache,net,now,lifts={},km=150,pp}){
   const els={},el=i=>els[i]??={innerHTML:'',textContent:'',value:'',checked:false,style:{setProperty(k,v){this[k]=v}},dataset:{},parentNode:{style:{}},addEventListener(){},cloneNode(){return this}},store={...(cache?{'pp-wx':JSON.stringify(cache)}:{}),...(pp?{pp:JSON.stringify(pp)}:{})};let calls=0;
   class DT extends Date{constructor(...a){a.length?super(...a):super(now)}static now(){return +new Date(now)}}
-  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,addEventListener(){},querySelectorAll:()=>[]},
+  const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,querySelector:()=>null,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,km:i?x.km:km})):file(u)};if(u.includes('osrm'))return{ok:true,json:async()=>osrm(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
   vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
@@ -28,7 +28,8 @@ const now='2026-12-20T18:00:00Z';
   m.weather.limone.em=[0,0,0,1,0,0,0,0,0,0];m.weather.limone.es=[0,0,0,30,0,0,0,0,0,0];r=await run({cache:m,now});assert.ok(r.X.score(r.X.R[0],2).v<r.X.score(r.X.R[0],3).v);assert.equal(r.X.score(r.X.R[0],3).unsure,true); // big spread -> unsure
   m.weather.limone.em=Array(10).fill(null);r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,78); // no ensemble day: no damping
   const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<71); // rain yesterday: wet snow, older snow crusted
-  r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,4);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6);
+  r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,4);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,5);assert.doesNotMatch(r.els.cal.innerHTML,/>Today/);r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now:'2026-12-20T15:30:00Z'});assert.match(r.els.cal.innerHTML,/>Today/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6); // after 17:00 in Italy the week starts tomorrow
+  
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
   r=await run({now});assert.match(r.els.status.textContent,/Could not load/);
   r=await run({net:net(days(18)),now:'2026-12-20T23:30:00Z'});assert.equal(r.X.today(),3);
@@ -45,6 +46,12 @@ const now='2026-12-20T18:00:00Z';
   r=await run({net:net(days(17)),now,lifts:rp(100,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,50); // report 30 overnight and 0 before; the forecast's 10 + 10 is higher than those zeros
   // size: a 10 km resort (~2 lifts) scores 60% of a 150 km one on a storm day, and loses more after dry days
   {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,43);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.6);}
+  // get ready: leave time, lens by the light, skis by the snow, layers by the cold
+  {const b={sl:2000,h24:0,snowDay:0,powder:0,g:20,tr:[-6,-2],hr:[[.9,0,20,-6,0],[.9,0,20,-4,0],[.8,0,20,-2,0],[.8,0,20,-3,0]],av:2},f=(o,d={h:2.85},now=null)=>Object.fromEntries(r.X.ready({...b,...o},d,now).map(x=>[x[0],x[1]]));
+   assert.equal(JSON.stringify(f({})),JSON.stringify({clock:'Leave 05:35',coat:'Warm layer under the shell',gog:'Dark lens (S3)',ski:'Piste skis'}));
+   assert.equal(f({},{h:2.5}).clock,'Leave 06:00');assert.equal(f({},{h:2,est:1}).clock,'Leave about 06:30');assert.equal(f({},{h:2},9).clock,'Leave now');assert.equal(f({},{h:2},12).clock,undefined);
+   const p=f({powder:25,h24:20,sl:800,tr:[-14,-9],g:60,av:4,hr:[[0,3,60,-14,.6],[.1,2,60,-12,.5],[.9,0,20,-9,0],[.9,0,20,-9,0]]});assert.equal(p.ski,'Wide skis');assert.equal(p.gog,'Two lenses');assert.equal(p.car,'Snow on the road');assert.match(p.coat,/^Thick/);assert.ok(p.av);
+   assert.equal(f({rain:true,tr:[1,6]}).coat,'Waterproof shell');assert.equal(f({hr:null,tr:null}).gog,undefined)}
   // typed address: from Monza's own spot, with OSRM's answer faked, the sum gives drive.json's Monza times back; a road over a shut pass goes round by a hub
   {const q=file('route.json'),nh=q.hubs,nr=q.ids.length,fake=f=>{let o=0;return u=>{const n=u.split('/').pop().split(';').length-1,a=Array.from({length:n},(_,k)=>f(o+k));o+=n;return{sources:[{distance:5}],durations:[[0,...a]]}}};
    const l=q.ids.indexOf('limone'),f=q.ids.indexOf('foppolo'),sm=q.pass.findIndex((p,k)=>Math.abs(q.p[nh+nr+k][0]-46.0475)<1e-6),x=q.pass[sm][nh+f];
@@ -55,8 +62,8 @@ const now='2026-12-20T18:00:00Z';
   // drive further: only one resort just past the 3h range got snow -> hint names it; map drawn, at most 10 ranked
   {const f=wx(days(17),'2026-12-20T17:30:00Z');for(const id in f.weather)f.weather[id].snow=Array(10).fill(0);
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
-   f.weather[id].am=[0,0,0,30,0,0,0,0,0,0];q=await run({cache:f,now});const u=q.X.further(q.X.scored(3,4.25));
-   assert.equal(u.up.r.id,id);assert.match(q.els.max.style['--tr'],/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.detail.innerHTML,/<svg/);assert.ok((q.els.detail.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/>Score \d+ at ≈?\dh/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
+   f.weather[id].am=[0,0,0,0,30,0,0,0,0,0];q=await run({cache:f,now});const u=q.X.further(q.X.scored(4,4.25));
+   assert.equal(u.up.r.id,id);assert.match(q.els.max.style['--tr'],/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g4\) 96\.875%/);assert.match(q.els.dm.innerHTML,/<svg/);assert.ok((q.els.dl.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/>Score \d+ at ≈?\dh/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
   r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,55); // 10 cm base: 60% of the snow points only
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   {const z=Array(48).fill(0),c=Array(48).fill(100),sn=z.slice();for(let i=10;i<18;i++)sn[i]=2;const v=(h,e)=>r.X.split({snowfall:sn,cloud_cover_800hPa:c,...h},{top:2200,base:1600,elev:e}).fog;
