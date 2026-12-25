@@ -1,5 +1,5 @@
 // Page and data: network first, saved copy if offline or slow (page 4 s, data 1.5 s). Fonts and images: saved copy, fetched once on a miss (a new CACHE refreshes them).
-const CACHE = 'bluebird-61';
+const CACHE = 'bluebird-62';
 self.addEventListener('install', e => (self.skipWaiting(), e.waitUntil(
   caches.open(CACHE).then(c => c.addAll(['./', 'resorts.json', 'cities.json', 'drive.json', 'lifts.json', 'route.json', 'img/map.jpg', 'img/map-d.jpg', 'fonts/anton.woff2', 'fonts/intertight.woff2'])))));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim()))); // drop old caches, take over open tabs

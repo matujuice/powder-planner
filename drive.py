@@ -32,12 +32,16 @@ BASE = {
     "bormio": (46.4640, 10.3730), "folgarida": (46.3031, 10.8656), "folgaria": (45.9026, 11.1866),
     "lusia": (46.3769, 11.6593), "kronplatz": (46.7767, 11.9503), "bondone": (46.0389, 11.0660),
     "macugnaga": (45.9682, 7.9674),
+    # bottom station of the main lift (OpenSkiMap), checked 25 Dec 2026
+    "gressoney": (45.8579, 7.8120), "gressoney-sj": (45.7608, 7.8340), "crevacol": (45.8203, 7.1482),
+    "colere": (45.9766, 10.0738), "solda": (46.5159, 10.5952), "schoeneben": (46.8217, 10.5088),
+    "merano2000": (46.6711, 11.2101), "plose": (46.6981, 11.6830), "cermis": (46.2832, 11.4716),
+    "siusi": (46.5402, 11.5637),
 }
 # google.json: minutes read off Google Maps by hand. Google / OSRM per resort corrects OSRM from anywhere,
-# the nearer of the two cities counting more. BUSY: those minutes are for a quiet road; Google's typical range
-# for Saturday 9 January 06:30 (middle of the range, 28 routes) is 12% longer.
-# Checked on 12 other routes: mean error about 5 min.
-BUSY = 1.12
+# the nearer of the two cities counting more. Torino is left out where only a reading with traffic exists (Brenner motorway side).
+# Those minutes are for a road without traffic, and Luca wants them shown as they are (25 Dec 2026): nothing added.
+# Checked on 18 other routes: mean error about 5 min, worst 10.
 
 
 def km(a, b):  # same as hav() in index.html
@@ -85,7 +89,7 @@ def main():
     vias = lambda c: {r: v for r, (_, p) in best[c].items() if (v := [[*HUBS].index(h) for h in p if h != c])}
     raw = {c: {r: s for r, (s, _) in m.items()} for c, m in best.items()}
     google = load("google.json")
-    fix = {r: {g: round(BUSY * m[r] * 60 / raw[g][r], 3) for g, m in google.items() if r in m} for r in resorts}
+    fix = {r: {g: round(m[r] * 60 / raw[g][r], 3) for g, m in google.items() if r in m} for r in resorts}
 
     def factor(at, r):
         w = {g: (km(at, cities[g]) + 1) ** -2 for g in fix[r]}
