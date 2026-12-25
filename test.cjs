@@ -1,6 +1,6 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace('WAIT=3e3','WAIT=0').replace(/\}\s*$/,'')+'\n;globalThis.X={size,fix,score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,okRow,list(k){st.max=5;renderTable(k);return[...$("tb").innerHTML.matchAll(/<li[^>]*data-id="([^"]+)"/g)].map(m=>m[1])},pins(rs,k){MV=null;map(rs);MV=k>1?inBox({x:BX.x,y:BX.y,w:BX.w/k}):null;const h=map(rs);MV=null;return{h,at:rs.map(x=>[MX(x.r.lon),MY(x.r.lat)])}},get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace('WAIT=3e3','WAIT=0').replace(/\}\s*$/,'')+'\n;globalThis.X={size,six,score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,okRow,list(k){st.max=5;renderTable(k);return[...$("tb").innerHTML.matchAll(/<li[^>]*data-id="([^"]+)"/g)].map(m=>m[1])},pins(rs,k){MV=null;map(rs);MV=k>1?inBox({x:BX.x,y:BX.y,w:BX.w/k}):null;const h=map(rs);MV=null;return{h,at:rs.map(x=>[MX(x.r.lon),MY(x.r.lat)])}},get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 let osrm,J=0;
 async function run({cache,net,now,lifts={},km=150,pp}){
@@ -9,25 +9,25 @@ async function run({cache,net,now,lifts={},km=150,pp}){
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,setInterval(){},AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,querySelector:()=>null,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,...(i?{}:{km,lf:km/4})})):file(u)};if(u.includes('osrm'))return{ok:true,json:async()=>osrm(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
-  vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,60));return{X:ctx.X,els,calls};
+  vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,200));return{X:ctx.X,els,calls};
 }
 const days=n=>Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,n+i)).toISOString().slice(0,10));
 const net=(d)=>({daily:{time:d,snowfall_sum:[10,10,10,4,0,0,0,0,0,0],sunshine_duration:Array(10).fill(7*3600/2),wind_gusts_10m_max:Array(10).fill(50)}});
 const wx=(d,at)=>({at:+new Date(at),days:d,weather:Object.fromEntries(file('resorts.json').map(r=>[r.id,{snow:[10,10,10,4,0,0,0,0,0,0],sun:Array(10).fill(3.5),gust:Array(10).fill(50)}])),av:{}});
 const now='2026-12-20T18:00:00Z';
 (async()=>{
-  let r=await run({net:net(days(17)),now}); // powder 10+0.8*10+0.64*10+0.5*4=26.4 -> 48.4, x0.8 with no base reported = 38.7, +15+7.5=61
-  assert.equal(r.X.score(r.X.R[0],3).v,61);assert.deepEqual(r.X.why(r.X.score(r.X.R[0],3)),['Powder day','30 cm in the 3 days before','Snowy and windy all day.']);assert.equal(r.X.why(r.X.score(r.X.R[0],3),[[4,4,0,20],[0,4,2,50]])[2],'Sunny morning, snowy and windy afternoon.');assert.equal(r.calls,5);{const m=r.X.merge([{d:'a',id:'x',rate:3},{fav:'x',on:1},{d:'a',id:'y',rate:5},{fav:'z',on:1},{fav:'x',on:0},{d:'b',id:'y',rate:2},{d:'b',id:'y',deleted:1}]);assert.deepEqual([JSON.stringify(m.rates),m.favs.join()],['[{"d":"a","id":"y","rate":5}]','z'])}assert.equal(r.X.fmtH(1.999),'2h');assert.equal(r.X.fmtH(2.25),'2h15');assert.ok(r.X.near(2.12)&&!r.X.near(2.13));
+  let r=await run({net:net(days(17)),now}); // a quarter more than the 10+10+10+4 forecast: over 30 cm = all 50 snow points, x0.8 with no base reported, x0.8 in half wind = 32, +12.5 sun +12.5 wind = 57
+  assert.equal(r.X.score(r.X.R[0],3).v,57);assert.deepEqual(r.X.why(r.X.score(r.X.R[0],3)),['Powder day','+5 cm falling while you ski','Snowy and windy all day.']);assert.equal(r.X.why(r.X.score(r.X.R[0],3),[[4,4,0,20],[0,4,2,50]])[2],'Sunny morning, snowy and windy afternoon.');assert.equal(r.calls,6);{const m=r.X.merge([{d:'a',id:'x',rate:3},{fav:'x',on:1},{d:'a',id:'y',rate:5},{fav:'z',on:1},{fav:'x',on:0},{d:'b',id:'y',rate:2},{d:'b',id:'y',deleted:1}]);assert.deepEqual([JSON.stringify(m.rates),m.favs.join()],['[{"d":"a","id":"y","rate":5}]','z'])}assert.equal(r.X.fmtH(1.999),'2h');assert.equal(r.X.fmtH(2.25),'2h15');assert.ok(r.X.near(2.12)&&!r.X.near(2.13));
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now});assert.equal(r.calls,0);
   r=await run({cache:{...wx(days(17),'2026-12-20T17:30:00Z'),av:undefined},now});assert.equal(r.calls,8); // saved before the avalanche data: fetch again
   const h=Array(48).fill(0);h[9]=1;h[10]=2;h[17]=4;h[18]=8;h[33]=16;h[34]=32;const rs={top:2000,base:1000,elev:1500};assert.deepEqual(r.X.split({snowfall:h},rs),{am:[1,30],lift:[6,32]}); // 9am cut and 17h cut
   {const tp=Array(48).fill(-5);tp[10]=-1;tp[11]=-3;const o=r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600),wind_gusts_10m:Array(48).fill(20),temperature_2m:tp},rs);assert.deepEqual(o.hr[0][0],[1,0,20,-3,0]);assert.deepEqual(o.tr[0],[-5,-1])} // 9-11 block: full sun, mean temp; 9-17 range
   const rn=Array(48).fill(0);rn[12]=10;rn[30]=10;const fl=Array(48).fill(1000);fl[30]=2000;const g=Array(48).fill(10);g[3]=90;g[12]=40;
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),rain:rn,freezing_level_height:fl,wind_gusts_10m:g},rs),{am:[0,9.1],lift:[7,0],rain:[0,10],rl:[[0,0],[10,0]],gust:[40,10],calm:[.97,1],hold:[0,0],sl:[700,700]}); // snow line 700: rain is snow; 1700: rain at mid, 30% of it snow on top; night gust ignored
-  const m=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(m.weather.limone,{am:[0,0,0,30,0,0,0,0,0,0],lift:[0,0,0,0,0,0,0,0,0,0]});r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,67); // 30cm overnight = full snow points: 55x0.8+15+7.5
+  const m=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(m.weather.limone,{am:[0,0,0,30,0,0,0,0,0,0],lift:[0,0,0,0,0,0,0,0,0,0]});r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,57); // 30cm overnight = full snow points
   m.weather.limone.em=[0,0,0,1,0,0,0,0,0,0];m.weather.limone.es=[0,0,0,30,0,0,0,0,0,0];r=await run({cache:m,now});assert.ok(r.X.score(r.X.R[0],2).v<r.X.score(r.X.R[0],3).v);assert.equal(r.X.score(r.X.R[0],3).unsure,true); // big spread -> unsure
-  m.weather.limone.em=Array(10).fill(null);r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,67); // no ensemble day: no damping
-  const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<61); // rain yesterday: wet snow, older snow crusted
+  m.weather.limone.em=Array(10).fill(null);r=await run({cache:m,now});assert.equal(r.X.score(r.X.R[0],3).v,57); // no ensemble day: no damping
+  const c=wx(days(17),'2026-12-20T17:30:00Z');c.weather.limone.rain=[0,0,5,0,0,0,0,0,0,0];r=await run({cache:c,now});assert.ok(r.X.score(r.X.R[0],3).v<57); // rain yesterday: wet snow, older snow crusted
   r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now});assert.equal(r.calls,8);assert.match(r.els.status.textContent,/saved data/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,5);assert.doesNotMatch(r.els.cal.innerHTML,/>Today/);r=await run({cache:wx(days(16),'2026-12-19T17:30:00Z'),now:'2026-12-20T15:30:00Z'});assert.match(r.els.cal.innerHTML,/>Today/);assert.equal((r.els.cal.innerHTML.match(/class="day /g)).length,6); // after 17:00 in Italy the week starts tomorrow
   
   r=await run({cache:wx(days(1),'2026-12-04T10:00:00Z'),now});assert.equal(r.els.cal.innerHTML,'');assert.match(r.els.status.textContent,/Could not load/);
@@ -41,15 +41,20 @@ const now='2026-12-20T18:00:00Z';
   assert.match((await run({net:net(days(17)),now,pp:{max:5},lifts:L([15,20,1,'2026-12-01'])})).els.tb.innerHTML,/15\/20/);assert.doesNotMatch((await run({net:net(days(17)),now,pp:{max:1}})).els.tb.innerHTML,/data-id="limone"/); // All resorts hides resorts past max drive
   // station snow replaces the forecast when close by and counts half when far; a thin base lowers the score
   const rp=(b,d24,good=1)=>L([15,20,'','2026-12-01',0,b],undefined,['2026-12-20T09:00',d24,d24,d24,b,1700,2,good,'X']);
-  r=await run({net:net(days(17)),now,lifts:rp(110,30)});assert.equal(r.X.score(r.X.R[0],3).v,78);assert.equal(r.X.score(r.X.R[0],3).storm,30); // 30 overnight and 0 before, whatever the forecast said
-  r=await run({net:net(days(17)),now,lifts:rp(110,30,0)});assert.equal(r.X.score(r.X.R[0],3).storm,30);assert.equal(r.X.score(r.X.R[0],3).h24,20); // (30+10)/2, then half of 10 twice
-  for(const[c,h]of[[[21,90,60],3],[[20,90,60],4],[[21,300,0],3]])assert.equal((q=>q.X.score(q.X.R[0],4).h24)(await run({net:net(days(17)),now,lifts:{...L([15,20,'','2026-12-01']),k:{r:{limone:c}}}})),h); // forecast corrected by the station's record after 21 days, by a quarter at most
+  r=await run({net:net(days(17)),now,lifts:rp(110,30)});assert.equal(r.X.score(r.X.R[0],3).v,65);assert.equal(r.X.score(r.X.R[0],3).storm,30); // 30 overnight and 0 before, whatever the forecast said
+  r=await run({net:net(days(17)),now,lifts:rp(110,30,0)});assert.equal(r.X.score(r.X.R[0],3).storm,33.75);assert.equal(r.X.score(r.X.R[0],3).h24,21.25); // (30+12.5)/2, then half of 12.5 twice
+  // near days: a quarter more than forecast; from 5 days out only 6 cm a day and what the ensemble confirms count in full, the rest a quarter; a station rise that no forecast saw hardly counts
+  {const at=async(d,em,k,s)=>{const c=wx(days(17),'2026-12-20T17:30:00Z'),o=c.weather.limone;o.snow=Array(10).fill(0);o.snow[d]=26;if(em)o.em=o.snow.map(x=>x&&em);const q=await run({cache:c,now,lifts:s?rp(110,s):{}});return q.X.score(q.X.R[0],k).h24};
+   assert.deepEqual([await at(4,0,5),await at(8,0,9),await at(8,16,9),await at(8,26,9),await at(6,0,3,5),await at(6,0,3,20)],[32.5,11,18.5,26,.75,8])}
+  // thaw, then a night below -5: hard in the morning; 8 degrees after noon: slush
+  {const tp=[...Array(24).fill(8),...Array(24).fill(-6)],o=r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(0),wind_gusts_10m:Array(48).fill(0),temperature_2m:tp},rs);assert.deepEqual([o.ice,o.slush],[[0,1],[1,0]]);
+   const c=wx(days(17),'2026-12-20T17:30:00Z'),v=async(p)=>{Object.assign(c.weather.limone,{snow:Array(10).fill(0),ice:[],slush:[]},p);const q=await run({cache:c,now});return q.X.score(q.X.R[0],3)},a=await v({}),b=await v({ice:[0,0,0,1]});assert.ok(b.v<a.v&&(await v({slush:[0,0,0,1]})).v<a.v);assert.match(r.X.why(b)[1],/icy in the morning/)}
   // today's open lifts count for size, tomorrow halfway, later all of them; links to other areas add up to half
   {const q=await run({net:net(days(17)),now,km:40,lifts:L([2,10,'','2026-12-01'])}),b=q.X.R[0];assert.deepEqual([3,4,5].map(k=>+q.X.size(b,k,2).toFixed(1)),[2,6,10]);b.km=400;assert.equal(q.X.size(b,5,2),15);assert.equal(q.X.size({id:'x',km:12,lf:3},5,null),3)}
   // today's wind: a stronger gust measured close by pulls the forecast up halfway, a far one or a weaker one does not
   {const w=async g=>{const q=await run({net:net(days(17)),now,lifts:{...L([15,20,'','2026-12-01']),g:{limone:g}}});return q.X.score(q.X.R[0],3).g};assert.equal(await w([90,1700,2,'X']),70);assert.equal(await w([90,1700,12,'X']),50);assert.equal(await w([20,1700,2,'X']),50)}
   // size: a 10 km resort (~2 lifts) scores 60% of a 150 km one on a storm day, and loses more after dry days
-  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,37);assert.ok(s.X.score(s.X.R[0],6).v/b.X.score(b.X.R[0],6).v<0.6);}
+  {const b=await run({net:net(days(17)),now}),s=await run({net:net(days(17)),now,km:10});assert.equal(s.X.score(s.X.R[0],3).v,34);assert.ok(s.X.score(s.X.R[0],5).v/b.X.score(b.X.R[0],5).v<0.6);}
   // get ready: leave time, lens by the light, skis by the snow, layers by the cold
   {const b={sl:2000,h24:0,snowDay:0,powder:0,g:20,tr:[-6,-2],hr:[[.9,0,20,-6,0],[.9,0,20,-4,0],[.8,0,20,-2,0],[.8,0,20,-3,0]],av:2},f=(o,d={h:2.85},now=null)=>Object.fromEntries(r.X.ready({...b,...o},d,now).map(x=>[x[0],x[1]]));
    assert.equal(JSON.stringify(f({})),JSON.stringify({clock:'Leave 05:35',coat:'Warm layer under the shell',gog:'Dark lens (S3)',ski:'Piste skis'}));
@@ -68,11 +73,11 @@ const now='2026-12-20T18:00:00Z';
    let q=await run({cache:f,now});const i=q.X.R.findIndex((x,i)=>{const h=q.X.drive(i).h;return h>3.3&&h<3.6}),id=q.X.R[i].id;
    f.weather[id].am=[0,0,0,0,30,0,0,0,0,0];q=await run({cache:f,now});const u=q.X.further(q.X.scored(4,4.25));
    assert.equal(u.up.r.id,id);assert.match(q.els.max.style['--tr'],/^linear-gradient\(to right,var\(--g1\) -3\.125%.*var\(--g3\) 96\.875%/);assert.match(q.els.dm.innerHTML,/<svg/);assert.ok((q.els.dl.innerHTML.match(/class="rk"/g)||[]).length<=10);assert.match(q.els.marks.innerHTML,/>Score \d+ at ≈?\dh/);assert.doesNotMatch(q.els.marks.innerHTML,/➕/);assert.doesNotMatch(q.els.cal.innerHTML,/➕/);}
-  r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,55); // 10 cm base: 60% of the snow points only
+  r=await run({net:net(days(17)),now,lifts:rp(10,30)});assert.equal(r.X.score(r.X.R[0],3).v,49); // 10 cm base: 60% of the snow points only
   assert.deepEqual(r.X.split({snowfall:Array(48).fill(0),sunshine_duration:Array(48).fill(3600)},r.X.R[0]).sun,[8,8]); // sun 9-17 only
   {const z=Array(48).fill(0),c=Array(48).fill(100),sn=z.slice();for(let i=10;i<18;i++)sn[i]=2;const v=(h,e)=>r.X.split({snowfall:sn,cloud_cover_800hPa:c,...h},{top:2200,base:1600,elev:e}).fog;
    assert.deepEqual(v({},1900),[1,0.49]); // in cloud all day: whiteout while snowing, thick fog after
-   assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[0.64,0.31]); // full cloud at every level: the model's sun is cut to a fifth
+   assert.deepEqual(v({sunshine_duration:Array(48).fill(3600)},1900),[1,0.49]); // full cloud at every level: no sun is left of the model's
    assert.equal(v({},1500),undefined);} // 1500 m reads 850 hPa, not sent here
   for(const[d,l]of Object.entries({'2026-12-04':'Quiet','2026-12-08':'Packed','2026-12-12':'Busy','2026-12-21':'Quiet','2026-12-24':'Busy','2026-12-26':'Packed','2027-01-06':'Packed','2027-01-07':'Normal','2027-02-05':'Normal','2027-02-10':'Busy','2027-02-15':'Normal','2027-03-29':'Busy','2027-03-30':'Quiet','2027-03-20':'Busy','2028-04-17':'Busy'}))assert.equal(r.X.crowd(d)[0],l,d); // Easter 28 Mar 2027, 16 Apr 2028
   for(const[d,sun,snowDay,l]of[['2026-12-12',7,0,'Busy'],['2026-12-12',4,0,'Normal'],['2026-12-12',7,3,'Normal'],['2026-12-27',2,5,'Busy'],['2026-12-23',2,5,'Busy'],['2026-12-15',2,5,'Empty'],['2027-01-12',2,5,'Quiet']])assert.equal(r.X.crowd(d,{sun,snowDay})[0],l,d+' sun '+sun); // grey or snowy: one level down
@@ -87,13 +92,16 @@ const now='2026-12-20T18:00:00Z';
    const dry={snow:g(0),am:g(0),lift:g(0),sun:g(7),gust:g(10)};assert.equal((await one({...dry,rain:g(9),rl:g([0,0])})).v,(await one({...dry,rain:g(0),rl:g([0,0])})).v); // rain only after 17: no effect
    assert.ok(Math.abs((await one({...dry,rl:g([.9,.9])})).v-(await one({...dry,rl:g([1.1,1.1])})).v)<=2); // no cliff at 1 mm
    const cold={am:[0,0,0,30,0,0,0,0,0,0],lift:g(0),tmax:g(0)};cold.tmax[2]=5;assert.ok((await one({...cold,amt:g(-8)})).v>(await one({...cold,amt:g(3)})).v); // cold powder after a warm afternoon stays powder
-   const fut={am:[0,0,0,0,0,30,0,0,0,0],lift:g(0),snow:[0,0,0,0,30,1,0,0,0,0],em:[0,0,0,0,3,1,0,0,0,0]};assert.ok((await one(fut,5)).h24<20);} // one wet run is averaged with the ensemble over the 9-to-9 window
+   const fut={am:[0,0,0,0,0,30,0,0,0,0],lift:g(0),snow:[0,0,0,0,30,1,0,0,0,0],em:[0,0,0,0,3,1,0,0,0,0]};assert.ok((await one(fut,5)).h24<23);} // one wet run is averaged with the ensemble over the 9-to-9 window
   r=await run({net:net(days(17)),now,lifts:L([0,20,1,'2026-12-01'])});assert.equal(r.X.score(r.X.R[0],3),null);assert.equal(r.X.score(r.X.R[0],4).lo,null); // 0 lifts today says nothing about tomorrow
+  {const H={snowfall:Array(264).fill(1),temperature_2m:Array(264).fill(-2)},q=n=>Object.fromEntries(['time','a','b','c','d'].slice(0,n+1).map((k,i)=>[k,i?Array(264).fill(i===4?null:2):[]])),go=(n,o={})=>{const a={hourly:{...H,...o},daily:{snowfall_sum:Array(11).fill(9)}};r.X.six(a,q(n));return a},near=(x,y)=>assert.ok(Math.abs(x-y)<1e-9,x+' '+y);
+   let a=go(4);near(a.hourly.snowfall[119],1.18);near(a.hourly.snowfall[120],1.36);near(a.daily.snowfall_sum[6],24*1.36); // 0.68 x 2 mm, half of it with the model's own up to tomorrow; a missing model is left out
+   near(go(3,{temperature_2m:Array(264).fill(1)}).hourly.snowfall[200],.68);near(go(3,{temperature_2m:Array(264).fill(3)}).hourly.snowfall[200],0);near(go(3,{temperature_2m:Array(264).fill(-10)}).hourly.snowfall[200],1.904);assert.equal(go(2).hourly.snowfall[200],1)} // half at 1 degree, rain at 3, light at -10; two models are too few
   assert.equal(r.els.lst.hidden,true);r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.els.lst.hidden,false);assert.match(r.els.lst.textContent,/Lift status unknown since 17 December/);
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now,pp:{rates:[null,{d:5,id:'livigno',rate:1}],out:{}}});assert.match(r.els.cal.innerHTML,/class="day /); // bad saved rows don't blank the page
   {const h=(...a)=>Array.from({length:24},(_,i)=>a[i-10]??10),sp=a=>r.X.split({snowfall:Array(24).fill(0),wind_gusts_10m:a},{top:2000,base:1000,elev:1650});assert.deepEqual(sp(h(80)).hold,[.13]);assert.deepEqual(sp(h(80,80,80,80,80,80,80,80)).hold,[1])} // one gusty hour is not a lost day, a full day is
   {const c=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(c.weather.limone,{snow:Array(10).fill(0),sun:Array(10).fill(7),gust:Array(10).fill(80)});const q=await run({cache:c,now});assert.equal(q.X.why(q.X.score(q.X.R[0],3))[0],'Gusts 80 km/h');assert.equal(q.X.score(q.X.R.find(x=>x.shut),3),null);
-   c.weather.limone.gust.fill(20);const z=await run({cache:c,now,lifts:rp(20,0)});assert.equal(z.X.score(z.X.R[0],3).v,45);assert.equal(z.X.why(z.X.score(z.X.R[0],3))[0],'Sunny groomers');} // calm sunny day, thin base: still 45, Good
+   c.weather.limone.gust.fill(20);const z=await run({cache:c,now,lifts:rp(20,0)});assert.equal(z.X.score(z.X.R[0],3).v,50);assert.equal(z.X.why(z.X.score(z.X.R[0],3))[0],'Sunny groomers');} // calm sunny day, thin base: still 50, Good
   // map zoom: pins never cover each other, drift without jumping, and end on their true spots
   for(let g=0;g<r.X.R.length;g+=10){const rs=r.X.R.slice(g,g+10).map((r,n)=>({r,n,s:{v:50}}));let was,first,gap;
    for(let k=1;k<=12;k*=1.02){const{h,at}=r.X.pins(rs,k),z=+h.match(/viewBox="\S+ \S+ (\S+)/)[1]/600*(560/327),p=[...h.matchAll(/data-p="([^,]+),([^"]+)"/g)].map(m=>[+m[1],+m[2]]).reverse();assert.equal(p.length,rs.length);

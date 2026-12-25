@@ -163,7 +163,7 @@ td.n{font-variant-numeric:tabular-nums}
   </section>
   <footer class="small mute">
     <p>Snow is in cm, about two thirds of the way up. Snow that already fell is measured at the nearest station; where that is over 15 km away or at another height, it counts half and the forecast the other half. Lifts and base come from the resort's latest report; some send none, then you see the natural snow at a station nearby. Drive times are without traffic, on roads open in winter (≈ = rough estimate).</p>
-    <p>Score: fresh snow gives up to 55 points, sun 30, calm wind 15, then less for each hour of gusts over about 60 km/h, fog, rain, warm or old snow, a thin or unreported base, or a small ski area (its own lifts; linked areas count a little). Resorts within 3 points are as good as each other. So a sunny day with no new snow tops out at 45, which counts as Good. New snow counts to 9:00 that day; snow after that counts half. Expected crowds are a guess from the date and the weather. Check the resort before you go.</p>
+    <p>Score: fresh snow gives up to 50 points, sun 25, calm wind 25, then less for wind on new snow, each hour of gusts over about 60 km/h, fog, rain, icy or slushy pistes, warm or old snow, a thin or unreported base, or a small ski area (its own lifts; linked areas count a little). Resorts within 3 points are as good as each other. So a sunny day with no new snow tops out at 50, which counts as Good. The snow forecast is the average of six weather models, corrected with two past winters at 51 stations: big falls forecast 5 days ahead or more mostly don't come, so they count less. New snow counts to 9:00 that day; snow after that counts half. Expected crowds are a guess from the date and the weather. Check the resort before you go.</p>
     <p id="sync">Your favourites and ratings are saved on this device and in an online sheet, under a random code and without your name. That sheet is not private: anyone with its link can read it, and deleting a rating hides it here without erasing it there. Your code: <code id="code"></code>. Write it down: an iPhone can erase what a site saved after a week without opening it. To share them with your other phone or computer, enter its code here: <input id="lnk" aria-label="Sync code from your other device" autocomplete="off" autocapitalize="off" spellcheck="false" size="14"> <button type="button" id="lnkb">Link</button> <span id="lnkm" role="status"></span></p>
     <p id="chk"></p>
     <p>Weather: <a href="https://open-meteo.com/">Open-Meteo</a> (CC BY 4.0). Lifts, runs and base: <a href="https://opendatahub.com/">Open Data Hub</a> (CC0), the resorts' own sites and <a href="https://liftradar.eu/">LiftRadar (liftradar.eu)</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <span id="lupd"></span>. Snow and wind stations: Provincia di Bolzano via Open Data Hub (CC0), <a href="https://www.meteotrentino.it/">Meteotrentino</a>, <a href="https://meteohub.agenziaitaliameteo.it/">MeteoHub, ItaliaMeteo</a> with the regions' networks, <a href="https://www.arpa.veneto.it/">ARPAV</a>, <a href="https://cf.regione.vda.it/">Centro Funzionale Valle d'Aosta</a>, <a href="https://www.slf.ch/">SLF</a>, <a href="https://avalanche.report/">LWD Tirol</a> (all CC BY 4.0), <a href="https://www.dati.lombardia.it/">ARPA Lombardia</a> (CC0), and wind from <a href="https://www.openwindmap.org/">OpenWindMap</a> contributors. Avalanche danger: <a href="https://avalanche.report/">avalanche.report</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) and the other regional services, for ground off the pistes. Drive times and roads: <a href="https://project-osrm.org/">OSRM</a>, corrected against Google Maps (Dec 2026, about 5 min off on average). Address search: <a href="https://photon.komoot.io/">Photon</a>, © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <span id="upd"></span></p>
@@ -244,9 +244,6 @@ function measured(id,d){
   return i<0||i>2||s[i+1]==null||b==null?null:[Math.max(0,s[i+1]-b),s[7]];
 }
 const depth=id=>rpt(id)?.[5]||null; // base at the top: the one figure every resort gives. 0 or empty = not reported
-// ponytail: learned on the plain forecast, applied to the damped one; hence the cap at a quarter
-// 21 checked days or more: how much more or less than forecast really falls at this resort's station
-const fix=id=>{const c=L.k?.r?.[id];return c?.[0]>=21&&c[1]+c[2]>=20?Math.min(Math.max((c[2]+30)/(c[1]+30),.75),1.3):1};
 // ski area on day k, counted in lifts: its own ones, plus up to half as many again if it links to others. Today the open ones, tomorrow halfway to all of them
 function size(r,k,lo){
   const T=today(),t=L.r?.[r.id]?.[1]||r.lf,own=lo==null||k>T+1?t:k>T?(lo+t)/2:lo;
@@ -260,27 +257,31 @@ function score(r,k){
   const nl=size(r,k,lo),ln=(a,b)=>Math.min(Math.max(Math.log(nl/a)/Math.log(b),0),1),big=0.6+0.4*ln(3,5),z=ln(2.5,15);
   // untracked powder: snow of the 3 days before fades by the days after it fell, plus half of the ski day's own snow
   const at=(a,d)=>w[a]?.[d]??0,busy=d=>{const t=D.days[d]||'',wd=new Date(t+'T12:00').getDay();return wd==0||wd==6||t.slice(5)>='12-24'||t.slice(5)<='01-06'};
-  // forecast snow is averaged with the ensemble median (fewer missed powder days than cutting down to it, Dec 2026 check); a 9am-to-9am window compares both its days, and snow already fallen is left alone
-  const T=today(),damp=(...ds)=>{const f=ds.reduce((t,d)=>t+sn(w,d),0);return f>1&&ds.every(d=>w.em?.[d]!=null)?(1+ds.reduce((t,d)=>t+w.em[d],0)/f)/2:1};
+  // from 5 days out (nearer too when the six models are missing) forecast snow is averaged with the ensemble median; a 9am-to-9am window compares both its days. Then what two winters taught (tools/backtest): a quarter more falls than the detailed model says,
+  // but from 5 days out big falls mostly don't come: over 6 cm a day only what the ensemble confirms counts in full, the rest a quarter. One correction for all: a resort's own did no better
+  const T=today(),damp=(...ds)=>{const f=ds.reduce((t,d)=>t+sn(w,d),0),a=ds.at(-1)-T,m=ds.every(d=>w.em?.[d]!=null)?ds.reduce((t,d)=>t+w.em[d],0):null;let x=f;if(f<=1)return a>4?1:1.25;if(m!=null&&a>=0&&(a>4||!w.six))x=(f+m)/2;if(a>4){const c=Math.min(f,Math.max(m??0,6*ds.length));x=Math.min(x,c+(f-c)/4)}return(a>4?1:1.25)*x/f};
   const up=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))); // 0 at a, 1 at b: ramps, so a tenth of a degree or mm never flips a score
   // warm or mixed snow is heavy, counts down to 60%: temperature while it fell when known, else the day's high
   const wet=(d,t)=>1-0.4*Math.max(t!=null?up(t,-1,1):up(at('tmax',d),0,2),up(at('rain',d),.5,3));
   // x = snow in the 24h to 9am of the day after d
-  const fx=fix(r.id);let powder=0,keep=1,storm=0,h24=null,rep=false;
-  for(let d=k-1;d>=k-3;d--){const m=measured(r.id,d+1),f=(w.am?w.am[d+1]*(d+1<T?1:damp(d,d+1)):sn(w,d)*damp(d))*(d+1>T?fx:1),x=!m?f:m[1]?m[0]:(m[0]+f)/2;rep||=!!m; // a station close by replaces the forecast, one further away counts half
+  let powder=0,keep=1,storm=0,h24=null,rep=false;
+  for(let d=k-1;d>=k-3;d--){const m=measured(r.id,d+1),f=w.am?w.am[d+1]*damp(d,d+1):sn(w,d)*damp(d),ms=m&&m[0]*(f>=.5?1:m[0]<8?.15:.4),x=!m?f:m[1]?ms:(ms+f)/2;rep||=!!m; // a station close by replaces the forecast, one further away counts half; a rise no forecast saw is mostly wind or noise (neighbours agree 1 time in 7)
     powder+=keep*x*wet(d,w.amt?.[d+1]);
     // next day back: storm day keeps 80% (tracks fill in), dry day 50-65% by size (35-50% weekend/holidays: crowds); warm, rain and wind eat more
     const dry=(busy(d)?0.35:0.5)+0.15*z;keep*=(dry+(0.8-dry)*up(x,3,7))*(1-0.4*up(at('tmax',d),1,3))*(1-0.7*up(at('rain',d),.5,3))*(1-0.25*up(at('gust',d),50,70));
     storm+=x;h24??=x}
   // snow during lift hours 9-17 counts half
   // rl = [rain midnight-17, rain 9-17]: the first spoils the snow, the second the day; rain after the lifts close spoils neither
-  const[r0,r1]=w.rl?.[k]??[at('rain',k),at('rain',k)],rain=r1>=1,dk=damp(k)*(k>=T?fx:1),lift=(w.lift?.[k]??sn(w,k))*dk,half=w.half?.[k]?.map(([a,b,c,...z])=>[a,b,c*dk,...z]);powder=powder*(1-0.4*up(at('tmax',k),2,4))*(1-0.6*up(r0,.5,3))+0.5*lift*wet(k);
-  const p=Math.min(powder/30,1),s=Math.min(w.sun[k]/7,1),g0=w.gust[k],gm=k===T&&fresh()&&ROME.format(new Date(L.at))===D.days[T]?L.g?.[r.id]:null,near=gm&&gm[2]<=8&&Math.abs(gm[1]-r.elev)<=300;
+  const[r0,r1]=w.rl?.[k]??[at('rain',k),at('rain',k)],rain=r1>=1,dk=damp(k),lift=(w.lift?.[k]??sn(w,k))*dk,half=w.half?.[k]?.map(([a,b,c,...z])=>[a,b,c*dk,...z]);powder=powder*(1-0.4*up(at('tmax',k),2,4))*(1-0.6*up(r0,.5,3))+0.5*lift*wet(k);
+  const p=Math.min(powder/30,1)**1.25,s=Math.min(w.sun[k]/7,1),g0=w.gust[k],gm=k===T&&fresh()&&ROME.format(new Date(L.at))===D.days[T]?L.g?.[r.id]:null,near=gm&&gm[2]<=8&&Math.abs(gm[1]-r.elev)<=300;
   const g=near&&gm[0]>g0?(g0+gm[0])/2:g0,dg=g-g0; // stronger wind already measured near the lifts today: halfway up to it
   const wind=w.calm?.[k]==null?1-up(g,30,70):Math.max(0,w.calm[k]-dg/40),dp=depth(r.id),fog=w.fog?.[k]??null;
+  // hard in the morning after a thaw or rain and a freeze, soft in the afternoon warmth; 8 cm of fresh snow hides the first
+  const ice=(w.ice?.[k]??0)*(1-up(h24,2,8)),slush=(w.slush?.[k]??0)*({12:.4,'01':.4,'02':.7}[D.days[k].slice(5,7)]??1); // the low sun of midwinter softens little
+  // 50 snow, 25 sun, 25 wind, as chosen; the rest leans on 30 choices between pairs of days (tools/taste.py, Dec 2026): wind spoils new snow more than a sunny day
   // thin base: 30 cm or less at the top keeps 60% of the snow points, full from 110 cm, not reported 80%; then resort size
-  const v=100*(0.55*p*(dp==null?.8:0.6+0.4*up(dp,30,110))+0.3*s+0.15*wind)*(1-0.3*up(r1,.5,3))*(1-0.7*Math.max(w.hold?.[k]??0,w.hold?.[k]==null||dg?up(g,60,88):0))/* wind stops lifts at about 60: 30% left when it blows all day */*(1-0.85*(fog??0))/* all-day whiteout keeps 15%: you can't ski what you can't see */*big;
-  return{v:Math.round(Math.min(v,100)),powder,storm,h24,sun:w.sun[k],g,snowDay:lift,rep,rain,half,unsure:w.es?k>=T&&[k-1,k].some(d=>d>=T&&(w.es[d]>15||w.em?.[d]!=null&&Math.abs(sn(w,d)-w.em[d])>10)):null,lo,lt:L.r?.[r.id]?.[1],same:same(r.id),dp,nat:dp==null&&L.s?.[r.id]?.[7]&&L.s[r.id][4]!=null&&L.s[r.id][0].slice(0,10)>=D.days[T-1]?L.s[r.id]:null,fog,hr:w.hr?.[k]?.map(([a,b,...z])=>[a,b*dk,...z]),tr:w.tr?.[k],sl:w.sl?.[k],av:D.av?.[D.days[k]]?.[r.id]??null,avh:D.av?.[D.days[k]]?.[r.id+'^']};
+  const v=100*(0.5*p*(dp==null?.8:0.6+0.4*up(dp,30,110))*(0.6+0.4*wind)+0.25*s+0.25*wind)*(1-0.18*ice)*(1-0.12*slush)*(1-0.3*up(r1,.5,3))*(1-0.7*Math.max(w.hold?.[k]??0,w.hold?.[k]==null||dg?up(g,60,88):0))/* wind stops lifts at about 60: 30% left when it blows all day */*(1-0.75*(fog??0))/* all-day whiteout keeps 25%: you can't ski what you can't see */*big;
+  return{v:Math.round(Math.min(v,100)),ice,slush,powder,storm,h24,sun:w.sun[k],g,snowDay:lift,rep,rain,half,unsure:w.es?k>=T&&[k-1,k].some(d=>d>=T&&(w.es[d]>15||w.em?.[d]!=null&&Math.abs(sn(w,d)-w.em[d])>10)):null,lo,lt:L.r?.[r.id]?.[1],same:same(r.id),dp,nat:dp==null&&L.s?.[r.id]?.[7]&&L.s[r.id][4]!=null&&L.s[r.id][0].slice(0,10)>=D.days[T-1]?L.s[r.id]:null,fog,hr:w.hr?.[k]?.map(([a,b,...z])=>[a,b*dk,...z]),tr:w.tr?.[k],sl:w.sl?.[k],av:D.av?.[D.days[k]]?.[r.id]??null,avh:D.av?.[D.days[k]]?.[r.id+'^']};
 }
 // days the same lift and run numbers have been reported, if some are shut: from 5 on the page may be a forgotten one (true for 1 in 14 even when it is not)
 const same=id=>{const l=rpt(id),n=l&&l[0]<l[1]&&l[0]>0?Math.round((Date.parse(ROME.format(new Date()))-Date.parse(l[2]))/864e5):0;return n>=5?n:0};
@@ -288,7 +289,7 @@ const same=id=>{const l=rpt(id),n=l&&l[0]<l[1]&&l[0]>0?Math.round((Date.parse(RO
 function why(s,w){
   const p=Math.round(s.powder),n=Math.round(s.snowDay);
   const head=s.g>60&&(s.g>=70||s.v<25)&&!(s.fog>=.5)?`Gusts ${Math.round(s.g)} km/h`:s.rain?(s.sun>=5?'Wet snow':'Wet day'):s.fog>=.5?'Low visibility':p>=20||n>=15?'Powder day':n>=5?'Snowy day':p>=8||s.h24>=5?'Fresh snow':s.storm>=5?'Tracked snow':s.sun>=5&&s.g<=40?'Sunny groomers':s.sun<3?'Mostly cloudy':'Groomed pistes';
-  const snow=(n>=5?`+${n} cm falling while you ski`:p>=8||s.h24>=5?`${Math.round(s.storm)} cm in the 3 days before`:s.storm>=5?'recent snow, mostly tracked':Math.round(s.storm)>=1||n>=1?'only a little new snow':'no new snow')+(s.dp==null?'':s.dp>=110?' on a solid base':s.dp<50?' on a thin base':' on a fair base');
+  const snow=(n>=5?`+${n} cm falling while you ski`:p>=8||s.h24>=5?`${Math.round(s.storm)} cm in the 3 days before`:s.storm>=5?'recent snow, mostly tracked':Math.round(s.storm)>=1||n>=1?'only a little new snow':'no new snow')+(s.dp==null?'':s.dp>=110?' on a solid base':s.dp<50?' on a thin base':' on a fair base')+(s.ice>=.5?', hard or icy in the morning':'')+(s.slush>=.5?', slushy after noon':'');
   // morning 9-13 / afternoon 13-17: snowing, sunny, partly sunny or cloudy, plus wind
   const sky=(sun,h,sn,g,fg)=>{const w=g>60?'very windy':g>40?'windy':'',k=fg>=.85?'whiteout':fg>=.5&&!(sun>=h*.25)?(sn>=1?'snowy and foggy':'foggy'):sn>=1?'snowy':sun>=h*.6?'sunny':s.rain?'wet':fg>=.5?'foggy':sun>=h*.25?'partly sunny':'cloudy';return w?(k.includes(' and ')?k.replace(' and ',', '):k)+' and '+w:k};
   const up=t=>t[0].toUpperCase()+t.slice(1),a=w?sky(...w[0]):sky(s.sun,8,n,s.g,s.fog),b=w?sky(...w[1]):a;
@@ -641,8 +642,8 @@ function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_heigh
   const by=g=>Array.from({length:n},(_,d)=>g(d)),o={am:by(d=>f(d*24-14,d*24+9)),lift:by(d=>f(d*24+10,d*24+17))};
   if(h.rain){const rn=h.rain.map((x,i)=>sl(i)>r.elev?x:0);o.rain=by(d=>f(d*24,d*24+23,rn));o.rl=by(d=>[f(d*24,d*24+17,rn),f(d*24+10,d*24+17,rn)])}
   if(h.temperature_2m)o.amt=by(d=>{let a=0,t=0;for(let i=Math.max(d*24-14,0);i<=d*24+9;i++)a+=snow[i],t+=snow[i]*(h.temperature_2m[i]??0);return a>0?Math.round(t/a*10)/10:null}); // mean temperature while the snow to 9am fell
-  // the model's sun ignores thin and high cloud: grey days came out 3 h too sunny against stations (winter 25/26), clear ones right
-  if(h.sunshine_duration)h.sunshine_duration=h.sunshine_duration.map((x,i)=>x*(1-Math.max(...[850,800,750,700].map(p=>h[`cloud_cover_${p}hPa`]?.[i]||0))/125));
+  // the model's sun ignores thin and high cloud: two winters at 30 stations measured the clear share squared (tools/backtest)
+  if(h.sunshine_duration)h.sunshine_duration=h.sunshine_duration.map((x,i)=>x*(1-Math.max(...[850,800,750,700].map(p=>h[`cloud_cover_${p}hPa`]?.[i]||0))/100)**2);
   if(h.sunshine_duration)o.sun=by(d=>Math.round(f(d*24+10,d*24+17,h.sunshine_duration)/360)/10);
   if(h.wind_gusts_10m){o.gust=by(d=>f(d*24+10,d*24+17,h.wind_gusts_10m,1));
     // calm[d]: 1 at 30 km/h or less, 0 from 70; hold[d]: share of lift hours stopped by wind, an hour counts from 55 km/h, fully from 75. Means of the 8 lift hours: one gusty hour is not a lost day
@@ -658,6 +659,8 @@ function split(h,r){const n=h.snowfall.length/24|0,sl=i=>(h.freezing_level_heigh
   // hr[d]: 2-hour blocks 9-11 ... 15-17 as [sun 0-1, snow cm, max gust, mean temp, visibility loss 0-1]; tr[d]: [min,max] temp 9-17; sl[d]: snow line 9-17, m
   const tp=h.temperature_2m;if(tp&&h.sunshine_duration&&h.wind_gusts_10m){const b=(d,x,a,m)=>f(d*24+x,d*24+x+1,a,m),nn=a=>a.filter(v=>v!=null),avg=a=>a.length?a.reduce((x,y)=>x+y)/a.length:null,tm=(d,x)=>{const v=avg(nn(tp.slice(d*24+x-1,d*24+x+2)));return v==null?null:Math.round(v)}; // temperature is a spot value: 9-11 = readings at 9, 10, 11
     o.hr=by(d=>[10,12,14,16].map(x=>[Math.round(b(d,x,h.sunshine_duration)/720)/10,b(d,x),Math.round(b(d,x,h.wind_gusts_10m,1)),tm(d,x),bv?Math.round(b(d,x,bv)/20)/10:0]));
+    const mx=by(d=>Math.max(-99,...nn(tp.slice(d*24+12,d*24+17)))),up=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))); // ice[d]: yesterday's thaw or rain, then a night below -2..-5; slush[d]: 4..8 degrees after noon
+    o.ice=by(d=>d?Math.round(Math.max(up(mx[d-1],1,4),up(o.rain?.[d-1]??0,1,4))*up(-Math.min(99,...nn(tp.slice(d*24,d*24+8))),2,5)*100)/100:0);o.slush=by(d=>Math.round(up(mx[d],4,8)*100)/100);
     o.tr=by(d=>{const t=tp.slice(d*24+9,d*24+18).filter(v=>v!=null);return t.length?[Math.round(Math.min(...t)),Math.round(Math.max(...t))]:null})}
   if(h.freezing_level_height)o.sl=by(d=>{const t=h.freezing_level_height.slice(d*24+10,d*24+18).filter(v=>v!=null);return t.length?Math.round(t.reduce((a,b)=>a+b)/t.length/100)*100-300:null});
   return o}
@@ -674,12 +677,19 @@ async function ensemble(){ // fetched alongside the forecast, matched to its day
 // avalanche danger 1-5 per resort for today and tomorrow (EAWS, all Italian services; r.av = micro-region, tools/avregions.py)
 async function aval(){const o={};await Promise.all([0,1].map(n=>{const d=ROME.format(new Date(Date.parse(ROME.format(new Date())+'T12:00Z')+n*864e5));
   return j(`https://static.avalanche.report/eaws_bulletins/${d}/${d}.ratings.json`,6000).then(a=>{o[d]={};R.forEach(r=>{const m=a.maxDangerRatings,v=m?.[r.av],h=[m?.[r.av+':high'],m?.[r.av+':low']];if(v)o[d][r.id]=v;if(h[0]&&h[1]&&h[0]!==h[1])o[d][r.id+'^']=h})}).catch(()=>{})}));return o} // optional
+// snow = mean rain and snowfall of six weather models, turned to snow by the temperature: all snow at 0 degrees, none at 2, lighter when colder. Closer than one model at 51 stations in both past winters (tools/backtest).
+// 0.68 is on the scale of the model's own snow, so damp() in score() works on either; an hour with under 3 models keeps the old value.
+// To the end of tomorrow (3 past days + 2) half stays the detailed model's own, which is as good that close
+function six(a,q){const h=a.hourly,P=Object.keys(q).filter(k=>k!=='time').map(k=>q[k]),c=x=>Math.min(1,Math.max(0,x));
+  h.snowfall=h.snowfall.map((s,i)=>{const v=P.map(p=>p[i]).filter(x=>x!=null),t=h.temperature_2m?.[i];if(v.length<3||t==null)return s;const m=0.68*v.reduce((x,y)=>x+y)/v.length*(1-c(t/2))*(1+.4*c((-t-2)/8));return i<120&&s!=null?(m+s)/2:m});
+  if(a.daily?.snowfall_sum)a.daily.snowfall_sum=a.daily.snowfall_sum.map((_,d)=>h.snowfall.slice(d*24,d*24+24).reduce((x,y)=>x+(y||0),0))}
 async function weather(){
   const l=k=>R.map(r=>r[k]).join(','),ep=ensemble().catch(()=>null),avp=aval();
   const a=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=temperature_2m,snowfall,rain,showers,freezing_level_height,wind_gusts_10m,sunshine_duration,cloud_cover_850hPa,cloud_cover_800hPa,cloud_cover_750hPa,cloud_cover_700hPa&daily=${Object.values(DAILY).map(d=>d[0]).join(',')}&past_days=3&forecast_days=8&timezone=Europe/Rome`);
   // second wind model (5 days), after the main call so it can't crowd it out; the mean of the two was closer to stations three days ahead. It sends a false 0 at the first hour of each run: skipped
-  const c2=await j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=wind_gusts_10m&models=meteoswiss_icon_ch2&past_days=3&forecast_days=7&timezone=Europe/Rome`,8000).catch(()=>null),w={};
-  R.forEach((r,i)=>{w[r.id]={};const v=a[i].hourly?.wind_gusts_10m,c=c2?.[i]?.hourly?.wind_gusts_10m;if(v&&c)a[i].hourly.wind_gusts_10m=v.map((x,t)=>x!=null&&c[t]?(x+c[t])/2:x);for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly,r))});
+  const[c2,mm]=await Promise.all([j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=wind_gusts_10m&models=meteoswiss_icon_ch2&past_days=3&forecast_days=7&timezone=Europe/Rome`,8000).catch(()=>null),
+    j(`https://api.open-meteo.com/v1/forecast?latitude=${l('lat')}&longitude=${l('lon')}&elevation=${l('elev')}&hourly=precipitation&models=ecmwf_ifs025,icon_seamless,gfs_seamless,ukmo_seamless,gem_seamless,meteofrance_seamless&past_days=3&forecast_days=8&timezone=Europe/Rome`,12000).catch(()=>null)]),w={};
+  R.forEach((r,i)=>{w[r.id]={};if(mm?.[i]?.hourly&&a[i].hourly?.snowfall){six(a[i],mm[i].hourly);w[r.id].six=1}const v=a[i].hourly?.wind_gusts_10m,c=c2?.[i]?.hourly?.wind_gusts_10m;if(v&&c)a[i].hourly.wind_gusts_10m=v.map((x,t)=>x!=null&&c[t]?(x+c[t])/2:x);for(const k in DAILY){const [n,f]=DAILY[k];w[r.id][k]=(a[i].daily[n]||[]).map(v=>v==null?null:Math.round(v*f*10)/10)}if(a[i].hourly?.snowfall)Object.assign(w[r.id],split(a[i].hourly,r))});
   const days=a[0].daily.time;try{(await ep)?.(days).forEach((e,i)=>e&&Object.assign(w[R[i].id],e))}catch(e){} // optional
   return{at:Date.now(),days,weather:w,av:await avp};
 }
@@ -688,7 +698,7 @@ function status(msg){
   $('status').textContent=ok?`${R.length} resorts · updated ${at}${msg?' · '+msg:''}`:msg;
   $('lupd').textContent=L.at?'updated '+new Date(L.at).toLocaleString('en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+(L.src?', read from '+L.src.join(', '):''):'';
   // yesterday's forecast against the stations, added up by lifts.py
-  const kc=Object.values(L.k?.r||{}),sm=i=>kc.reduce((a,c)=>a+c[i],0),nd=Math.max(0,...kc.map(c=>c[0]));$('chk').textContent=nd>=3?`How good is the forecast? Checked every day against the stations for ${nd} days: a day ahead, new snow is off by ${(sm(3)/sm(0)).toFixed(1)} cm and gusts by ${Math.round(sm(6)/sm(4))} km/h on average.${nd<21?' After 3 weeks the snow forecast of each resort is corrected with it.':' The snow forecast of each resort is corrected with it.'}`:'';
+  const kc=Object.values(L.k?.r||{}),sm=i=>kc.reduce((a,c)=>a+c[i],0),nd=Math.max(0,...kc.map(c=>c[0]));$('chk').textContent=nd>=3?`How good is the forecast? Checked every day against the stations for ${nd} days: a day ahead, new snow is off by ${(sm(3)/sm(0)).toFixed(1)} cm and gusts by ${Math.round(sm(6)/sm(4))} km/h on average.`:'';
   $('upd').textContent=ok?`Last refresh: ${at}.`:'';
   const bad=/could not/i.test(msg||'');if(msg!=='loading…')$('stale').hidden=!bad;if(bad)$('stmsg').textContent=ok?`${/busy/.test(msg)?'The weather service is busy':'Could not refresh'}. Forecast from ${at}.`:msg;
   const lo=L.at&&Date.now()-new Date(L.at)<=2*864e5;$('lst').hidden=!!lo||!ok;if(!lo)$('lst').textContent=`Lift status unknown${L.at?' since '+new Date(L.at).toLocaleDateString('en-GB',{day:'numeric',month:'long'}):''}. Check that the resort is open before you go.`;
