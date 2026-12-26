@@ -9,7 +9,7 @@ async function run({cache,net,now,lifts={},km=150,pp}){
   const ctx={console,Intl,Date:DT,setTimeout,clearTimeout,setInterval(){},AbortController,navigator:{},innerWidth:375,innerHeight:812,CSS:{escape:x=>x},matchMedia:()=>({matches:true}),addEventListener(){},document:{getElementById:el,querySelector:()=>null,addEventListener(){},querySelectorAll:()=>[]},
    localStorage:{getItem:k=>store[k]??null,setItem(k,v){store[k]=v}},
    fetch:async u=>{if(!u.startsWith('http'))return{ok:true,json:async()=>u==='lifts.json'?lifts:u==='resorts.json'?file(u).map((x,i)=>({...x,...(i?{}:{km,lf:km/4})})):file(u)};if(u.includes('osrm'))return{ok:true,json:async()=>osrm(u)};if(u.includes('google'))return{ok:true,text:async()=>''};calls++;if(!net)throw Error('offline');return{ok:true,json:async()=>file('resorts.json').map(()=>net)}}};
-  vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,200));return{X:ctx.X,els,calls};
+  vm.runInNewContext(src,ctx);await new Promise(r=>setTimeout(r,900));return{X:ctx.X,els,calls};
 }
 const days=n=>Array.from({length:10},(_,i)=>new Date(Date.UTC(2026,11,n+i)).toISOString().slice(0,10));
 const net=(d)=>({daily:{time:d,snowfall_sum:[10,10,10,4,0,0,0,0,0,0],sunshine_duration:Array(10).fill(7*3600/2),wind_gusts_10m_max:Array(10).fill(50)}});
@@ -110,6 +110,11 @@ const now='2026-12-20T18:00:00Z';
    assert.ok(gap<=first*.05+.1,`group ${g}: ${first} -> ${gap}`)}
   assert.ok(r.X.okRow({d:'2026-12-20',id:'limone',crowd:3})&&!r.X.okRow({d:'x',id:'limone'})&&!r.X.okRow({d:'2026-12-20',id:'limone',crowd:'a'})&&!r.X.okRow(null)); // a broken synced row must not break the page
   {const q=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now}),l=q.X.list(3),top=q.X.scored(3,5).map(x=>x.r.id);assert.ok(l.length>20);assert.deepEqual(l.slice(0,10),top.slice(0,10))} // ties: same rank in All resorts as in Top resorts
+  {const f=n=>Array(24).fill(n),sp=o=>r.X.split({snowfall:f(1),rain:f(2),freezing_level_height:f(1900),...o},{top:2000,base:1000,elev:1500});assert.equal(sp({six:1}).lift[0],8);assert.ok(sp({}).lift[0]>8); // six() already made snow of all of it: the rain is not added again
+   assert.deepEqual([sp({wind_gusts_10m:f(null)}).gust[0],sp({sunshine_duration:f(null)}).sun[0]],[null,null]);const H=()=>({hourly:{snowfall:f(1),temperature_2m:f(-2)}});assert.equal(r.X.six(H(),{a:f(1),b:f(1),c:null}),false);assert.equal(r.X.six(H(),{a:f(1),b:f(1),c:f(1)}),true)}
+  {const c=wx(days(17),'2026-12-20T09:30:00Z');Object.assign(c.weather.limone,{gust:Array(10).fill(80),hold:Array(10).fill(.13),calm:Array(10).fill(.8)});const e=r.X.R[0].elev,v=async g=>{const q=await run({cache:c,now:'2026-12-20T10:00:00Z',lifts:{at:'2026-12-20T09:00:00Z',r:{},g:{limone:[g,e,2,'x']}}});return q.X.score(q.X.R[0],3).v};assert.ok(Math.abs(await v(80)-await v(82))<=3)} // a gust a little over the forecast is a small change
+  for(const[at,shut]of[['2027-04-20',0],['2027-07-15',1]]){const d=Array.from({length:10},(_,i)=>new Date(Date.parse(at)+(i-3)*864e5).toISOString().slice(0,10)),q=await run({cache:wx(d,at+'T09:30:00Z'),now:at+'T10:00:00Z',lifts:L([0,20,at,'2026-12-01'],at+'T08:00:00Z')});assert.equal(q.X.score(q.X.R[0],4)==null,!!shut,at)} // no last day given: shut in summer all the same
+  {const s=(p,o={})=>r.X.ready({h24:0,snowDay:0,powder:p,storm:0,g:20,tr:[-2,6],...o},{h:2},null).map(x=>x[1]+x[2]).join();assert.match(s(7.6),/Leaving the pistes/);assert.doesNotMatch(s(0),/heavy|Leaving/);assert.match(s(0,{slush:.6}),/heavy/)}
   assert.ok(J<5,`a pin jumps ${J}px in one 2% step`);
   console.log('all logic checks passed');
 })().catch(e=>{console.error(e);process.exit(1)});
