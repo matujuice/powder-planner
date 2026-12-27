@@ -57,20 +57,19 @@ def match(stations, limit=POOR):
         if ok: out[r['id']] = ok
     return out
 
-def odd(v, near):
-    """a station that disagrees with those around it: blown clean or drifted in (25 Dec 2026: Monte Trela 0 cm, 11-29 cm around it).
-    Where half of them or more saw snow, the zeros are wind and do not count."""
-    for k in ('new48', 'new72'):
-        a = [x[k] for x in near if x.get(k) is not None]
-        if len(a) < 3 or v.get(k) is None: continue
-        if 2 * sum(x >= 8 for x in a) >= len(a): a = [x for x in a if x]
-        if abs(v[k] - st.median(a)) > max(8, .66 * st.median(a)): return True
-    return False
-
 def pick(near):
-    """one that measures new snow, close enough, for all three days, nearest; the first that agrees with the others"""
-    near = sorted(near, key=lambda x: ('new24' not in x, x['match'] != 'good', 'new72' not in x, x['rank']))
-    return next((x for x in near if not odd(x, near)), near[0])
+    """The nearest good station, its new snow replaced by the average of the five nearest, close ones counting most. Two winters at 48 stations, each guessed
+    from those around it: 4.7 and 4.3 cm off on snow days, against 5.3 and 4.8 with one station alone (tools/backtest/9_stations.py). Leaving out stations that disagree made it worse."""
+    near = [x for x in near if not x.get('low')] or near
+    near = sorted(near, key=lambda x: ('new24' not in x, x['match'] != 'good', 'new72' not in x, x['rank'])); a = near[0]
+    ks = [k for k in ('new24', 'new48', 'new72') if k in a]
+    if not ks: return a
+    day = lambda x: dt.datetime.fromisoformat(x['at']); last = max(day(x) for x in near if 'new24' in x)
+    near = [x for x in near if last - day(x) < dt.timedelta(hours=6)]   # all over the same hours
+    if sum('new72' in x for x in near) > 1: ks = ['new24', 'new48', 'new72']   # the nearest may have gaps, its neighbours fill them
+    c = [x for x in near if all(k in x for k in ks)][:5] or [a]
+    w = [1 / (.3 + (x['rank'][1] if x['rank'][0] < 2 else 2)) for x in c]   # rain gauges carry no distance: as far as the limit
+    return {**a, **{k: round(sum(p * x[k] for p, x in zip(w, c)) / sum(w), 1) for k in ks}, 'at': last.isoformat(), 'match': 'good' if len(c) > 2 else a['match']}
 
 def lazy(f):
     memo = []
@@ -198,13 +197,13 @@ def euregio():
         p, (x, y, z) = f['properties'], (f['geometry']['coordinates'] + [0])[:3]
         if p.get('HS') is None or p['operator'] != 'LWD Tirol': continue   # the CC BY licence leaves out other operators' stations
         v = {'depth': p['HS'], 'at': p['date'], **{'net%d' % h: round(p['HSD%d' % h], 1) for h in (24, 48, 72) if p.get('HSD%d' % h) is not None}}
-        v.update({k.replace('net', 'new'): max(0, n) for k, n in v.items() if k.startswith('net')})   # net change only: a lower bound for new snow
+        v.update({k.replace('net', 'new'): max(0, n) for k, n in v.items() if k.startswith('net')}, low=1)   # net change only, up to now instead of 9:00: a lower bound for new snow
         s.append(dict(name=p['name'], lat=y, lon=x, elev=z, v=v))
     return {'LWD Tirol stations (avalanche.report)': match(s)}
 
 def slf():
     api = 'https://measurement-api.slf.ch/public/api/imis/'
-    def series(code): return lazy(lambda: derive([(dt.datetime.fromisoformat(x['measure_date'].replace('Z', '+00:00')), x.get('HS')) for x in getj(f'{api}station/{code}/measurements?period_in_days=3')]))
+    def series(code): return lazy(lambda: derive([(dt.datetime.fromisoformat(x['measure_date'].replace('Z', '+00:00')), x.get('HS')) for x in getj(f'{api}station/{code}/measurements?period_in_days=7')]))
     return {'SLF IMIS stations': match([dict(name=f"{x['label']} ({x['code']})", lat=x['lat'], lon=x['lon'], elev=x['elevation'], get=series(x['code'])) for x in getj(api + 'stations') if x['type'] == 'SNOW_FLAT'])}
 
 # ---- MeteoHub (ItaliaMeteo, CC BY 4.0): Piemonte snow stations, and gauges as an estimate where no station is close
@@ -309,9 +308,12 @@ def read():
     return {i: pick(x) for i, x in out.items()}, ERR
 
 def test():
-    mk = lambda *a: [dict(new24=0, new48=x, new72=x, match='good', rank=(0, i)) for i, x in enumerate(a)]
+    mk = lambda *a, at='2026-12-25T08:00+00:00': [dict(new24=0, new48=x, new72=x, match='poor', rank=(1, i), at=at) for i, x in enumerate(a)]
     best = lambda *a: pick(mk(*a))['new48']
-    assert (best(0, 20.5, 29, 61, 11), best(0, 0, 22, 20, 27, 14, 0, 0), best(27, 0, 0, 7, 0), best(0, 0, 0, 5, 8), best(0, 20), best(17.2, 47.3, 57, 26.8, 47)) == (20.5, 22, 0, 0, 0, 17.2)
+    assert (best(7), best(10, 10, 10), best(0, 20)) == (7, 10, 3.8) and 9 < best(0, 20.5, 29, 61, 11) < 11
+    assert pick(mk(10, 10, 10) + mk(0, 0, 0, at='2026-12-24T08:00+00:00'))['new48'] == 10 and pick(mk(9, 9, 9))['match'] == 'good' and pick(mk(9, 9))['match'] == 'poor'
+    gap = [{k: v for k, v in x.items() if k == 'new24' or k[:3] != 'new'} for x in mk(5)]
+    assert pick(gap + mk(12, 12))['new72'] == 12 and pick(gap)['new24'] == 0 and pick([{**x, 'low': 1, 'at': '2026-12-25T18:00+00:00'} for x in mk(0, 0)] + mk(9, 9))['new72'] == 9
     t0 = dt.datetime(2026, 1, 10, tzinfo=UTC)
     derive2 = lambda s: derive(s, t0)
     mk = lambda f: [(t0 - dt.timedelta(minutes=10 * i), f(i / 6)) for i in range(6 * 72 + 1)]

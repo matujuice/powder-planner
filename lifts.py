@@ -96,6 +96,14 @@ def merge(rid, h, w, l, old, now):
     # [lifts open, total, same numbers since, season opens, valley cm, mountain cm, last snowfall cm, its day, -, runs open, runs total, read at, season closes]
     return [*n, since, opens, b.get('depth_valley'), b.get('depth_mountain'), *f, None, *m, at, closes], a[0]
 
+def third(n, o):
+    """a snow row whose feed goes back two days only (Veneto): the third day comes from the row written before, today's or yesterday's"""
+    if o and n[1] is not None and n[2] is not None and n[3] is None and o[2] is not None:
+        d = (date.fromisoformat(n[0][:10]) - date.fromisoformat(o[0][:10])).days
+        if d == 0 and o[3] is not None: n[3] = round(n[2] + max(0, o[3] - o[2]), 1)
+        elif d == 1: n[3] = round(max(n[2], n[1] + o[2]), 1)
+    return n
+
 def check(k, day, fc, s, g):
     """add one day to the running comparison: k[id] = [days, forecast cm, measured cm, mean miss cm x days, wind days, gust forecast minus measured, miss]"""
     for rid, (f, gust) in fc.items():
@@ -112,7 +120,7 @@ def forecast(day):
     out = {}
     for r, x in zip(net.RESORTS, a):
         h = x['hourly']; i = h['time'].index(f'{day}T09:00'); sn, gu = h['snowfall_previous_day1'][i - 23:i + 1], h['wind_gusts_10m_previous_day1'][i - 23:i - 15]
-        if None not in sn: out[r['id']] = sum(sn), None if None in gu else max(gu)
+        if None not in sn: out[r['id']] = sum(sn), None if None in gu else (lambda g: 25 + g / 2 if g > 50 else g)(max(gu))   # as the page does
     return out
 
 def test():
@@ -136,6 +144,7 @@ def test():
     o = [0, *o[1:]]; assert late(hours=2)[0] == 0 and late(hours=19)[0] is None # shut at noon stays shut that day only
     assert merge('carezza', h, dict(depth_mountain=50, depth_at='2026-11-23'), l, None, now)[0][5] is None and merge('plose', None, None, l, None, now)[0][5] is None # a month-old base is no base
     assert merge('garessio', None, None, None, None, now) == (None, None) and merge('spiazzi', None, None, None, None, now)[0][3] == '2026-12-26'
+    s = lambda d, *v: [f'2026-12-{d}T09:00', *v]; assert [third(s(25, 5, 7, None), o)[3] for o in (s(25, 5, 6, 20), s(24, 2, 12, 12), s(23, 2, 12, 12), None)] == [21, 17, None, None] and third(s(25, 5, 7, 9), s(24, 2, 12, 12))[3] == 9
     c = {'r': {}}; check(c, '2026-12-24', {'livigno': (10, 50), 'x': (1, 1)}, {'livigno': dict(match='good', new24=6, at='2026-12-24T08:00')}, {'livigno': dict(yday=40)})
     assert c == {'r': {'livigno': [1, 10, 6, 4, 1, 10, 10], 'x': [0] * 7}, 'd': '2026-12-24'}, c
     for m in (piemonte, valle, trentino, hub, snow, wind): m.test()
@@ -167,7 +176,7 @@ def main():
         except Exception as e: print('forecast check skipped:', repr(e)[:200])
     src = {re.sub('^www[.]', '', urlsplit(web[i]['url']).netloc) for i in web if i in r and i not in H[0]}.union(*(L[i]['src'] for i, c in came.items() if c == 'lr'))
     json.dump({'at': now.isoformat(timespec='seconds'), 'src': sorted(src), 'r': r,
-        's': {**old.get('s', {}), **{i: [x['at'][:16], x.get('new24'), x.get('new48'), x.get('new72'), x.get('depth') and round(x['depth']), x['elev_m'], x['dist_km'], int(x['match'] == 'good'), x['station']] for i, x in S[0].items()}},   # dated, so an earlier reading may stay when a network is down
+        's': {**old.get('s', {}), **{i: third([x['at'][:16], x.get('new24'), x.get('new48'), x.get('new72'), x.get('depth') and round(x['depth']), x['elev_m'], x['dist_km'], int(x['match'] == 'good'), x['station']], old.get('s', {}).get(i)) for i, x in S[0].items()}},   # dated, so an earlier reading may stay when a network is down
         'g': {i: [x['today'], x['elev_m'], x['dist_km'], x['station']] for i, x in G[0].items() if x['today'] is not None},
         'pass': got('passes', []), 'k': k}, open('lifts.json', 'w', encoding='utf8'), separators=(',', ':'), ensure_ascii=False)
 
