@@ -3,7 +3,9 @@ on:
   schedule: [{cron: '13,43 1-17 * * *'}]  # GitHub drops most scheduled runs and starts the others hours late, so whichever run starts keeps the data fresh for hours
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: {group: lifts, cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}}
+concurrency:
+  group: lifts
+  cancel-in-progress: "${{ github.event_name == 'workflow_dispatch' }}"  # an update started by hand does not wait
 jobs:
   lifts:
     runs-on: ubuntu-latest
