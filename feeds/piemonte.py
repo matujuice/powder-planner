@@ -60,7 +60,7 @@ def artesina(p):   # the same page repeats Prato Nevoso and Frabosa further down
                             last_snow_date=stamp(f[3], f[2], f[1]) if f else None, last_snow_cm_range=[int(f[4]), int(f[5])] if f else None)}
 
 def prali(p):
-    x = text(p[0]); lifts, runs = grab(x, r"Impianti \| aperti \| (\d+)/(\d+)"), grab(x, r"Piste \| aperte \| (\d+)/(\d+)")
+    x = text(p[0]); lifts, runs = grab(x, r"\| Impianti \| (\d+)/(\d+) \| (?:\d+/\d+ \| )?aperti"), grab(x, r"\| Piste \| (\d+)/(\d+) \| aperte")   # the second pair is some of the same lifts
     need(words(between(x, "| aperti | ✕ |", "| aperte | Area"), "Aperto", "Chiuso") == tuple(lifts), "lift rows and header differ")
     v = {}
     for k, place in (("depth_mountain", "Bric Rond"), ("depth_valley", "Malzat")):

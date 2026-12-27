@@ -73,6 +73,7 @@ def build(index, get):
 
 def merge(rid, h, w, l, old, now):
     """hub, web site and LiftRadar facts of one resort -> (row, where the lifts came from). Lifts and runs always come from one source together."""
+    if w and w.get('at') and now.date() - date.fromisoformat(w['at'][:10]) > timedelta(days=3): w = {k: v for k, v in w.items() if k[:4] not in ('lift', 'runs')}   # a page nobody touched for days does not know today's lifts
     a = next(((n, x) for n, x in (('hub', h), ('web', w), ('lr', l)) if x and x.get('lifts_open') is not None), (None, {}))
     x = a[1] or next((x for x in (w,) if x and x.get('runs_open') is not None), {})
     stale = w and w.get('depth_at') and now.date() - date.fromisoformat(w['depth_at'][:10]) > timedelta(days=14)
@@ -127,6 +128,7 @@ def test():
     now = datetime.fromisoformat(T); l = r['livigno']; w = dict(lifts_open=3, lifts_total=9, opens='2026-12-01'); h = dict(lifts_open=4, lifts_total=9, depth_mountain=60, depth_valley=20)
     m, k = merge('livigno', None, w, l, None, now); assert k == 'web' and m[:6] == [3, 9, '2026-12-24', '2026-12-01', 5, 10] and m[9] is None # own page first, base from the next source that has one
     assert merge('livigno', h, w, l, [4, 9, '2026-12-20', *[None] * 10], now)[0][:6] == [4, 9, '2026-12-20', '2026-12-01', 20, 60] # same numbers since the 20th
+    assert merge('prali', None, {**w, 'at': '2026-12-20T06:37'}, l, None, now)[0][0] == 7 and merge('prali', None, {**w, 'at': '2026-12-23T06:37'}, l, None, now)[0][0] == 3
     f = dict(last_snow_cm=25, last_snow_date='2026-12-21'); assert merge('livigno', None, {**w, **f}, l, None, now)[0][6:8] == [25, '2026-12-21'] == merge('livigno', None, w, l, [*m[:6], 25, '2026-12-21', *m[8:]], now)[0][6:8]
     o = [6, 9, '2026-12-20', *[None] * 6, 12, 20, T, None]; shut = dict(lifts_open=0, lifts_total=9); late = lambda **k: merge('livigno', None, shut, None, o, now + timedelta(**k))[0]
     assert late(hours=2)[:3] == o[:3] and late(hours=2)[9:12] == o[9:12] and late(hours=0)[0] == 0 and late(hours=21)[0] == 0 # 15:44 keeps the day's number; 13:44 and the next 10:44 do not

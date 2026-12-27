@@ -1,21 +1,31 @@
 name: lift status
 on:
-  schedule: [{cron: '13,43 5-17 * * *'}]  # UTC, every hour from 06:13 to 18:43 in Italy; two tries an hour because GitHub drops many scheduled runs
+  schedule: [{cron: '13,43 1-17 * * *'}]  # GitHub drops most scheduled runs and starts the others hours late, so whichever run starts keeps the data fresh for hours
   workflow_dispatch:
 permissions: {contents: write}
-concurrency: lifts
+concurrency: {group: lifts, cancel-in-progress: ${{ github.event_name == 'workflow_dispatch' }}}
 jobs:
   lifts:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
-      - id: age  # a scheduled run stops here when the data is under 50 minutes old
-        run: python3 -c "import json,datetime as d; a=d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open('lifts.json'))['at']); print('old='+str(a>d.timedelta(minutes=50)).lower())" >> $GITHUB_OUTPUT
-      - if: github.event_name != 'schedule' || steps.age.outputs.old == 'true'
-        run: sudo apt-get install -y -q poppler-utils || true  # pdftotext, for the Valle d'Aosta stations; without it only those are missing
-      - if: github.event_name != 'schedule' || steps.age.outputs.old == 'true'
-        run: python3 lifts.py
-      - run: |
+      - run: sudo apt-get install -y -q poppler-utils || true  # pdftotext, for the Valle d'Aosta stations; without it only those are missing
+      - name: update every hour from 6:00 to 19:00 in Italy, for 5 hours at most
+        run: |
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add lifts.json; git diff --cached --quiet || { git commit -qm "lift status"; git pull -q --rebase; git push; }
+          old() { python3 -c "import json,sys,datetime as d; sys.exit(d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open('lifts.json'))['at'])<d.timedelta(minutes=50))"; }
+          day() { h=$(date -u +%-H); [ $h -ge $1 ] && [ $h -lt 18 ]; }
+          now=${{ github.event_name == 'workflow_dispatch' }}; bad=0
+          while :; do
+            git pull -q --rebase || true
+            if [ $now = true ] || { day 5 && old; }; then
+              now=false; bad=0
+              if timeout 1200 python3 -u lifts.py; then
+                git add lifts.json; git diff --cached --quiet || { git commit -qm "lift status"; git pull -q --rebase && git push -q; } || bad=1
+              else bad=1; git checkout -q lifts.json; fi
+            fi
+            day 1 && [ $SECONDS -lt 18000 ] || break
+            sleep 600
+          done
+          exit $bad
