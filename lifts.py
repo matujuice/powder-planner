@@ -90,8 +90,10 @@ def merge(rid, h, w, l, old, now):
         elif not n[0]: n[0] = None
     if not (any(v is not None for v in n + m) or b or opens): return None, None
     since = old[2] if old and old[:2] + old[9:11] == n + m and isinstance(old[2], str) else str(now.date())
-    # [lifts open, total, same numbers since, season opens, valley cm, mountain cm, -, -, -, runs open, runs total, read at, season closes]; 6-8 were new snow
-    return [*n, since, opens, b.get('depth_valley'), b.get('depth_mountain'), None, None, None, *m, at, closes], a[0]
+    # the resort's own last snowfall; when its page can't be read the earlier one stays, it carries its date
+    f = next(([y['last_snow_cm'], y['last_snow_date']] for y in (w, h) if y and y.get('last_snow_cm') and y.get('last_snow_date') and y['last_snow_date'] <= str(now.date())), old[6:8] if old else [None, None])
+    # [lifts open, total, same numbers since, season opens, valley cm, mountain cm, last snowfall cm, its day, -, runs open, runs total, read at, season closes]
+    return [*n, since, opens, b.get('depth_valley'), b.get('depth_mountain'), *f, None, *m, at, closes], a[0]
 
 def check(k, day, fc, s, g):
     """add one day to the running comparison: k[id] = [days, forecast cm, measured cm, mean miss cm x days, wind days, gust forecast minus measured, miss]"""
@@ -125,6 +127,7 @@ def test():
     now = datetime.fromisoformat(T); l = r['livigno']; w = dict(lifts_open=3, lifts_total=9, opens='2026-12-01'); h = dict(lifts_open=4, lifts_total=9, depth_mountain=60, depth_valley=20)
     m, k = merge('livigno', None, w, l, None, now); assert k == 'web' and m[:6] == [3, 9, '2026-12-24', '2026-12-01', 5, 10] and m[9] is None # own page first, base from the next source that has one
     assert merge('livigno', h, w, l, [4, 9, '2026-12-20', *[None] * 10], now)[0][:6] == [4, 9, '2026-12-20', '2026-12-01', 20, 60] # same numbers since the 20th
+    f = dict(last_snow_cm=25, last_snow_date='2026-12-21'); assert merge('livigno', None, {**w, **f}, l, None, now)[0][6:8] == [25, '2026-12-21'] == merge('livigno', None, w, l, [*m[:6], 25, '2026-12-21', *m[8:]], now)[0][6:8]
     o = [6, 9, '2026-12-20', *[None] * 6, 12, 20, T, None]; shut = dict(lifts_open=0, lifts_total=9); late = lambda **k: merge('livigno', None, shut, None, o, now + timedelta(**k))[0]
     assert late(hours=2)[:3] == o[:3] and late(hours=2)[9:12] == o[9:12] and late(hours=0)[0] == 0 and late(hours=21)[0] == 0 # 15:44 keeps the day's number; 13:44 and the next 10:44 do not
     assert late(hours=19)[0] == 6 and late(hours=26)[0] is None and late(hours=43)[0] is None # next 8:44: yesterday's; next 15:44: not yesterday's; 8:44 after two days: unknown, not closed

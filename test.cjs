@@ -1,6 +1,6 @@
 // node test.cjs: scoring, cache age, offline and midnight, run on the real page script with a fake DOM.
 const fs=require('fs'),vm=require('vm'),assert=require('assert'),dir=__dirname;
-const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace('WAIT=3e3','WAIT=0').replace(/\}\s*$/,'')+'\n;globalThis.X={size,six,score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,okRow,list(k){st.max=5;renderTable(k);return[...$("tb").innerHTML.matchAll(/<li[^>]*data-id="([^"]+)"/g)].map(m=>m[1])},pins(rs,k){MV=null;map(rs);MV=k>1?inBox({x:BX.x,y:BX.y,w:BX.w/k}):null;const h=map(rs);MV=null;return{h,at:rs.map(x=>[MX(x.r.lon),MY(x.r.lat)])}},get D(){return D},get R(){return R}};';
+const src=fs.readFileSync(dir+'/index.html','utf8').match(/<script>\r?\n([\s\S]*)<\/script>/)[1].replace(/^\s*\{/,'').replace('WAIT=3e3','WAIT=0').replace(/\}\s*$/,'')+'\n;globalThis.X={info,size,six,score,split,today,fmtH,near,further,scored,drive,trips,ready,merge,why,crowd,okRow,list(k){st.max=5;renderTable(k);return[...$("tb").innerHTML.matchAll(/<li[^>]*data-id="([^"]+)"/g)].map(m=>m[1])},pins(rs,k){MV=null;map(rs);MV=k>1?inBox({x:BX.x,y:BX.y,w:BX.w/k}):null;const h=map(rs);MV=null;return{h,at:rs.map(x=>[MX(x.r.lon),MY(x.r.lat)])}},get D(){return D},get R(){return R}};';
 const file=f=>JSON.parse(fs.readFileSync(dir+'/'+f,'utf8'));
 let osrm,J=0;
 async function run({cache,net,now,lifts={},km=150,pp}){
@@ -39,10 +39,13 @@ const now='2026-12-20T18:00:00Z';
   {const q=await run({net:net(days(17)),now,lifts:L(Object.assign(Array(13),[null,20,'','2026-12-22'],{12:'2026-12-24'}),'2026-12-10T08:00:00Z')});assert.deepStrictEqual([3,4,5,7,8].map(k=>q.X.score(q.X.R[0],k)?.lo),[undefined,undefined,null,null,undefined]);} // only the season is known, and an old report still knows it: shut before the 22nd and after the 24th
   r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.X.score(r.X.R[0],3).lo,null);
   assert.match((await run({net:net(days(17)),now,pp:{max:5},lifts:L([15,20,1,'2026-12-01'])})).els.tb.innerHTML,/15\/20/);assert.doesNotMatch((await run({net:net(days(17)),now,pp:{max:1}})).els.tb.innerHTML,/data-id="limone"/); // All resorts hides resorts past max drive
-  // station snow replaces the forecast when close by and counts half when far; a thin base lowers the score
+  // station snow replaces the forecast when close by, counts half when far or when it missed most of the forecast; a thin base lowers the score
   const rp=(b,d24,good=1)=>L([15,20,'','2026-12-01',0,b],undefined,['2026-12-20T09:00',d24,d24,d24,b,1700,2,good,'X']);
-  r=await run({net:net(days(17)),now,lifts:rp(110,30)});assert.equal(r.X.score(r.X.R[0],3).v,65);assert.equal(r.X.score(r.X.R[0],3).storm,30); // 30 overnight and 0 before, whatever the forecast said
+  r=await run({net:net(days(17)),now,lifts:rp(110,30)});assert.equal(r.X.score(r.X.R[0],3).v,65);assert.equal(r.X.score(r.X.R[0],3).storm,42.5); // 30 overnight as measured; 0 on two days with 12.5 forecast may be wind: half of it
   r=await run({net:net(days(17)),now,lifts:rp(110,30,0)});assert.equal(r.X.score(r.X.R[0],3).storm,33.75);assert.equal(r.X.score(r.X.R[0],3).h24,21.25); // (30+12.5)/2, then half of 12.5 twice
+  // the resort's own snowfall of that day lifts the figure halfway, another day's does not; the card shows it
+  {const own=async(cm,d)=>{const l=rp(110,30);l.r.limone[6]=cm;l.r.limone[7]=d;const q=await run({net:net(days(17)),now,lifts:l});return[q.X.score(q.X.R[0],3).storm,/resort says, 20\/12/.test(q.X.info({r:q.X.R[0],d:{h:2}},q.X.score(q.X.R[0],3)))]};
+   assert.deepEqual([await own(50,'2026-12-20'),(await own(20,'2026-12-20'))[0],(await own(200,'2026-12-20'))[0],(await own(50,'2026-12-10'))],[[52.5,true],42.5,57.5,[42.5,false]])}
   // near days: a quarter more than forecast; from 5 days out only 6 cm a day and what the ensemble confirms count in full, the rest a quarter; a station rise that no forecast saw hardly counts
   {const at=async(d,em,k,s)=>{const c=wx(days(17),'2026-12-20T17:30:00Z'),o=c.weather.limone;o.snow=Array(10).fill(0);o.snow[d]=26;if(em)o.em=o.snow.map(x=>x&&em);const q=await run({cache:c,now,lifts:s?rp(110,s):{}});return q.X.score(q.X.R[0],k).h24};
    assert.deepEqual([await at(4,0,5),await at(8,0,9),await at(8,16,9),await at(8,26,9),await at(6,0,3,5),await at(6,0,3,20)],[32.5,11,18.5,26,.75,8])}
@@ -88,7 +91,7 @@ const now='2026-12-20T18:00:00Z';
   assert.match(r.els.cal.innerHTML,/Expected crowds: (Quiet|Empty), off-season weekday/);
   for(const[d,l]of Object.entries({'2026-12-07':'Packed','2026-12-09':'Quiet','2027-12-05':'Busy','2027-12-10':'Quiet','2028-12-09':'Packed','2028-12-10':'Packed'}))assert.equal(r.X.crowd(d)[0],l,d); // 8 December: Tuesday, Wednesday and Friday
   {const one=async(o,k=3)=>{const m=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(m.weather.limone,o);const q=await run({cache:m,now});return q.X.score(q.X.R[0],k)},g=v=>Array(10).fill(v);
-   assert.ok((await one({gust:g(90)})).v<=(await one({gust:g(60)})).v*.35); // a gale day is no ski day
+   assert.ok((await one({gust:g(180)})).v<=(await one({gust:g(60)})).v*.35); // a gale day is no ski day
    const dry={snow:g(0),am:g(0),lift:g(0),sun:g(7),gust:g(10)};assert.equal((await one({...dry,rain:g(9),rl:g([0,0])})).v,(await one({...dry,rain:g(0),rl:g([0,0])})).v); // rain only after 17: no effect
    assert.ok(Math.abs((await one({...dry,rl:g([.9,.9])})).v-(await one({...dry,rl:g([1.1,1.1])})).v)<=2); // no cliff at 1 mm
    const cold={am:[0,0,0,30,0,0,0,0,0,0],lift:g(0),tmax:g(0)};cold.tmax[2]=5;assert.ok((await one({...cold,amt:g(-8)})).v>(await one({...cold,amt:g(3)})).v); // cold powder after a warm afternoon stays powder
@@ -99,7 +102,7 @@ const now='2026-12-20T18:00:00Z';
    near(go(3,{temperature_2m:Array(264).fill(1)}).hourly.snowfall[200],.68);near(go(3,{temperature_2m:Array(264).fill(3)}).hourly.snowfall[200],0);near(go(3,{temperature_2m:Array(264).fill(-10)}).hourly.snowfall[200],1.904);assert.equal(go(2).hourly.snowfall[200],1)} // half at 1 degree, rain at 3, light at -10; two models are too few
   assert.equal(r.els.lst.hidden,true);r=await run({net:net(days(17)),now,lifts:L([15,20,1,'2026-12-01'],'2026-12-17T08:00:00Z')});assert.equal(r.els.lst.hidden,false);assert.match(r.els.lst.textContent,/Lift status unknown since 17 December/);
   r=await run({cache:wx(days(17),'2026-12-20T17:30:00Z'),now,pp:{rates:[null,{d:5,id:'livigno',rate:1}],out:{}}});assert.match(r.els.cal.innerHTML,/class="day /); // bad saved rows don't blank the page
-  {const h=(...a)=>Array.from({length:24},(_,i)=>a[i-10]??10),sp=a=>r.X.split({snowfall:Array(24).fill(0),wind_gusts_10m:a},{top:2000,base:1000,elev:1650});assert.deepEqual(sp(h(80)).hold,[.13]);assert.deepEqual(sp(h(80,80,80,80,80,80,80,80)).hold,[1])} // one gusty hour is not a lost day, a full day is
+  {const h=(...a)=>Array.from({length:24},(_,i)=>a[i-10]??10),sp=a=>r.X.split({snowfall:Array(24).fill(0),wind_gusts_10m:a},{top:2000,base:1000,elev:1650});assert.deepEqual(sp(h(120)).hold,[.06]);assert.deepEqual(sp(h(120,120,120,120,120,120,120,120)).hold,[.5])} // one gusty hour is not a lost day, a full day is
   {const c=wx(days(17),'2026-12-20T17:30:00Z');Object.assign(c.weather.limone,{snow:Array(10).fill(0),sun:Array(10).fill(7),gust:Array(10).fill(80)});const q=await run({cache:c,now});assert.equal(q.X.why(q.X.score(q.X.R[0],3))[0],'Gusts 80 km/h');assert.equal(q.X.score(q.X.R.find(x=>x.shut),3),null);
    c.weather.limone.gust.fill(20);const z=await run({cache:c,now,lifts:rp(20,0)});assert.equal(z.X.score(z.X.R[0],3).v,50);assert.equal(z.X.why(z.X.score(z.X.R[0],3))[0],'Sunny groomers');} // calm sunny day, thin base: still 50, Good
   // map zoom: pins never cover each other, drift without jumping, and end on their true spots

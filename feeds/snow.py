@@ -40,20 +40,37 @@ def derive(series, end=NINE):
     return out
 
 def match(stations, limit=POOR):
-    """Best station per resort: distance and height both count; 'good' = inside 15 km and 300 m."""
+    """The five best stations per resort: distance and height both count; 'good' = inside 15 km and 300 m."""
     out = {}
     for r in RESORTS:
         c = []
         for s in stations:
             d, z = km(r['lat'], r['lon'], s['lat'], s['lon']), abs(r['elev'] - s['elev'])
             if d <= limit[0] and z <= limit[1]: c.append((not (d <= GOOD[0] and z <= GOOD[1]), d / 15 + z / 300, d, s))
+        ok = []
         for bad, z, d, s in sorted(c, key=lambda x: x[:2]):
             v = s['get']() if 'get' in s else s['v']
             if not v or NOW - dt.datetime.fromisoformat(v['at']) > dt.timedelta(hours=s.get('max_h', 24)): continue
-            out[r['id']] = {**v, 'station': s['name'], 'dist_km': round(d, 1), 'elev_m': round(s['elev']),
-                            'rank': (bad, z), 'match': 'poor' if bad else 'good'}
-            break
+            ok.append({**v, 'station': s['name'], 'dist_km': round(d, 1), 'elev_m': round(s['elev']),
+                       'rank': (bad, z), 'match': 'poor' if bad else 'good'})
+            if len(ok) == 5: break
+        if ok: out[r['id']] = ok
     return out
+
+def odd(v, near):
+    """a station that disagrees with those around it: blown clean or drifted in (25 Dec 2026: Monte Trela 0 cm, 11-29 cm around it).
+    Where half of them or more saw snow, the zeros are wind and do not count."""
+    for k in ('new48', 'new72'):
+        a = [x[k] for x in near if x.get(k) is not None]
+        if len(a) < 3 or v.get(k) is None: continue
+        if 2 * sum(x >= 8 for x in a) >= len(a): a = [x for x in a if x]
+        if abs(v[k] - st.median(a)) > max(8, .66 * st.median(a)): return True
+    return False
+
+def pick(near):
+    """one that measures new snow, close enough, for all three days, nearest; the first that agrees with the others"""
+    near = sorted(near, key=lambda x: ('new24' not in x, x['match'] != 'good', 'new72' not in x, x['rank']))
+    return next((x for x in near if not odd(x, near)), near[0])
 
 def lazy(f):
     memo = []
@@ -288,12 +305,13 @@ def read():
         try: r = f()
         except Exception as e: ERR[f.__name__] = repr(e)[:150]; continue   # one dead source must not lose the rest
         for src, v in r.items():
-            for i, x in v.items():
-                k = ('new24' not in x, x['match'] != 'good', 'new72' not in x, x['rank'])   # one that measures new snow, close enough, for all three days, nearest
-                if i not in out or k < out[i][0]: out[i] = (k, {**x, 'src': src})
-    return {i: x for i, (_, x) in out.items()}, ERR
+            for i, x in v.items(): out.setdefault(i, []).extend({**y, 'src': src} for y in (x if isinstance(x, list) else [x]))
+    return {i: pick(x) for i, x in out.items()}, ERR
 
 def test():
+    mk = lambda *a: [dict(new24=0, new48=x, new72=x, match='good', rank=(0, i)) for i, x in enumerate(a)]
+    best = lambda *a: pick(mk(*a))['new48']
+    assert (best(0, 20.5, 29, 61, 11), best(0, 0, 22, 20, 27, 14, 0, 0), best(27, 0, 0, 7, 0), best(0, 0, 0, 5, 8), best(0, 20), best(17.2, 47.3, 57, 26.8, 47)) == (20.5, 22, 0, 0, 0, 17.2)
     t0 = dt.datetime(2026, 1, 10, tzinfo=UTC)
     derive2 = lambda s: derive(s, t0)
     mk = lambda f: [(t0 - dt.timedelta(minutes=10 * i), f(i / 6)) for i in range(6 * 72 + 1)]

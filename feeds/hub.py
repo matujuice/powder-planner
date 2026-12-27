@@ -58,6 +58,12 @@ def base(v, t, today):
         if key == 'depth_mountain' and not o[key] and i.get('newSnowHeight') and (i.get('LastSnowDate') or '')[:10] > str(today - timedelta(7)): return {}   # 0 cm on the ground right after a snowfall: never filled in
     return o
 
+def fell(v, t):
+    """the resort's own last snowfall: cm and day, from the mountain point, else the valley one"""
+    for i in (t, v):
+        if i and i['Active'] and float(i.get('newSnowHeight') or 0) > 0 and i.get('LastSnowDate'): return dict(last_snow_cm=round(float(i['newSnowHeight'])), last_snow_date=i['LastSnowDate'][:10])
+    return {}
+
 def read():
     out, err, today = {}, {}, date.today()
     def lift_rows():
@@ -79,7 +85,7 @@ def read():
             out.setdefault(r, {}).update({k: int(j[o]) for k, o in dict(lifts_open='openskilift', lifts_total='totalskilift', runs_open='openskislopes', runs_total='totalskislopes').items() if j.get(o) not in (None, '')})
     def bases():
         m = getj(B + 'Weather/Measuringpoint?pagesize=500'); m = {i['Id']: i for i in (m if isinstance(m, list) else m['Items'])}
-        for r, (v, t) in MP.items(): out.setdefault(r, {}).update(base(m.get(v), m.get(t), today))
+        for r, (v, t) in MP.items(): out.setdefault(r, {}).update({**base(m.get(v), m.get(t), today), **fell(m.get(v), m.get(t))})
     for f in (lift_rows, reports, bases):
         try: f()
         except Exception as e: err[f.__name__] = repr(e)[:150]
@@ -103,6 +109,7 @@ def test():
     assert lifts([L(True), L(False, '2026-12-05T00:00:00')], [L(True)], d) == dict(lifts_open=1, lifts_total=2, opens='2026-11-28', closes='2027-04-11', runs_open=1, runs_total=1)
     p = lambda h, up='2026-12-24T09:00', **k: dict(Active=True, SnowHeight=h, LastUpdate=up, **k)
     assert base(p('20'), p('80'), d) == dict(depth_valley=20, depth_mountain=80) and base(None, p('80', '2026-12-01T09:00'), d) == {} and base(p('10'), p('0', newSnowHeight='80', LastSnowDate='2026-12-22T00:00'), d) == {}
+    assert fell(p('10', newSnowHeight='33', LastSnowDate='2026-12-25T00:00'), p('0', newSnowHeight='41', LastSnowDate='2026-12-25T00:00')) == dict(last_snow_cm=41, last_snow_date='2026-12-25') and fell(None, p('80')) == {}
     n = lambda t, c='2026-12-25T10:40:00.3407522+00:00': dict(LastChange=c, Detail=dict(it=dict(BaseText=t))); now = datetime(2026, 12, 25, 12, tzinfo=timezone.utc)
     assert shut([n('CHIUSURA INVERNALE: Passo dello Stelvio.\nCHIUSI per motivi di sicurezza: Passo Gardena e Passo Sella.')], now) == ['Gardena', 'Sella']
     assert shut([n('CHIUSI per motivi di sicurezza: Passo Gardena.', '2026-12-23T10:40:00.1+00:00'), n('Riaperto il Passo Gardena.')], now) == []
