@@ -1,16 +1,21 @@
 name: lift status
 on:
-  schedule: [{cron: '50 7,8,12 * * *'}]  # UTC: ten minutes after LiftRadar's updates (08:20, 09:40, 13:40 in Italy)
+  schedule: [{cron: '13,43 5-17 * * *'}]  # UTC, every hour from 06:13 to 18:43 in Italy; two tries an hour because GitHub drops many scheduled runs
   workflow_dispatch:
 permissions: {contents: write}
+concurrency: lifts
 jobs:
   lifts:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y -q poppler-utils || true  # pdftotext, for the Valle d'Aosta stations; without it only those are missing
-      - run: python3 lifts.py
+      - id: age  # a scheduled run stops here when the data is under 50 minutes old
+        run: python3 -c "import json,datetime as d; a=d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(json.load(open('lifts.json'))['at']); print('old='+str(a>d.timedelta(minutes=50)).lower())" >> $GITHUB_OUTPUT
+      - if: github.event_name != 'schedule' || steps.age.outputs.old == 'true'
+        run: sudo apt-get install -y -q poppler-utils || true  # pdftotext, for the Valle d'Aosta stations; without it only those are missing
+      - if: github.event_name != 'schedule' || steps.age.outputs.old == 'true'
+        run: python3 lifts.py
       - run: |
           git config user.name github-actions && git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add lifts.json; git diff --cached --quiet || { git commit -qm "lift status"; git push; }
+          git add lifts.json; git diff --cached --quiet || { git commit -qm "lift status"; git pull -q --rebase; git push; }
